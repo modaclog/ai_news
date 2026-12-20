@@ -1,0 +1,433 @@
+{
+  "issue_id": "2026-W51",
+  "count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "paper_id": "2612.18082",
+      "upvotes": 41,
+      "numComments": 3,
+      "submittedOnDailyAt": "2026-12-15T00:00:00+00:00",
+      "github_stars": 18145,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.18082",
+          "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+          "summary": "While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-as-prompt. It provides a suite of plug-and-play modular components, with interfaces designed for both autonomous coding agents and human developers. We empirically evaluate the framework on 30+ benchmarks and applications across several domains, demonstrating its generality and effectiveness. CAMEL is open-sourced under the Apache-2.0 license and has received over 18,000 stars and 2,200 forks.",
+          "upvotes": 41,
+          "publishedAt": "2026-12-11T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-15T00:00:00.000Z",
+          "ai_summary": "CAMEL is a modular multi-agent framework designed to support research on scaling laws of agents through scaling agents, environments, and evolution, and it is empirically validated across over 30 benchmarks.",
+          "ai_keywords": [
+            "multi-agent systems",
+            "scaling laws of agents",
+            "CAMEL",
+            "multi-agent framework",
+            "evolvability",
+            "scalability",
+            "statefulness",
+            "code-as-prompt",
+            "modular components",
+            "autonomous coding agents"
+          ],
+          "githubRepo": "https://github.com/camel-ai/camel",
+          "githubStars": 18145,
+          "projectPage": "https://www.camel-ai.org/",
+          "mediaUrls": [
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/lFXLvntBJCdpAL9e3k_t4.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/Pu69Z9xT0RNfrpLMQIkap.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/6xve9wb0qNYHtnIKE-u5m.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/pQv9LjtSg5TakKMb0QUkZ.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/TSRwOSWkVQNmJS0LLug0B.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/dbUQa_d52DmW-M3HIX9V6.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/vEzEgO2HL--AVGbUD9ib1.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/UHteWABznbRieGPdQF59J.png",
+            "https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/4Rda4d40m9OZj-Eep866h.png"
+          ]
+        },
+        "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+        "numComments": 3,
+        "organization": {
+          "name": "camel-ai",
+          "fullname": "CAMEL-AI.org"
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "paper_id": "2612.24780",
+      "upvotes": 10,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-16T00:00:00+00:00",
+      "github_stars": 5850,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.24780",
+          "title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+          "summary": "We introduce Unlimited SVG, a 3B Mixture-of-Experts (MoE) model with 0.5B active parameters that projects complex visual worlds into structured SVG representations. To achieve this, our approach delivers two core capabilities: fine-grained visual perception and explicit visual logic. Through fine-grained visual perception, Unlimited SVG accurately localizes visual elements even in crowded scenes, capturing shapes, colors, text, and fine lines across the canvas. Building on this perception, explicit visual logic organizes visual elements into interpretable graphical primitives and compositional layers, making their attributes and spatial relationships explicit. To develop these capabilities, we employ a quality-guided recursive improvement framework that combines rendering-based verification, positive-negative feedback learning, and reinforcement learning. We further introduce Unlimited SVG Bench, covering 500 images across 15 visual categories with 22,796 fine-grained evaluation questions. Unlimited SVG achieves an overall score of 68.6, outperforming Claude Opus 5.5 (46.6) and Qwen4 Max (45.8) and ranking behind only GPT-6.2 Astra (77.7) and Gemini 4 Carbon (76.4). The project page is available at~https://unlimited-svg.github.io.",
+          "upvotes": 10,
+          "publishedAt": "2026-12-15T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
+          "ai_summary": "Unlimited SVG is a 3B Mixture-of-Experts model with 0.5B active parameters that converts complex visual scenes into structured SVG representations through fine-grained visual perception, explicit visual logic, and a quality-guided recursive improvement framework.",
+          "ai_keywords": [
+            "Mixture-of-Experts (MoE)",
+            "active parameters",
+            "fine-grained visual perception",
+            "explicit visual logic",
+            "quality-guided recursive improvement framework",
+            "rendering-based verification",
+            "positive-negative feedback learning",
+            "reinforcement learning"
+          ],
+          "githubRepo": "https://github.com/baidu/Unlimited-SVG",
+          "githubStars": 5850,
+          "projectPage": "https://unlimited-svg.github.io"
+        },
+        "title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+        "numComments": 2,
+        "organization": {
+          "name": "baidu",
+          "fullname": "BAIDU"
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "paper_id": "2612.18943",
+      "upvotes": 24,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-14T00:00:00+00:00",
+      "github_stars": 2380,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.18943",
+          "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+          "summary": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
+          "upvotes": 24,
+          "publishedAt": "2026-12-11T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-14T00:00:00.000Z",
+          "githubRepo": "https://github.com/QwenLM/Qwen-Image-2.1",
+          "githubStars": 2380,
+          "projectPage": "https://qwen.ai/blog?id=qwen-image-2.1"
+        },
+        "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+        "numComments": 2,
+        "organization": {
+          "name": "Qwen",
+          "fullname": "Qwen"
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "paper_id": "2612.20156",
+      "upvotes": 6,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-15T00:00:00+00:00",
+      "github_stars": 1980,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.20156",
+          "title": "Irodori-TTS v5 Technical Report",
+          "summary": "We present Irodori-TTS v5, an open Japanese text-to-speech model. It is a diffusion transformer trained with flow matching that generates the continuous latents of an audio variational autoencoder (VAE). A single model supports zero-shot voice cloning from up to 120 seconds of reference audio, voice design from a free-form description of the speaker, style control from a description of the delivery, local control through tags written inside the text, and continuation of an existing recording. It is trained on about 123,000 hours of speech whose captions and tags were written by a fine-tuned audio language model. On the Joyo Kanji Yomi Benchmark: Parakeet Edition, Irodori-TTS v5 reaches a reading accuracy of 95.1% without reference audio, the highest among the open models we compare with. We also release a MeanFlow-distilled model that generates in four steps without classifier-free guidance and stays close to the 40-step model in reading accuracy and speaker similarity. Code and weights are available at https://github.com/Aratako/Irodori-TTS and https://huggingface.co/Aratako/Irodori-TTS-v5-Small.",
+          "upvotes": 6,
+          "publishedAt": "2026-12-12T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-15T00:00:00.000Z",
+          "ai_summary": "Irodori-TTS v5 is an open Japanese text-to-speech diffusion transformer trained with flow matching on audio VAE latents that supports zero-shot voice cloning, voice design, style and local control, and continuation, with a distilled four-step variant.",
+          "ai_keywords": [
+            "diffusion transformer",
+            "flow matching",
+            "continuous latents",
+            "audio variational autoencoder",
+            "VAE",
+            "zero-shot voice cloning",
+            "voice design",
+            "style control",
+            "local control through tags",
+            "fine-tuned audio language model",
+            "MeanFlow-distilled model",
+            "classifier-free guidance",
+            "reading accuracy",
+            "speaker similarity"
+          ],
+          "githubRepo": "https://github.com/Aratako/Irodori-TTS",
+          "githubStars": 1980
+        },
+        "title": "Irodori-TTS v5 Technical Report",
+        "numComments": 2
+      }
+    },
+    {
+      "rank": 5,
+      "paper_id": "2612.27215",
+      "upvotes": 20,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-17T00:00:00+00:00",
+      "github_stars": 1163,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.27215",
+          "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
+          "summary": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons. While existing methods try to mitigate error accumulation by matching the distribution of a pretrained teacher on self-rollouts, they rely on additional distillation stages and trade sample diversity for quality. To tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD), a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher. To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history. Across text-to-video, camera-controlled image-to-video with viewpoint revisits, and depth-conditioned video-to-video generation, our method achieves state-of-the-art performance and long-horizon consistency in real time. Project Page: https://research.nvidia.com/labs/genair/causal-pdd",
+          "upvotes": 20,
+          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-17T00:00:00.000Z",
+          "ai_summary": "Causal PDD is a single-stage distillation method for autoregressive few-step video diffusion that improves quality and diversity while using a learnable KV compressor and selector to maintain long-horizon consistency in real time.",
+          "ai_keywords": [
+            "autoregressive",
+            "few-step video diffusion models",
+            "low-latency streaming",
+            "key-value (KV) cache",
+            "causal generation",
+            "visual drift",
+            "context requirements",
+            "error accumulation",
+            "pretrained teacher",
+            "self-rollouts",
+            "distillation stages",
+            "sample diversity",
+            "Causal Parallel Decoding Distillation (Causal PDD)",
+            "single-stage distillation framework",
+            "chunk-wise trajectory",
+            "causal teacher",
+            "window-wise distribution",
+            "bidirectional teacher",
+            "attention cost",
+            "learnable KV compressor and selector",
+            "text-to-video",
+            "camera-controlled image-to-video",
+            "viewpoint revisits",
+            "depth-conditioned video-to-video generation",
+            "long-horizon consistency"
+          ],
+          "githubRepo": "https://github.com/NVlabs/fastgen",
+          "githubStars": 1163,
+          "projectPage": "https://research.nvidia.com/labs/genair/causal-pdd/",
+          "mediaUrls": [
+            "https://cdn-uploads.huggingface.co/production/uploads/6966f44db6dd7c2164e88c0f/BcmUd1KCcQLfaDcvXXExw.mp4"
+          ]
+        },
+        "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
+        "numComments": 2,
+        "organization": {
+          "name": "nvidia",
+          "fullname": "NVIDIA"
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "paper_id": "2612.22573",
+      "upvotes": 278,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-16T00:00:00+00:00",
+      "github_stars": 1137,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.22573",
+          "title": "360°-JEPA: Latent Prediction Is All You Need",
+          "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades task-distilled panoramic encoders---while scaling monotonically across six DINOv3 capacities from 21M to 6.7B parameters to reach 54.98 upright and 54.49 rotated mIoU, virtually closing the orientation gap. Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+          "upvotes": 278,
+          "publishedAt": "2026-12-14T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
+          "ai_summary": "A simple latent-prediction objective adapts frozen pretrained visual encoders to 360° panoramas, improving geometric and semantic performance without changing inference cost.",
+          "ai_keywords": [
+            "visual encoders",
+            "latent prediction",
+            "360° panoramic geometry",
+            "equirectangular grid",
+            "ray correspondence",
+            "360°-JEPA",
+            "momentum-teacher representations",
+            "continuous embeddings",
+            "learned prototype distributions",
+            "polar semantic retention",
+            "depth accuracy",
+            "DINOv3-L",
+            "projection-induced feature drift",
+            "rotated segmentation",
+            "pretrained backbones",
+            "task-distilled panoramic encoders",
+            "frozen representations",
+            "mIoU",
+            "orientation gap",
+            "360RepBench",
+            "PanoEnhance-10K"
+          ],
+          "githubRepo": "https://github.com/DeepCybo-PhysAI/360-JEPA",
+          "githubStars": 1137,
+          "projectPage": "https://deepcybo-physai.github.io/360-JEPA/",
+          "mediaUrls": [
+            "https://cdn-uploads.huggingface.co/production/uploads/67f8d3be1efce9e5cf4a3a76/hUmydlDpA53CE1pyxCSg1.png"
+          ]
+        },
+        "title": "360°-JEPA: Latent Prediction Is All You Need",
+        "numComments": 2,
+        "organization": {
+          "name": "DeepCybo",
+          "fullname": "DeepCybo"
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "paper_id": "2612.19976",
+      "upvotes": 7,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-15T00:00:00+00:00",
+      "github_stars": 953,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.19976",
+          "title": "Valen-Decision-1.5 Technical Report",
+          "summary": "Valen-Decision-1.5 is an open family of five fast, non-deliberative (System One) multimodal decision models (0.8B--27B). Given text, images, or video, the models return probabilities for predicates, choices, and ordinal scores in one forward pass without decoding text. We adapt the block-bidirectional attention used in Base Labs' Mammoth-1 and Elephant-1 to process multiple questions over a shared state. In the same pass, an anchor-free head uses the visual grid to locate each referent without requiring candidate boxes.\n  Across ten public tracks, mean negative log-likelihood and Brier score fall monotonically with model size. The 27B model leads five 27B-class peers on eight of nine shared tracks, scoring 82.8 on Decision Index Vision and 74.6 on Text. Its mean Brier score is 32--41\\% lower across seven tracks.\n  On BANKING77, a fixed validation threshold lets the 4B model route 76.1\\% of held-out tickets with 1.85\\% error among accepted cases. On 13 images, the 27B model localizes 27 of 30 referents at an intersection-over-union threshold of 0.75, yet assigns high confidence to all three misses. A paired 0.8B ablation also shows that bidirectional attention can hurt accuracy when dozens of questions share one state. We release all five models and JevalKit under Apache~2.0.",
+          "upvotes": 7,
+          "publishedAt": "2026-12-12T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-15T00:00:00.000Z",
+          "githubRepo": "https://github.com/Valen-Team/Valen",
+          "githubStars": 953,
+          "projectPage": "https://valen-team.github.io/",
+          "mediaUrls": [
+            "https://cdn-uploads.huggingface.co/production/uploads/6444f0a8b272430bdbf11785/HoCsVuOnvTdPhKg-wGi7Y.mp4"
+          ]
+        },
+        "title": "Valen-Decision-1.5 Technical Report",
+        "numComments": 2,
+        "organization": {
+          "name": "Valen-Team",
+          "fullname": "Valen"
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "paper_id": "2612.25075",
+      "upvotes": 5,
+      "numComments": 4,
+      "submittedOnDailyAt": "2026-12-16T00:00:00+00:00",
+      "github_stars": 829,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.25075",
+          "title": "Theta: A Foundation Model of Neural Networks",
+          "summary": "Today's neural networks learn from text, images, or code. We introduce Theta, a foundation model that learns from neural networks themselves by encoding and decoding their weights directly. Theta is a family of transformer autoencoders (200M, 1B, and 3B parameters), each pretrained without labels on 170B weight tokens from 50,000 open-weight models, which we curate from a pool of more than 3.2 million models on Hugging Face. It compresses the weights of an arbitrary network 2x into a smooth, differentiable latent space and decodes latents back into functional weights. Although Theta is only pretrained with a reconstruction objective, it shows several capabilities out of the box: (i) Embedding, (ii) Reconstruction and refinement, and (iii) Latent optimization. Larger Theta models are better on most tasks, and at equal compute a larger model helps more than more training tokens.",
+          "upvotes": 5,
+          "publishedAt": "2026-12-15T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
+          "ai_summary": "Theta is a family of transformer autoencoders pretrained on weight tokens from many open-weight neural networks to compress arbitrary network weights into a differentiable latent space and decode them into functional weights, enabling embedding, reconstruction/refinement, and latent optimization.",
+          "ai_keywords": [
+            "foundation model",
+            "transformer autoencoders",
+            "weight tokens",
+            "open-weight models",
+            "neural network weights",
+            "differentiable latent space",
+            "functional weights",
+            "reconstruction objective",
+            "embedding",
+            "reconstruction and refinement",
+            "latent optimization"
+          ],
+          "githubRepo": "https://github.com/weightspacelabs/theta",
+          "githubStars": 829,
+          "projectPage": "https://weightspacelabs.ai/theta/",
+          "mediaUrls": [
+            "https://cdn-uploads.huggingface.co/production/uploads/63e16165f0039731dfdd442a/wiMdlap69E4yKyOiHnda6.mp4"
+          ]
+        },
+        "title": "Theta: A Foundation Model of Neural Networks",
+        "numComments": 4,
+        "organization": {
+          "name": "weightspacelabs",
+          "fullname": "Weight Space Labs"
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "paper_id": "2612.12697",
+      "upvotes": 4,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-14T00:00:00+00:00",
+      "github_stars": 376,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.12697",
+          "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+          "summary": "We present Loxi-Edit, a 1.3B four-step autoregressive diffusion model that replaces a performer in live video with the character in a single reference image while preserving the motion and scene. A key challenge is to faithfully follow the motion of each incoming frame while maintaining consistent character appearance across time, achieving real-time throughput under strict latency constraints. With Dual-Stream Asymmetric Attention, each frame query reads only the time-aligned latent from the driving stream. It also attends to the reference image, the first target frame as an attention sink, and a short window of target frames. The four denoising steps run in two pipeline stages on separate GPUs. With Stage-Local Forcing, both steps of each stage reuse the cleanest target history already in its local cache. The first step thus reads history one denoising step cleaner than its query without an extra forward pass or a cross-GPU cache transfer. Within Stage-Local Forcing, we introduce Cross-Timestep Fine-Tuning to learn this cross-timestep dependency before distillation, by jointly training on two copies of the same target sequence noised at the two timesteps of each stage. We synthesize paired training videos by animating two characters in the same scene using a shared source performance. On four RTX PRO 6000 GPUs, Loxi-Edit sustains 41 FPS at 480 x 832, with a mean steady-state latency of 397 ms per frame on a 24 fps input stream. It achieves the highest MLLM-Scores on the short- and long-video benchmarks: 4.397 and 4.372, respectively. In a blind study on 30 selected clips, its first-choice share among the three streaming methods is 64.4%",
+          "upvotes": 4,
+          "publishedAt": "2026-12-09T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-14T00:00:00.000Z",
+          "githubRepo": "https://github.com/Soul-AILab/Loxi-Edit",
+          "githubStars": 376,
+          "projectPage": "https://soul-ailab.github.io/loxi-edit/",
+          "mediaUrls": [
+            "https://cdn-uploads.huggingface.co/production/uploads/6398433a1054c4954270182c/MmII7J4yIoK9EjT5Oc3wh.mp4"
+          ]
+        },
+        "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+        "numComments": 2,
+        "organization": {
+          "name": "SoulAI-Lab",
+          "fullname": "SoulAI-Lab"
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "paper_id": "2612.27220",
+      "upvotes": 17,
+      "numComments": 2,
+      "submittedOnDailyAt": "2026-12-17T00:00:00+00:00",
+      "github_stars": 354,
+      "basis": "stars",
+      "entry": {
+        "paper": {
+          "id": "2612.27220",
+          "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+          "summary": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument. In this work, we introduce DeFormer, a music source separation model capable of separating a given mixture to 12 instrument group tracks (stems). Expanding the task from 4 to 12 demands greater sensitivity to instrument-specific cues due to finer distinctions in the target distribution, e.g., sparsity, spectral (or timbral) entanglement, etc. DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision. On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count. DeFormer also demonstrates a notable gap in subjective performance on both general audio quality and adjacent source bleeding, measured in a conducted human study involving domain-expert annotators with professional music production backgrounds.",
+          "upvotes": 17,
+          "publishedAt": "2026-12-16T00:00:00.000Z",
+          "submittedOnDailyAt": "2026-12-17T00:00:00.000Z",
+          "ai_summary": "DeFormer separates a music mixture into 12 instrument-group stems and improves objective and subjective performance over baselines by combining cross-source interaction with training adapted to sparse and skewed supervision.",
+          "ai_keywords": [
+            "music source separation",
+            "DeFormer",
+            "instrument group tracks",
+            "stems",
+            "four-stem convention",
+            "cross-source interaction",
+            "sparse supervision",
+            "skewed supervision",
+            "spectral entanglement",
+            "timbral entanglement",
+            "cSDR",
+            "adjacent source bleeding"
+          ],
+          "githubRepo": "https://github.com/facebookresearch/DeFormer",
+          "githubStars": 354,
+          "projectPage": "https://facebookresearch.github.io/DeFormer",
+          "mediaUrls": [
+            "https://cdn-uploads.huggingface.co/production/uploads/64de1ffa016e232d2eed1f23/eCyPfxAYvg6xaJQ53tuZK.mp4",
+            "https://cdn-uploads.huggingface.co/production/uploads/64de1ffa016e232d2eed1f23/nnmhSQ2e-OSa2LkPRhMKb.mp4"
+          ]
+        },
+        "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+        "numComments": 2,
+        "organization": {
+          "name": "meta-llama",
+          "fullname": "Meta Llama"
+        }
+      }
+    }
+  ]
+}
