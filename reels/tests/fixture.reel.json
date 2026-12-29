@@ -156,7 +156,7 @@
         {
           "template": "cta-pair",
           "props": {
-            "newsletter": { "name": "모닥로그 AI 리포트", "url": "silber60.github.io/AI_news_log", "button": "무료로 구독하기" },
+            "newsletter": { "name": "모닥로그 AI 리포트", "url": "silbergirl60.github.io/AI_news_log", "button": "무료로 구독하기" },
             "instagram": { "handle": "@modaclog", "bio": "매주 핫한 AI 모델을 60초로", "button": "팔로우" }
           },
           "captions": [

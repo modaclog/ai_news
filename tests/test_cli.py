@@ -176,7 +176,7 @@ def _notify_env(monkeypatch):
     monkeypatch.setenv("TEST_RECIPIENT", "owner@example.com")
     monkeypatch.setenv("SUBSCRIBERS_CSV", "email\nsubscriber@example.com\n")
     monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
-    monkeypatch.setenv("GITHUB_REPOSITORY", "silber60/AI_news_log")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "silbergirl60/AI_news_log")
     monkeypatch.setenv("GITHUB_RUN_ID", "12345")
 
 
@@ -200,7 +200,7 @@ def test_notify_failure_mails_owner_only(archive_tmp, fake_smtp, monkeypatch):
     body = msg.get_content()
     assert "fetch" in body
     assert "FetchError" in body
-    assert "https://github.com/silber60/AI_news_log/actions/runs/12345" in body
+    assert "https://github.com/silbergirl60/AI_news_log/actions/runs/12345" in body
     assert "subscriber@example.com" not in str(msg)
 
 

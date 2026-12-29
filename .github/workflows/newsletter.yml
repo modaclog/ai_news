@@ -198,8 +198,8 @@ jobs:
           done
           git diff --cached --quiet && exit 0
           # identity is needed by both the commit and the rebase in the retry loop
-          git config user.name silber60
-          git config user.email 81203897+silber60@users.noreply.github.com
+          git config user.name silbergirl60
+          git config user.email 282791826+silbergirl60@users.noreply.github.com
           git commit -m "chore(newsletter): archive, ledger and publish"
           for i in 1 2 3; do
             git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main \

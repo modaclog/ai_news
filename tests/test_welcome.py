@@ -29,8 +29,9 @@ WEEKLY_PIN_URL = render.SITE_URL + "unsubscribe/?t=" + "0" * 32
 # Re-pinned 2026-11-16 for the two 기로기 promo banners (template-version 10); the diff against
 # the previous output is exactly the two promo rows and the two promo text lines. HTML re-pinned
 # again the same day: the banner images moved from promo-v1 to promo-v2 (owner's edited art).
-WEEKLY_HTML_SHA256 = "a0f6c68e6eeeea813728b5684fc4a2cf1e60ea8842dd1ceabd30513bbc4d2f98"
-WEEKLY_TEXT_SHA256 = "3e52a369684651576be660c4112ea228a12c550262c01f3cc75f5927bfe7ffba"
+# Re-pinned 2026-12-30 for the move to the silbergirl60 account; only the site host changed.
+WEEKLY_HTML_SHA256 = "45776093a695f0bb20521e2ceec6e9b2d63fac717f209c4f65085b187683eae0"
+WEEKLY_TEXT_SHA256 = "c0f62cb6fa4d9cb36fba85d199794bd48dfa1873450220accfa47c23779c4690"
 
 
 @pytest.fixture

@@ -43,17 +43,17 @@ WEB_FONT_URL = (
 _INLINER = css_inline.CSSInliner(load_remote_stylesheets=False, keep_link_tags=True)
 # D-09: versioned, never-overwritten public asset directory. v2 (brand 모닥로그 AI 리포트)
 # swaps the top banner; v1 stays published for emails already sent.
-ASSET_BASE_URL = "https://silber60.github.io/AI_news_log/assets/email/v2"
+ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v2"
 # Owner 2026-11-16: two banners promoting the owner's app, AI 그림일기 기로기 (Figma 51:1056,
 # 51:1064; 2x JPEGs in docs/assets/email/promo-v2/, the owner's edited version; promo-v1 stays
 # for welcome mails already sent). One under the header, one above the closing. The home page
 # shows the same two banners (under the hero, above the closing CTA).
-PROMO_ASSET_BASE_URL = "https://silber60.github.io/AI_news_log/assets/email/promo-v2"
+PROMO_ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/promo-v2"
 PROMO_URL = "https://play.google.com/store/apps/details?id=com.modaclog.girogi"
 # D-01, D-02: the GitHub Pages site. Issue pages live at SITE_URL + "issues/<issue_id>/"
 # forever, since sent emails link there. 04-01 Task 1 (owner): 지난 호 보기 opens the
 # home page's archive section, so id="archive" must stay on the home page.
-SITE_URL = "https://silber60.github.io/AI_news_log/"
+SITE_URL = "https://silbergirl60.github.io/AI_news_log/"
 ARCHIVE_ANCHOR = "#archive"
 # Max hashtags in the header (research Assumption A9).
 HASHTAG_MAX = 3

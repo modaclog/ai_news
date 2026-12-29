@@ -284,8 +284,8 @@ def test_publish_job_commits_every_run_on_main_and_is_secret_free():
     assert 'git commit -m "chore(newsletter): archive, ledger and publish"' in commit
     assert "for i in 1 2 3; do" in commit and "sleep $((i * 5))" in commit
     assert "set -x" not in commit and "echo" not in commit
-    assert "git config user.name silber60" in commit
-    assert "git config user.email 81203897+silber60@users.noreply.github.com" in commit
+    assert "git config user.name silbergirl60" in commit
+    assert "git config user.email 282791826+silbergirl60@users.noreply.github.com" in commit
     upload = blocks[-1]
     assert UPLOAD_PAGES_PIN in upload and "path: docs/" in upload
     assert sent_only in upload  # Pitfall 4: a paused or failed week publishes nothing

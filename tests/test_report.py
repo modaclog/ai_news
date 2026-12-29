@@ -27,7 +27,7 @@ def report_env(monkeypatch):
     monkeypatch.setenv("SMTP_PASSWORD", "abcd efgh")
     monkeypatch.setenv("TEST_RECIPIENT", OWNER)
     monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
-    monkeypatch.setenv("GITHUB_REPOSITORY", "silber60/AI_news_log")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "silbergirl60/AI_news_log")
     monkeypatch.setenv("GITHUB_RUN_ID", "12345")
 
 
@@ -97,7 +97,7 @@ def test_report_failure_keeps_status_json(archive_tmp, monkeypatch):
 
 STALE = {"stage": "deliver", "error_class": "StaleIssueError"}
 FETCH_FAIL = {"stage": "fetch", "error_class": "FetchError"}
-RUN_URL = "https://github.com/silber60/AI_news_log/actions/runs/12345"
+RUN_URL = "https://github.com/silbergirl60/AI_news_log/actions/runs/12345"
 
 
 def test_send_paused(archive_tmp, fake_smtp, report_env):
