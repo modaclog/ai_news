@@ -657,6 +657,11 @@ def hf_pages() -> list[list[dict]]:
 def archive_tmp(tmp_path, monkeypatch) -> Path:
     monkeypatch.setenv("NEWSLETTER_ARCHIVE_DIR", str(tmp_path / "archive"))
     monkeypatch.setenv("NEWSLETTER_OUT_DIR", str(tmp_path / "out"))
+    # An empty topic record: the committed one grows every week, and a real topic
+    # equal to DEFAULT_EXPLAINER_TOPIC would make the build ask again.
+    record = tmp_path / "explainer_topics.json"
+    record.write_text('{"version": 1, "topics": []}', encoding="utf-8")
+    monkeypatch.setenv("NEWSLETTER_TOPICS_PATH", str(record))
     return tmp_path
 
 

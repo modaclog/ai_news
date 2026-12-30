@@ -64,14 +64,13 @@ def _build(hf_pages, fake: FakeAnthropic) -> Issue:
     return issue
 
 
-def test_run_build_writes_archive(hf_pages, archive_tmp, monkeypatch):
+def test_run_build_writes_archive(hf_pages, archive_tmp):
     from newsletter import topics
 
-    monkeypatch.delenv("NEWSLETTER_TOPICS_PATH", raising=False)
     topics_before = topics.topics_path().read_bytes()
     fake = FakeAnthropic()
     issue = _build(hf_pages, fake)
-    # D-06: the build only reads the committed topic record.
+    # D-06: the build only reads the topic record.
     assert topics.topics_path().read_bytes() == topics_before
 
     week = archive_tmp / "archive" / ISSUE_ID
