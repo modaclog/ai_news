@@ -1,0 +1,350 @@
+{
+  "issue_id": "2026-W50",
+  "count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "paper_id": "2612.13730",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/kvcache-ai/ktransformers/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/kvcache-ai/ktransformers/blob/HEAD/LICENSE",
+        "https://github.com/kvcache-ai/ktransformers"
+      ]
+    },
+    {
+      "rank": 2,
+      "paper_id": "2612.15631",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "none",
+        "spdx_id": null,
+        "name": null,
+        "html_url": null
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/QwenLM/Qwen-SVG"
+      ]
+    },
+    {
+      "rank": 3,
+      "paper_id": "2612.15097",
+      "model_id": "tencent/WeMM-Embedding-Omni-9B",
+      "linked_models": [
+        {
+          "id": "tencent/WeMM-Embedding-Omni-0.9B",
+          "gated": false
+        },
+        {
+          "id": "tencent/WeMM-Embedding-Omni-9B",
+          "gated": false
+        },
+        {
+          "id": "tencent/WeMM-Embedding-Omni-35B-A3B",
+          "gated": false
+        },
+        {
+          "id": "tencent/WeMM-Embedding-Omni-3B",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "Rihong/WeMM-Embedding-Omni-Gallery"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 9470493432,
+        "parameters": {
+          "I64": 512,
+          "BF16": 9470492920
+        }
+      },
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "NOASSERTION",
+        "name": "Other",
+        "html_url": "https://github.com/Tencent/WeMM-Embedding/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B",
+        "https://huggingface.co/spaces/Rihong/WeMM-Embedding-Omni-Gallery",
+        "https://github.com/Tencent/WeMM-Embedding/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 4,
+      "paper_id": "2612.03822",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/OpenDCAI/GameFactory-3A/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/OpenDCAI/GameFactory-3A/blob/HEAD/LICENSE",
+        "https://github.com/OpenDCAI/GameFactory-3A"
+      ]
+    },
+    {
+      "rank": 5,
+      "paper_id": "2612.05429",
+      "model_id": "GensPI/Vidu-S3",
+      "linked_models": [
+        {
+          "id": "GensPI/Vidu-S3",
+          "gated": false
+        },
+        {
+          "id": "ryg81/Vidu-S3",
+          "gated": false
+        },
+        {
+          "id": "ml-resources/Vidu-S3",
+          "gated": false
+        },
+        {
+          "id": "orz99/Vidu-S3",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "hugging-apps/vidu-s3-avatar"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "other",
+        "license_name": "vidu-s3-community-model-license-agreement",
+        "license_link": "https://huggingface.co/GensPI/Vidu-S3/blob/main/LICENSE"
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "NOASSERTION",
+        "name": "Other",
+        "html_url": "https://github.com/shengshu-ai/Vidu-S3/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/GensPI/Vidu-S3",
+        "https://huggingface.co/spaces/hugging-apps/vidu-s3-avatar",
+        "https://huggingface.co/GensPI/Vidu-S3/blob/main/LICENSE",
+        "https://github.com/shengshu-ai/Vidu-S3/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 6,
+      "paper_id": "2612.11484",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "none",
+        "spdx_id": null,
+        "name": null,
+        "html_url": null
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/minimax-ai/minimax-m4"
+      ]
+    },
+    {
+      "rank": 7,
+      "paper_id": "2612.10354",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/NVlabs/nanolize/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/NVlabs/nanolize/blob/HEAD/LICENSE",
+        "https://github.com/NVlabs/nanolize"
+      ]
+    },
+    {
+      "rank": 8,
+      "paper_id": "2612.12517",
+      "model_id": "adventists-ai/Sophon-Realtime-v2-29B-GGUF",
+      "linked_models": [
+        {
+          "id": "adventists-ai/Sophon-Realtime-v2-29B",
+          "gated": false
+        },
+        {
+          "id": "adventists-ai/Sophon-Realtime-v2-29B-GGUF",
+          "gated": false
+        },
+        {
+          "id": "adventists-ai/Sophon-Realtime-v2-29B-4bit",
+          "gated": false
+        },
+        {
+          "id": "adventists-ai/Sophon-Realtime-v2-29B-MLX",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "adventists-ai/Sophon-Realtime-v2",
+        "Benbarlow3/Sophon-Realtime-v2"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [
+        "base_model:adventists-ai/Sophon-Realtime-v2-29B",
+        "base_model:quantized:adventists-ai/Sophon-Realtime-v2-29B"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/adventists-ai/sophon-realtime/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-GGUF",
+        "https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2",
+        "https://github.com/adventists-ai/sophon-realtime/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 9,
+      "paper_id": "2612.11880",
+      "model_id": "VAST-AI/EdenLive",
+      "linked_models": [
+        {
+          "id": "VAST-AI/EdenLive",
+          "gated": false
+        }
+      ],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": {
+        "license": "other",
+        "license_name": "edenlive-mixed",
+        "license_link": "LICENSE"
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/VAST-AI-Research/EdenLive/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/VAST-AI/EdenLive",
+        "https://huggingface.co/VAST-AI/EdenLive/blob/main/LICENSE",
+        "https://github.com/VAST-AI-Research/EdenLive/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 10,
+      "paper_id": "2612.13700",
+      "model_id": "TaobaoTmall-AlgorithmProducts/WearAct-480p",
+      "linked_models": [
+        {
+          "id": "TaobaoTmall-AlgorithmProducts/WearAct-480p",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "hugging-apps/wearact-2612",
+        "sagarrryadavv/wearact-live-tryon"
+      ],
+      "datasets": [
+        "TaobaoTmall-AlgorithmProducts/WearAct-Bench"
+      ],
+      "weights_license": {
+        "license": "cc-by-nc-nd-4.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 4999787712,
+        "parameters": {
+          "BF16": 4999787712
+        }
+      },
+      "base_model_tags": [
+        "base_model:Wan-AI/Wan2.2-TI2V-5B",
+        "base_model:finetune:Wan-AI/Wan2.2-TI2V-5B"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "CC-BY-NC-ND-4.0",
+        "name": "CC-BY-NC-ND-4.0",
+        "html_url": "https://github.com/TaobaoTmall-AlgorithmProducts/WearAct/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p",
+        "https://huggingface.co/spaces/hugging-apps/wearact-2612",
+        "https://github.com/TaobaoTmall-AlgorithmProducts/WearAct/blob/HEAD/LICENSE"
+      ]
+    }
+  ]
+}

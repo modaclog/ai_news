@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "issue_id": "2026-W51",
+  "stage": "highlight",
+  "data": [
+    {
+      "rank": 2,
+      "tag": "데모",
+      "why_ko": "그림을 도형과 글자로 나눠 주니 색이나 문구만 따로 고칠 수 있어요.",
+      "how_ko": "데모에 로고나 간단한 도표를 넣고 결과를 편집 도구에서 열어 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/baidu/Unlimited-SVG"
+    },
+    {
+      "rank": 4,
+      "tag": "데모",
+      "why_ko": "일본어 문장을 원하는 목소리와 말투로 들어 볼 수 있어요.",
+      "how_ko": "데모에 짧은 일본어 인사말을 넣고 목소리를 바꿔 가며 들어 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/Aratako/Irodori-TTS-v5-Small-Demo"
+    },
+    {
+      "rank": 9,
+      "tag": "데모",
+      "why_ko": "춤추는 영상 속 사람을 좋아하는 캐릭터로 바꿔 볼 수 있어요.",
+      "how_ko": "데모에 움직임이 큰 영상과 캐릭터 그림 한 장을 함께 넣어 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/zhendch/loxi-edit"
+    }
+  ]
+}

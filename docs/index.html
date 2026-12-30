@@ -264,12 +264,12 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <div class="stream">
 <section class="lead" data-section="lead">
 <div class="wrap">
-<a href="issues/2026-W48/">
-<span class="thumb visual"><img src="https://raw.githubusercontent.com/NVlabs/LongLive/HEAD/Agentic-LongLive/assets/project_page.jpg" width="576" height="324" alt="" loading="lazy"></span>
+<a href="issues/2026-W52/">
+<span class="thumb agent"><img src="https://raw.githubusercontent.com/MiG-NJU/MiniSkydive/HEAD/assets/skydive-arena-overview.png" width="576" height="307" alt="" loading="lazy"></span>
 <span class="txt"><span class="tag">최신 호</span>
-<h1>🎬 긴 영상 속 인물이 안 변한다?<br>이번 주 AI 모델 9</h1>
-<p class="body">이번 주는 agent 관련 항목이 여럿 올라왔어요. 모델이 context를 직접 줄이고(2위), 검색 agent가 도구를 직접 만들고(4위), 3D 리깅까지 agent가 맡는 연구가 나왔어요. Clover-35B-A3B-Preview는 diffusion으로 여러 토큰을 동시에 만들어요.</p>
-<p class="meta">2026.11.30 월요일 · 모델 9개</p></span>
+<h1>👀 말이 끝나기 전에 움직인다?<br>이번 주 AI 모델 10</h1>
+<p class="body">이번 주에는 agent가 일하는 방식을 다룬 연구가 앞쪽에 모였어요. MiniSkydive는 말하는 도중에도 컴퓨터를 조작하고, WebsiteBench는 웹사이트를 다시 만들게 시험하고, vHarness는 agent를 돌리는 프로그램을 증명으로 단단하게 해요. DMap과 ZPressor++처럼 사진 여러 장으로 3D를 복원하는 연구도 함께 올랐어요.</p>
+<p class="meta">2026.12.28 월요일 · 모델 10개</p></span>
 </a>
 </div>
 </section>
@@ -284,47 +284,247 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <h2 class="ttl by" id="etc">기타 모델 모아 보기</h2>
 <h2 class="ttl all">이번 주 주목받은 AI 모델</h2>
 <div class="feed">
+<a class="item agent more" href="issues/2026-W52/#m1">
+<span class="thumb agent"><img src="https://raw.githubusercontent.com/MiG-NJU/MiniSkydive/HEAD/assets/skydive-arena-overview.png" width="576" height="307" alt="" loading="lazy"></span>
+<h3>MiniSkydive: <br>말하는 동안 함께 움직이는 컴퓨터 조작 agent</h3>
+<p class="meta">에이전트 · ★ 1,506</p>
+</a>
+<a class="item multimodal" href="issues/2026-W52/#m2">
+<span class="thumb multimodal"><img src="https://arxiv.org/html/2612.38897v1/fig2_blocks.png" width="576" height="377" alt="" loading="lazy"></span>
+<h3>LLaVA-OneVision-2.5: <br>답하면서도 영상을 계속 보는 모델</h3>
+<p class="meta">멀티모달 · ★ 1,338</p>
+</a>
+<a class="item agent" href="issues/2026-W52/#m3">
+<span class="thumb agent"><img src="https://arxiv.org/html/2612.39766v1/fig01overview.png" width="576" height="382" alt="" loading="lazy"></span>
+<h3>WebsiteBench: <br>써 보기만 하고 웹사이트를 다시 만드는 시험</h3>
+<p class="meta">에이전트 · ★ 1,252</p>
+</a>
+<a class="item etc" href="issues/2026-W52/#m4">
+<span class="thumb etc"><img src="https://raw.githubusercontent.com/teee000/Roll-JEPA/HEAD/assets/roll-jepa/Roll-JEPA-Highlights-v2.png" width="576" height="324" alt="" loading="lazy"></span>
+<h3>Roll-JEPA: <br>필요한 정보만 남기는 작은 로봇 모델</h3>
+<p class="meta">기타 · ★ 669</p>
+</a>
+<a class="item agent" href="issues/2026-W52/#m5">
+<span class="thumb agent"><img src="https://raw.githubusercontent.com/vharness/veriDSH/HEAD/docs/assets/brand/veriDSH-light.png" width="576" height="182" alt="" loading="lazy"></span>
+<h3>vHarness: <br>증명으로 버그를 막는 agent harness</h3>
+<p class="meta">에이전트 · ★ 520</p>
+</a>
+<a class="item visual" href="issues/2026-W52/#m6">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.29558v1/figures/source/coupler_decoupler.jpg" width="576" height="271" alt="" loading="lazy"></span>
+<h3>ActionMeshV2: <br>3D 캐릭터에 영상 속 동작 입히기</h3>
+<p class="meta">이미지/비디오 생성 · ★ 446</p>
+</a>
+<a class="item visual" href="issues/2026-W52/#m7">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.41443v2/method.png" width="576" height="206" alt="" loading="lazy"></span>
+<h3>PixRenderer: <br>VAE를 빼서 빨라진 실사 렌더러</h3>
+<p class="meta">이미지/비디오 생성 · ★ 243</p>
+</a>
+<a class="item llm" href="issues/2026-W52/#m8">
+<span class="thumb llm"><img src="https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/HEAD/assets/teaser.png" width="576" height="248" alt="" loading="lazy"></span>
+<h3>Looped WSP: <br>LLM이 가중치를 직접 써 넣은 transformer</h3>
+<p class="meta">LLM · ★ 228</p>
+</a>
+<a class="item vision" href="issues/2026-W52/#m9">
+<span class="thumb vision"><img src="https://raw.githubusercontent.com/ziplab/ZPressor/HEAD/assets/pipeline.png" width="576" height="237" alt="" loading="lazy"></span>
+<h3>ZPressor++: <br>사진이 많아도 버티는 3D 장면 압축</h3>
+<p class="meta">비전 · ★ 188</p>
+</a>
+<a class="item vision more" href="issues/2026-W52/#m10">
+<span class="thumb vision"><img src="https://raw.githubusercontent.com/cvg/dmap/HEAD/assets/pipeline.jpg" width="576" height="221" alt="" loading="lazy"></span>
+<h3>DMap: <br>촘촘한 matching으로 더 정확한 3D 복원</h3>
+<p class="meta">비전 · ★ 173</p>
+</a>
+<a class="item agent more" href="issues/2026-W51/#m1">
+<span class="thumb agent"><img src="https://cdn-uploads.huggingface.co/production/uploads/666d3871bc840e6748a36afa/Pu69Z9xT0RNfrpLMQIkap.png" width="576" height="279" alt="" loading="lazy"></span>
+<h3>CAMEL: <br>여러 에이전트를 함께 일하게 하는 framework</h3>
+<p class="meta">에이전트 · ★ 18,145</p>
+</a>
+<a class="item visual more" href="issues/2026-W51/#m2">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.24780v1/Unlimited-SVG-Layers.png" width="576" height="295" alt="" loading="lazy"></span>
+<h3>Unlimited SVG: <br>그림을 고칠 수 있는 SVG로 옮기는 모델</h3>
+<p class="meta">이미지/비디오 생성 · ★ 5,850</p>
+</a>
+<a class="item visual more" href="issues/2026-W51/#m3">
+<span class="thumb visual own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
+<h3>Qwen-Image-2.1: <br>생성과 편집, 투명 이미지를 한 모델로</h3>
+<p class="meta">이미지/비디오 생성 · ★ 2,380</p>
+</a>
+<a class="item audio more" href="issues/2026-W51/#m4">
+<span class="thumb audio own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
+<h3>Irodori-TTS v5: <br>목소리와 말투를 고르는 일본어 TTS</h3>
+<p class="meta">음성 · ★ 1,980</p>
+</a>
+<a class="item visual more" href="issues/2026-W51/#m5">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.27215v1/kv_memory.png" width="576" height="162" alt="" loading="lazy"></span>
+<h3>Causal PDD: <br>길게 이어도 덜 흐트러지는 실시간 영상 생성</h3>
+<p class="meta">이미지/비디오 생성 · ★ 1,163</p>
+</a>
+<a class="item vision more" href="issues/2026-W51/#m6">
+<span class="thumb vision"><img src="https://raw.githubusercontent.com/DeepCybo-PhysAI/360-JEPA/HEAD/assets/method.png" width="576" height="188" alt="" loading="lazy"></span>
+<h3>360°-JEPA: <br>파노라마를 알아보도록 다듬는 학습법</h3>
+<p class="meta">비전 · ★ 1,137</p>
+</a>
+<a class="item multimodal more" href="issues/2026-W51/#m7">
+<span class="thumb multimodal"><img src="https://raw.githubusercontent.com/Valen-Team/Valen/HEAD/assets/figures/evaluation-20261108/valen-decision-1.5-27b.png" width="576" height="276" alt="" loading="lazy"></span>
+<h3>Valen-Decision-1.5: <br>글 대신 확률로 답하는 판단 모델</h3>
+<p class="meta">멀티모달 · ★ 953</p>
+</a>
+<a class="item etc more" href="issues/2026-W51/#m8">
+<span class="thumb etc"><img src="https://raw.githubusercontent.com/weightspacelabs/theta/HEAD/docs/assets/fig3_architecture.png" width="576" height="257" alt="" loading="lazy"></span>
+<h3>Theta: <br>신경망의 가중치를 배우는 foundation model</h3>
+<p class="meta">기타 · ★ 829</p>
+</a>
+<a class="item visual more" href="issues/2026-W51/#m9">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.12697v2/data_pipeline.png" width="576" height="288" alt="" loading="lazy"></span>
+<h3>Loxi-Edit: <br>라이브 영상 속 사람을 캐릭터로 바꾸기</h3>
+<p class="meta">이미지/비디오 생성 · ★ 376</p>
+</a>
+<a class="item audio more" href="issues/2026-W51/#m10">
+<span class="thumb audio"><img src="https://arxiv.org/html/2612.27220v1/ppsfx_failure.png" width="576" height="168" alt="" loading="lazy"></span>
+<h3>DeFormer: <br>노래를 열두 개 악기 트랙으로 나누는 모델</h3>
+<p class="meta">음성 · ★ 354</p>
+</a>
+<a class="item llm more" href="issues/2026-W50/#m1">
+<span class="thumb llm"><img src="https://raw.githubusercontent.com/kvcache-ai/ktransformers/HEAD/doc/assets/llamafactory-kt-integration-overview.png" width="576" height="324" alt="" loading="lazy"></span>
+<h3>KTransformers-FineTune: <br>적은 GPU 메모리로 거대 MoE 학습</h3>
+<p class="meta">LLM · ★ 19,775</p>
+</a>
+<a class="item visual more" href="issues/2026-W50/#m2">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.15631v1/qwen_svg_scene_overview_v15.png" width="576" height="308" alt="" loading="lazy"></span>
+<h3>Qwen-SVG: <br>그림도 영상도 소리도 코드로 만드는 생성</h3>
+<p class="meta">이미지/비디오 생성 · ★ 3,142</p>
+</a>
+<a class="item multimodal more" href="issues/2026-W50/#m3">
+<span class="thumb multimodal"><img src="https://raw.githubusercontent.com/Tencent/WeMM-Embedding/HEAD/assets/omni-performance.png" width="576" height="206" alt="" loading="lazy"></span>
+<h3>WeMM-Embedding-Omni: <br>글로 영상도 찾는 embedding</h3>
+<p class="meta">멀티모달 · ★ 1,954</p>
+</a>
+<a class="item visual more" href="issues/2026-W50/#m4">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.03822v2/fig2.png" width="576" height="145" alt="" loading="lazy"></span>
+<h3>Inverse VFX: <br>글과 영상에서 게임 효과를 복원하는 모델</h3>
+<p class="meta">이미지/비디오 생성 · ★ 1,869</p>
+</a>
+<a class="item visual more" href="issues/2026-W50/#m5">
+<span class="thumb visual"><img src="https://raw.githubusercontent.com/shengshu-ai/Vidu-S3/HEAD/assets/vidu-s3-backbone-refiner.png" width="576" height="172" alt="" loading="lazy"></span>
+<h3>Vidu S3: <br>캐릭터, 편집, 게임을 실시간 영상으로</h3>
+<p class="meta">이미지/비디오 생성 · ★ 1,663</p>
+</a>
+<a class="item llm more" href="issues/2026-W50/#m6">
+<span class="thumb llm"><img src="https://raw.githubusercontent.com/minimax-ai/minimax-m4/HEAD/figures/M4.png" width="576" height="278" alt="" loading="lazy"></span>
+<h3>MiniMax-M4: <br>긴 코딩과 agent 작업을 맡는 open-weight 모델</h3>
+<p class="meta">LLM · ★ 1,311</p>
+</a>
+<a class="item agent more" href="issues/2026-W50/#m7">
+<span class="thumb agent"><img src="https://arxiv.org/html/2612.10354v1/fig_overview.png" width="576" height="340" alt="" loading="lazy"></span>
+<h3>nanolize: <br>기능은 그대로 두고 코드를 줄이는 agent</h3>
+<p class="meta">에이전트 · ★ 1,086</p>
+</a>
+<a class="item audio more" href="issues/2026-W50/#m8">
+<span class="thumb audio"><img src="https://raw.githubusercontent.com/adventists-ai/sophon-realtime/HEAD/docs/assets/banner_v2_en.png" width="576" height="302" alt="" loading="lazy"></span>
+<h3>Sophon-Realtime v2: <br>말하면서 생각하는 음성 모델</h3>
+<p class="meta">음성 · ★ 827</p>
+</a>
+<a class="item visual more" href="issues/2026-W50/#m9">
+<span class="thumb visual"><img src="https://arxiv.org/html/2612.11880v1/teaser.png" width="576" height="323" alt="" loading="lazy"></span>
+<h3>EdenLive: <br>거친 화면을 실시간 영상으로 바꾸는 렌더러</h3>
+<p class="meta">이미지/비디오 생성 · ★ 507</p>
+</a>
+<a class="item visual more" href="issues/2026-W50/#m10">
+<span class="thumb visual"><img src="https://raw.githubusercontent.com/TaobaoTmall-AlgorithmProducts/WearAct/HEAD/assets/figures/teaser.jpg" width="576" height="388" alt="" loading="lazy"></span>
+<h3>WearAct: <br>옷을 만지는 동작까지 살리는 영상 가상 피팅</h3>
+<p class="meta">이미지/비디오 생성 · ★ 431</p>
+</a>
+<a class="item multimodal more" href="issues/2026-W49/#m1">
+<span class="thumb multimodal"><img src="https://raw.githubusercontent.com/cuicheng01/PaddleX_doc_images/main/images/paddleocr/README/Banner.png" width="576" height="162" alt="" loading="lazy"></span>
+<h3>PaddleOCR-VL-1.8: <br>비스듬히 찍은 문서도 읽는 OCR</h3>
+<p class="meta">멀티모달 · ★ 93,869</p>
+</a>
+<a class="item multimodal more" href="issues/2026-W49/#m2">
+<span class="thumb multimodal"><img src="https://cdn-uploads.huggingface.co/production/uploads/69326894b03d5b3e9d269951/mAoQZTnQTGDxoHa2saOw4.gif" width="576" height="324" alt="" loading="lazy"></span>
+<h3>Manina-4B-HD-1.0: <br>화면에서 누를 곳을 한 번에 찾는 모델</h3>
+<p class="meta">멀티모달 · ★ 5,920</p>
+</a>
+<a class="item agent more" href="issues/2026-W49/#m3">
+<span class="thumb agent"><img src="https://raw.githubusercontent.com/microsoft/FreeHand/HEAD/docs/assets/readme-header-benchmarks.png" width="576" height="324" alt="" loading="lazy"></span>
+<h3>Freehand: <br>모델에게 맡기고 덜 정해 주는 agent harness</h3>
+<p class="meta">에이전트 · ★ 3,195</p>
+</a>
+<a class="item agent more" href="issues/2026-W49/#m4">
+<span class="thumb agent"><img src="https://arxiv.org/html/2612.01413v2/figure2_bench_pipeline.png" width="576" height="182" alt="" loading="lazy"></span>
+<h3>3AGameFactory-GameBench: <br>게임 제작 전 과정을 맡기는 시험</h3>
+<p class="meta">에이전트 · ★ 1,619</p>
+</a>
+<a class="item agent more" href="issues/2026-W49/#m5">
+<span class="thumb agent"><img src="https://raw.githubusercontent.com/LumineResearch/Lumine2/HEAD/docs/teaser.jpg" width="576" height="240" alt="" loading="lazy"></span>
+<h3>Lumine 2: <br>AAA 게임을 끝까지 깨는 공개 에이전트</h3>
+<p class="meta">에이전트 · ★ 891</p>
+</a>
+<a class="item vision more" href="issues/2026-W49/#m6">
+<span class="thumb vision"><img src="https://arxiv.org/html/2611.36099v1/method.png" width="576" height="208" alt="" loading="lazy"></span>
+<h3>LingBot-Map 2.0: <br>쌓인 오차를 스스로 고치는 3D 복원</h3>
+<p class="meta">비전 · ★ 697</p>
+</a>
+<a class="item multimodal more" href="issues/2026-W49/#m7">
+<span class="thumb multimodal"><img src="https://raw.githubusercontent.com/Sage-PhysicalAI/SageVLA-A-series/HEAD/assets/platform_arx_acone.png" width="576" height="446" alt="" loading="lazy"></span>
+<h3>SageVLA-A2: <br>처음 맡는 일도 말로 시키는 로봇 모델</h3>
+<p class="meta">멀티모달 · ★ 584</p>
+</a>
+<a class="item visual more" href="issues/2026-W49/#m8">
+<span class="thumb visual"><img src="https://arxiv.org/html/2611.37932v1/pipeline.png" width="576" height="293" alt="" loading="lazy"></span>
+<h3>Mundo: <br>물체와 물리를 직접 고치는 world model</h3>
+<p class="meta">이미지/비디오 생성 · ★ 414</p>
+</a>
+<a class="item etc more" href="issues/2026-W49/#m9">
+<span class="thumb etc own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
+<h3>Terrain-Grounded Imagination: <br>지형을 아는 채로 배우는 보행</h3>
+<p class="meta">기타 · ★ 326</p>
+</a>
+<a class="item visual more" href="issues/2026-W49/#m10">
+<span class="thumb visual"><img src="https://raw.githubusercontent.com/Steller-Chen/VideoRSI-code/HEAD/assets/teaser.jpg" width="576" height="409" alt="" loading="lazy"></span>
+<h3>VideoRSI: <br>스스로 검사하며 느는 code-to-video 생성</h3>
+<p class="meta">이미지/비디오 생성 · ★ 320</p>
+</a>
 <a class="item visual more" href="issues/2026-W48/#m1">
 <span class="thumb visual"><img src="https://raw.githubusercontent.com/NVlabs/LongLive/HEAD/Agentic-LongLive/assets/project_page.jpg" width="576" height="324" alt="" loading="lazy"></span>
 <h3>Agentic LongLive: <br>긴 영상 생성을 위한 비동기 에이전트 메모리</h3>
 <p class="meta">이미지/비디오 생성 · ★ 2,942</p>
 </a>
-<a class="item agent" href="issues/2026-W48/#m2">
+<a class="item agent more" href="issues/2026-W48/#m2">
 <span class="thumb agent"><img src="https://cdn-uploads.huggingface.co/production/uploads/685048d3fe3f0cfd510d563d/Kewj-_5RBWglSM7_0bfWC.gif" width="576" height="204" alt="" loading="lazy"></span>
 <h3>모델 주도 context 관리: <br>모델이 직접 compaction 시점을 정해요</h3>
 <p class="meta">에이전트 · ★ 2,357</p>
 </a>
-<a class="item agent" href="issues/2026-W48/#m3">
+<a class="item agent more" href="issues/2026-W48/#m3">
 <span class="thumb agent"><img src="https://arxiv.org/html/2611.30013v1/bench_assets.png" width="576" height="169" alt="" loading="lazy"></span>
 <h3>3AGameFactory-Motion: <br>에이전트 기반 3D 리깅과 복잡한 동작 생성</h3>
 <p class="meta">에이전트 · ★ 1,439</p>
 </a>
-<a class="item agent" href="issues/2026-W48/#m4">
+<a class="item agent more" href="issues/2026-W48/#m4">
 <span class="thumb agent"><img src="https://raw.githubusercontent.com/uclanlp/OpenVLHarness/HEAD/assets/teaser.png" width="576" height="210" alt="" loading="lazy"></span>
 <h3>ToolSmith: <br>멀티모달 검색 에이전트의 도구 자동 생성</h3>
 <p class="meta">에이전트 · ★ 724</p>
 </a>
-<a class="item llm" href="issues/2026-W48/#m5">
+<a class="item llm more" href="issues/2026-W48/#m5">
 <span class="thumb llm own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
 <h3>Clover-35B-A3B-Preview: <br>MoE diffusion 언어 모델</h3>
 <p class="meta">LLM · ★ 170</p>
 </a>
-<a class="item agent" href="issues/2026-W48/#m6">
+<a class="item agent more" href="issues/2026-W48/#m6">
 <span class="thumb agent"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a229ac6bf0e800fea93b710/1Vr4WiRe7msJQg8N2Ve7R.png" width="576" height="437" alt="" loading="lazy"></span>
 <h3>Duopra: <br>말하면서 도구까지 부르는 full-duplex 모델</h3>
 <p class="meta">에이전트 · ★ 169</p>
 </a>
-<a class="item llm" href="issues/2026-W48/#m7">
+<a class="item llm more" href="issues/2026-W48/#m7">
 <span class="thumb llm"><img src="https://raw.githubusercontent.com/hustvl/MoLT/HEAD/assets/molt_intro_results.png" width="576" height="350" alt="" loading="lazy"></span>
 <h3>MoLT: <br>루프 간 KV 메모리를 재사용하는 Transformer</h3>
 <p class="meta">LLM · ★ 131</p>
 </a>
-<a class="item agent" href="issues/2026-W48/#m8">
+<a class="item agent more" href="issues/2026-W48/#m8">
 <span class="thumb agent"><img src="https://arxiv.org/html/2611.34232v1/Figure_2.png" width="576" height="331" alt="" loading="lazy"></span>
 <h3>OS-Omni: <br>6개 플랫폼 장기 작업 에이전트 벤치마크</h3>
 <p class="meta">에이전트 · ★ 114</p>
 </a>
-<a class="item vision" href="issues/2026-W48/#m9">
+<a class="item vision more" href="issues/2026-W48/#m9">
 <span class="thumb vision"><img src="https://arxiv.org/html/2611.34929v1/fig_method.png" width="576" height="248" alt="" loading="lazy"></span>
 <h3>PixelMatte: <br>pixel-space diffusion transformer로 정밀한 이미지 matting</h3>
 <p class="meta">비전 · ★ 100</p>
@@ -525,7 +725,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <p class="meta">이미지/비디오 생성 · ★ 235</p>
 </a>
 </div>
-<p class="go"><a href="issues/2026-W48/">이번 호 전체 읽기 →</a></p>
+<p class="go"><a href="issues/2026-W52/">이번 호 전체 읽기 →</a></p>
 </div>
 </section>
 
@@ -534,6 +734,26 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <h2 class="t">지난 호 다시 보기</h2>
 <p class="d">메일로 보낸 뉴스레터를 모두 모아 뒀어요.</p>
 <div class="issues">
+<a class="issue" href="issues/2026-W51/">
+<span class="cover" aria-hidden="true"><b>12.21</b><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-read.png" alt="" loading="lazy"></span>
+<h3>🤖 에이전트 여럿이 함께 일하면? <br>이번 주 AI 모델 10</h3>
+<p class="meta">2026.12.21 월요일 · 모델 10개</p>
+</a>
+<a class="issue" href="issues/2026-W50/">
+<span class="cover" aria-hidden="true"><b>12.14</b><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-tool.png" alt="" loading="lazy"></span>
+<h3>🛠️ 작은 GPU로 거대 모델 학습 <br>이번 주 AI 모델 10</h3>
+<p class="meta">2026.12.14 월요일 · 모델 10개</p>
+</a>
+<a class="issue" href="issues/2026-W49/">
+<span class="cover" aria-hidden="true"><b>12.07</b><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-wave.png" alt="" loading="lazy"></span>
+<h3>🔍 휘어진 문서도 읽는 OCR <br>이번 주 AI 모델 10</h3>
+<p class="meta">2026.12.07 월요일 · 모델 10개</p>
+</a>
+<a class="issue" href="issues/2026-W48/">
+<span class="cover" aria-hidden="true"><b>11.30</b><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" alt="" loading="lazy"></span>
+<h3>🎬 긴 영상 속 인물이 안 변한다? <br>이번 주 AI 모델 9</h3>
+<p class="meta">2026.11.30 월요일 · 모델 9개</p>
+</a>
 <a class="issue" href="issues/2026-W47/">
 <span class="cover" aria-hidden="true"><b>11.23</b><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-read.png" alt="" loading="lazy"></span>
 <h3>🤖 지난 대화를 기억하는 에이전트? <br>이번 주 AI 모델 10</h3>

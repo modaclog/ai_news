@@ -1,0 +1,396 @@
+{
+  "issue_id": "2026-W51",
+  "count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "paper_id": "2612.18082",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/camel-ai/camel/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/camel-ai/camel/blob/HEAD/LICENSE",
+        "https://github.com/camel-ai/camel"
+      ]
+    },
+    {
+      "rank": 2,
+      "paper_id": "2612.24780",
+      "model_id": "baidu/Unlimited-SVG",
+      "linked_models": [
+        {
+          "id": "baidu/Unlimited-SVG",
+          "gated": false
+        },
+        {
+          "id": "Xylolabs/Unlimited-SVG-MLX-8bit",
+          "gated": false
+        },
+        {
+          "id": "Xylolabs/Unlimited-SVG-MLX-4bit",
+          "gated": false
+        },
+        {
+          "id": "Xylolabs/Unlimited-SVG-MLX-5bit",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "baidu/Unlimited-SVG",
+        "fffiloni/unlimited-svg-studio",
+        "akhaliq/Unlimited-SVG-ZeroGPU",
+        "jacksrim/AI-Unlimited-SVG",
+        "FamerBoyPro/Unlimited-SVG",
+        "hugging-apps/baidu-unlimited-svg",
+        "linoyts/Unlimited-SVG-WebGPU",
+        "cdr6934/Unlimited-SVG"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "mit",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 3336106240,
+        "parameters": {
+          "BF16": 3336106240
+        }
+      },
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/baidu/Unlimited-SVG/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/baidu/Unlimited-SVG",
+        "https://huggingface.co/spaces/baidu/Unlimited-SVG",
+        "https://github.com/baidu/Unlimited-SVG/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 3,
+      "paper_id": "2612.18943",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "NOASSERTION",
+        "name": "Other",
+        "html_url": "https://github.com/QwenLM/Qwen-Image-2.1/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/QwenLM/Qwen-Image-2.1/blob/HEAD/LICENSE",
+        "https://github.com/QwenLM/Qwen-Image-2.1"
+      ]
+    },
+    {
+      "rank": 4,
+      "paper_id": "2612.20156",
+      "model_id": "Aratako/Irodori-TTS-v5-Small",
+      "linked_models": [
+        {
+          "id": "Aratako/Irodori-TTS-v5-Small",
+          "gated": false
+        },
+        {
+          "id": "Aratako/Irodori-TTS-v5-Small-MF",
+          "gated": false
+        },
+        {
+          "id": "Aratako/Semantic-DACVAE-Japanese-32dim",
+          "gated": false
+        },
+        {
+          "id": "Aratako/Semantic-DACVAE-Japanese-32dim-Fast-Decoder",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "Aratako/Irodori-TTS-v5-Small-Demo"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "mit",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 1187037745,
+        "parameters": {
+          "F32": 1186935331,
+          "I8": 102414
+        }
+      },
+      "base_model_tags": [
+        "base_model:Aratako/Irodori-TTS-v4.1-Small",
+        "base_model:finetune:Aratako/Irodori-TTS-v4.1-Small"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/Aratako/Irodori-TTS/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/Aratako/Irodori-TTS-v5-Small",
+        "https://huggingface.co/spaces/Aratako/Irodori-TTS-v5-Small-Demo",
+        "https://github.com/Aratako/Irodori-TTS/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 5,
+      "paper_id": "2612.27215",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/NVlabs/fastgen/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/NVlabs/fastgen/blob/HEAD/LICENSE",
+        "https://github.com/NVlabs/fastgen"
+      ]
+    },
+    {
+      "rank": 6,
+      "paper_id": "2612.22573",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/DeepCybo-PhysAI/360-JEPA/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/DeepCybo-PhysAI/360-JEPA/blob/HEAD/LICENSE",
+        "https://github.com/DeepCybo-PhysAI/360-JEPA"
+      ]
+    },
+    {
+      "rank": 7,
+      "paper_id": "2612.19976",
+      "model_id": "Valen-Team/Valen-Decision-1.5-4B",
+      "linked_models": [
+        {
+          "id": "Valen-Team/Valen-Decision-1.5-0.8B",
+          "gated": false
+        },
+        {
+          "id": "Valen-Team/Valen-Decision-1.5-9B",
+          "gated": false
+        },
+        {
+          "id": "Valen-Team/Valen-Decision-1.5-4B",
+          "gated": false
+        },
+        {
+          "id": "Valen-Team/Valen-Decision-1.5-2B",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "Valen-Team/Valen-API"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 4547291949,
+        "parameters": {
+          "BF16": 4539265536,
+          "F32": 8026413
+        }
+      },
+      "base_model_tags": [
+        "base_model:Qwen/Qwen3.5-4B",
+        "base_model:finetune:Qwen/Qwen3.5-4B"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/Valen-Team/Valen/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B",
+        "https://huggingface.co/spaces/Valen-Team/Valen-API",
+        "https://github.com/Valen-Team/Valen/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 8,
+      "paper_id": "2612.25075",
+      "model_id": "weightspacelabs/theta-200M",
+      "linked_models": [
+        {
+          "id": "weightspacelabs/theta-3B",
+          "gated": false
+        },
+        {
+          "id": "weightspacelabs/theta-1B",
+          "gated": false
+        },
+        {
+          "id": "weightspacelabs/theta-200M",
+          "gated": false
+        },
+        {
+          "id": "Xylolabs/theta-200m-Tenstorrent-Tensix",
+          "gated": false
+        }
+      ],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": {
+        "license": "mit",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/weightspacelabs/theta/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/weightspacelabs/theta-200M",
+        "https://github.com/weightspacelabs/theta/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 9,
+      "paper_id": "2612.12697",
+      "model_id": "Soul-AILab/Loxi-Edit",
+      "linked_models": [
+        {
+          "id": "Soul-AILab/Loxi-Edit",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "zhendch/loxi-edit",
+        "xiaoxin03/loxi-edit"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [
+        "base_model:Wan-AI/Wan2.1-T2V-1.3B",
+        "base_model:finetune:Wan-AI/Wan2.1-T2V-1.3B"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/Soul-AILab/Loxi-Edit/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/Soul-AILab/Loxi-Edit",
+        "https://huggingface.co/spaces/zhendch/loxi-edit",
+        "https://github.com/Soul-AILab/Loxi-Edit/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 10,
+      "paper_id": "2612.27220",
+      "model_id": "facebook/DeFormer",
+      "linked_models": [
+        {
+          "id": "facebook/DeFormer",
+          "gated": false
+        },
+        {
+          "id": "sfrav/DeFormer_s_onnx_split",
+          "gated": false
+        },
+        {
+          "id": "cocktailpeanut/deformer",
+          "gated": false
+        },
+        {
+          "id": "jasperketon3/DeFormer-MLX",
+          "gated": false
+        }
+      ],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": {
+        "license": "cc-by-nc-4.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "CC-BY-NC-4.0",
+        "name": "CC-BY-NC-4.0",
+        "html_url": "https://github.com/facebookresearch/DeFormer/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/facebook/DeFormer",
+        "https://github.com/facebookresearch/DeFormer/blob/HEAD/LICENSE"
+      ]
+    }
+  ]
+}

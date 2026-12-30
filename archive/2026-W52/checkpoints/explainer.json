@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "issue_id": "2026-W52",
+  "stage": "explainer",
+  "data": {
+    "topic": "Full-duplex: 들으면서 동시에 움직이는 방식",
+    "body_ko": "보통 음성 비서는 내 말이 끝나야 답을 시작하고, 답하는 동안에는 새 말을 잘 듣지 못해요. full-duplex는 듣는 쪽과 행동하는 쪽을 동시에 열어 둬서 서로 기다리지 않게 해요. MiniSkydive는 보고 듣는 일과 컴퓨터를 조작하는 일을 따로 돌려요. 그래서 설명을 듣는 중에 먼저 움직이고, 도중에 말을 바꾸면 바로 방향을 틀 수 있어요.",
+    "related_ranks": [
+      1
+    ],
+    "point_ko": "말이 끝나길 기다리지 않고 바로 반응해요.",
+    "example_ko": "무전기는 한 사람이 말하는 동안 상대가 기다려야 하지만 전화는 중간에 끼어들 수 있어요. full-duplex는 전화 쪽에 가까워요.",
+    "image": {
+      "url": "https://raw.githubusercontent.com/MiG-NJU/MiniSkydive/HEAD/assets/skydive-arena-overview.png",
+      "width": 576,
+      "height": 307
+    }
+  }
+}

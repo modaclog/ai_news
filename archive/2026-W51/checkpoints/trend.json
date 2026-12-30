@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "issue_id": "2026-W51",
+  "stage": "trend",
+  "data": "이번 주에는 만들고 고치는 모델이 많았어요. Unlimited SVG는 그림을 SVG로 옮기고, Qwen-Image-2.1은 이미지 생성과 편집을 함께 맡아요. 소리 쪽에서는 일본어를 읽어 주는 Irodori-TTS와 노래를 악기별로 나누는 DeFormer가 올라왔어요."
+}

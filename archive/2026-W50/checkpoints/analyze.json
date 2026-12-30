@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "issue_id": "2026-W50",
+  "stage": "analyze",
+  "data": [
+    {
+      "rank": 1,
+      "paper_id": "2612.13730",
+      "title_en": "KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning",
+      "upvotes": 19,
+      "num_comments": 5,
+      "github_stars": 19775,
+      "submitted_on_daily_at": "2026-12-11",
+      "affiliation": "KVCache.ai",
+      "hf_url": "https://huggingface.co/papers/2612.13730",
+      "arxiv_url": "https://arxiv.org/abs/2612.13730",
+      "github_url": "https://github.com/kvcache-ai/ktransformers",
+      "project_url": null,
+      "title_ko": "KTransformers-FineTune: 적은 GPU 메모리로 거대 MoE 학습",
+      "ai_type": "LLM",
+      "summary_ko": "아주 큰 MoE 모델을 작은 GPU와 CPU만으로 fine-tuning하게 해 주는 시스템이에요.",
+      "summary_lines_ko": [
+        "GPU에 다 올리지 못하는 모델을 CPU와 나눠 계산하면서 학습시켜요. 데이터를 밖으로 내보내지 않고 모델을 내 일에 맞출 수 있어요.",
+        "전에는 CPU 쪽을 창고처럼만 써서 데이터를 옮기느라 느렸는데요. 이제는 CPU도 계산을 같이 맡아요.",
+        "처리 속도가 기존 방식의 4.0배에서 16.1배였어요. 671B 크기의 DeepSeek 모델도 GPU 메모리 10GB와 CPU로 fine-tuning했대요."
+      ],
+      "use_idea_ko": "밖으로 못 보내는 데이터로 큰 모델을 학습시킬 때 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "MoE fine-tuning 시스템",
+        "architecture_ko": "GPU-CPU 공동 계산, layout-aware 메모리 엔진, LoRA Experts",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "직접 가진 장비에서 모델을 학습시키는 시스템이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 2,
+      "paper_id": "2612.15631",
+      "title_en": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "upvotes": 72,
+      "num_comments": 5,
+      "github_stars": 3142,
+      "submitted_on_daily_at": "2026-12-11",
+      "affiliation": "Qwen",
+      "hf_url": "https://huggingface.co/papers/2612.15631",
+      "arxiv_url": "https://arxiv.org/abs/2612.15631",
+      "github_url": "https://github.com/QwenLM/Qwen-SVG",
+      "project_url": "https://qwen.ai/blog?id=qwen-svg&show-html=home",
+      "title_ko": "Qwen-SVG: 그림도 영상도 소리도 코드로 만드는 생성",
+      "ai_type": "이미지/비디오 생성",
+      "summary_ko": "글자, 그림, 영상, 소리를 모두 코드로 써서 만들어 내는 모델이에요.",
+      "summary_lines_ko": [
+        "그림의 선과 색, 물체의 움직임, 소리까지 코드로 적어요. 그 코드를 실행하면 눈에 보이고 귀에 들리는 결과물이 나와요.",
+        "보통은 이미지와 소리를 뜻을 알기 어려운 숫자로 압축해 다뤘는데요. 코드로 적으면 무엇을 그리는지 드러나고 값을 바꿔 조절할 수도 있어요.",
+        "아홉 가지 작업을 코드 생성이라는 한 가지 방식으로 해냈어요."
+      ],
+      "use_idea_ko": "움직이는 그림을 코드로 만들어 고쳐 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "코드 기반 멀티모달 생성 모델",
+        "architecture_ko": "CodeLanguage, CodeImage, CodeVideo, CodeAudio 코드 표현",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "기법 적용 가능",
+        "reason_ko": "대화에서 그림이나 애니메이션을 SVG 코드로 써 달라고 해 볼 수 있어요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 3,
+      "paper_id": "2612.15097",
+      "title_en": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+      "upvotes": 63,
+      "num_comments": 2,
+      "github_stars": 1954,
+      "submitted_on_daily_at": "2026-12-10",
+      "affiliation": "Tencent",
+      "hf_url": "https://huggingface.co/papers/2612.15097",
+      "arxiv_url": "https://arxiv.org/abs/2612.15097",
+      "github_url": "https://github.com/Tencent/WeMM-Embedding",
+      "project_url": null,
+      "title_ko": "WeMM-Embedding-Omni: 글로 영상도 찾는 embedding",
+      "ai_type": "멀티모달",
+      "summary_ko": "글, 이미지, 문서, 소리, 영상을 한 기준으로 비교하고 찾게 해 주는 모델이에요.",
+      "summary_lines_ko": [
+        "무엇을 넣든 뜻을 담은 숫자 묶음, 그러니까 embedding으로 바꿔 줘요. 뜻이 비슷한 것끼리 가까워져서 서로 찾아낼 수 있어요.",
+        "소리가 함께 있는 영상을 그대로 받고 여러 종류를 섞어 넣어도 돼요. 크기도 0.9B부터 35B까지 골라 쓸 수 있어요.",
+        "여러 종류의 자료를 다루는 시험인 MMEB-v3에서 가장 큰 모델이 65.4점을 받았어요. 0.9B 모델도 더 큰 기존 모델 대부분보다 높았대요."
+      ],
+      "use_idea_ko": "글로 사진, 문서, 영상을 한꺼번에 검색하는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "omnimodal embedding 모델",
+        "architecture_ko": "bi-encoder, 3단계 학습, 0.9B부터 35B-A3B까지",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "검색 시스템에 직접 붙여야 하는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 4,
+      "paper_id": "2612.03822",
+      "title_en": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
+      "upvotes": 28,
+      "num_comments": 2,
+      "github_stars": 1869,
+      "submitted_on_daily_at": "2026-12-07",
+      "affiliation": "Peking University",
+      "hf_url": "https://huggingface.co/papers/2612.03822",
+      "arxiv_url": "https://arxiv.org/abs/2612.03822",
+      "github_url": "https://github.com/OpenDCAI/GameFactory-3A",
+      "project_url": null,
+      "title_ko": "Inverse VFX: 글과 영상에서 게임 효과를 복원하는 모델",
+      "ai_type": "이미지/비디오 생성",
+      "summary_ko": "글이나 참고 영상을 넣으면 게임 엔진에서 돌아가는 시각 효과를 만들어 줘요.",
+      "summary_lines_ko": [
+        "원하는 효과를 effect tree라는 정해진 형식의 프로그램으로 적어요. 그걸 Unreal Engine이나 Unity, Godot의 효과로 바꿔요.",
+        "영상 생성 모델의 결과는 고칠 수 없는 픽셀이고, 엔진 코드를 바로 쓰게 하면 오류가 조용히 지나갔는데요. 형식을 정해 두고 그 안에서만 쓰게 했어요.",
+        "모델이 만든 효과는 모두 UE에서 실행되고 화면에 그려졌어요. 다만 이 작은 모델은 아직 큰 agent보다 점수가 많이 낮대요."
+      ],
+      "use_idea_ko": "게임에 넣을 시각 효과를 글로 설명해 만들 수 있어요.",
+      "model_info": {
+        "kind_ko": "게임 VFX 생성 모델",
+        "architecture_ko": "effect tree를 쓰는 LLM, grammar constraint, 엔진별 실행기",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "기법 적용 가능",
+        "reason_ko": "효과를 정해진 형식의 트리로 먼저 적게 하는 방식을 따라 할 수 있어요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 5,
+      "paper_id": "2612.05429",
+      "title_en": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+      "upvotes": 205,
+      "num_comments": 3,
+      "github_stars": 1663,
+      "submitted_on_daily_at": "2026-12-08",
+      "affiliation": "Tsinghua University",
+      "hf_url": "https://huggingface.co/papers/2612.05429",
+      "arxiv_url": "https://arxiv.org/abs/2612.05429",
+      "github_url": "https://github.com/shengshu-ai/Vidu-S3",
+      "project_url": "https://github.com/shengshu-ai/Vidu-S3",
+      "title_ko": "Vidu S3: 캐릭터, 편집, 게임을 실시간 영상으로",
+      "ai_type": "이미지/비디오 생성",
+      "summary_ko": "말을 걸면 반응하는 캐릭터와 영상 편집, 게임 화면을 실시간으로 만드는 모델이에요.",
+      "summary_lines_ko": [
+        "캐릭터용, 편집용, 게임용 모델이 따로 있어요. 영상이 흘러가는 도중에 캐릭터 옷을 바꾸거나 배경을 바꿀 수 있어요.",
+        "게임용 모델은 agent가 게임 코드를 쓰고, 영상 모델이 거친 화면을 원하는 화풍으로 그려요. 왼쪽 눈과 오른쪽 눈 화면을 맞춰 내보내기도 해요.",
+        "일반 소비자용 GPU에서 1080p 영상을 실시간으로 내보낸다고 해요."
+      ],
+      "use_idea_ko": "실시간 방송에서 캐릭터나 배경을 바꾸는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "실시간 영상 생성 모델군",
+        "architecture_ko": "대형 MoE backbone 기반 스트리밍 영상 모델",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "영상을 실시간으로 만드는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 6,
+      "paper_id": "2612.11484",
+      "title_en": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "upvotes": 19,
+      "num_comments": 2,
+      "github_stars": 1311,
+      "submitted_on_daily_at": "2026-12-08",
+      "affiliation": "MiniMax",
+      "hf_url": "https://huggingface.co/papers/2612.11484",
+      "arxiv_url": "https://arxiv.org/abs/2612.11484",
+      "github_url": "https://github.com/minimax-ai/minimax-m4",
+      "project_url": null,
+      "title_ko": "MiniMax-M4: 긴 코딩과 agent 작업을 맡는 open-weight 모델",
+      "ai_type": "LLM",
+      "summary_ko": "긴 코딩과 여러 단계로 이어지는 일을 맡길 수 있는 open-weight 모델이에요.",
+      "summary_lines_ko": [
+        "여러 종류의 입력을 함께 배운 2.74T 크기의 MoE 모델이에요. 답할 때는 그중 66B만 골라 계산해요.",
+        "읽은 내용을 담아 두는 KV cache는 GPU 메모리를 많이 차지하는데요. M4는 이걸 SSD로 옮겨 두면서도 응답이 늦어지지 않게 했어요.",
+        "긴 코딩과 agent 작업에서 다른 모델과 겨룰 만한 점수를 냈어요. Ascend 950DT에서는 GB300에서 돌린 더 작은 모델 여럿보다 빨랐대요."
+      ],
+      "use_idea_ko": "긴 코드를 읽고 고치는 일을 맡기는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "open-weight 멀티모달 MoE 모델",
+        "architecture_ko": "MoE, MiniMax Sparse Attention 2, 1M-token context",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "직접 서버에 올려 쓰는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 7,
+      "paper_id": "2612.10354",
+      "title_en": "Nanolize Code with Agents",
+      "upvotes": 26,
+      "num_comments": 3,
+      "github_stars": 1086,
+      "submitted_on_daily_at": "2026-12-08",
+      "affiliation": "NVIDIA",
+      "hf_url": "https://huggingface.co/papers/2612.10354",
+      "arxiv_url": "https://arxiv.org/abs/2612.10354",
+      "github_url": "https://github.com/NVlabs/nanolize",
+      "project_url": "https://nvlabs.github.io/nanolize/",
+      "title_ko": "nanolize: 기능은 그대로 두고 코드를 줄이는 agent",
+      "ai_type": "에이전트",
+      "summary_ko": "쌓여서 무거워진 코드를 기능은 그대로 두고 짧게 다시 써 주는 방법이에요.",
+      "summary_lines_ko": [
+        "agent가 저장소의 동작을 정리한 명세를 보고 코드를 처음부터 다시 써요. 원래 코드로 만든 검사를 먼저 고정해 두고 새 코드가 통과하는지 봐요.",
+        "줄 수만 줄이면 복잡한 구조가 그대로 남는데요. nanolize는 다시 쓰는 일과 검사하는 일을 나눠서 구조까지 정리해요.",
+        "공개 저장소 아홉 개에서 코드 양이 평균 45.3% 줄었고 검사도 모두 통과했어요. Detectron2를 이해하는 작업에서는 token을 36.5% 덜 썼대요."
+      ],
+      "use_idea_ko": "오래된 코드를 agent가 읽기 쉽게 줄이는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "코드 재작성 agent 방법",
+        "architecture_ko": "동작 명세 작성, 검사 고정, agent의 재작성과 검증",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "기법 적용 가능",
+        "reason_ko": "검사를 먼저 고정하고 코드를 다시 쓰게 하는 순서를 따라 할 수 있어요."
+      },
+      "skill_gpt": {
+        "fit": "Claude Skill",
+        "reason_ko": "명세 작성, 검사 고정, 재작성 순서를 지시문으로 적어 둘 수 있어요."
+      }
+    },
+    {
+      "rank": 8,
+      "paper_id": "2612.12517",
+      "title_en": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+      "upvotes": 49,
+      "num_comments": 4,
+      "github_stars": 827,
+      "submitted_on_daily_at": "2026-12-09",
+      "affiliation": "Adventists.ai",
+      "hf_url": "https://huggingface.co/papers/2612.12517",
+      "arxiv_url": "https://arxiv.org/abs/2612.12517",
+      "github_url": "https://github.com/adventists-ai/sophon-realtime",
+      "project_url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B",
+      "title_ko": "Sophon-Realtime v2: 말하면서 생각하는 음성 모델",
+      "ai_type": "음성",
+      "summary_ko": "말을 시작하고도 속으로 계속 생각해서 빠르고 정확하게 답하는 음성 모델이에요.",
+      "summary_lines_ko": [
+        "한 모델이 뉴스 진행자와 PD 역할을 나눠 맡아요. 진행자는 끊기지 않게 말을 이어 가고, PD는 답을 따져서 귀띔해 줘요.",
+        "빨리 말하기 시작하면 틀린 답을 뱉고 나중에 고치기 쉬운데요. 근거가 나오기 전에는 결론이나 숫자를 말하지 않게 했어요.",
+        "음성으로 묻고 답하는 Big Bench Audio에서 정답률이 83.1%에서 97.6%로 올랐어요. 첫 소리가 나오기까지는 0.34초 늘었대요."
+      ],
+      "use_idea_ko": "어려운 질문에도 바로 대답하는 음성 비서에 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "full-duplex 음성 대화 모델",
+        "architecture_ko": "audio-language model, anchor와 producer 역할 분담",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "소리를 직접 듣고 말하는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 9,
+      "paper_id": "2612.11880",
+      "title_en": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+      "upvotes": 31,
+      "num_comments": 2,
+      "github_stars": 507,
+      "submitted_on_daily_at": "2026-12-09",
+      "affiliation": "VAST-AI-Research",
+      "hf_url": "https://huggingface.co/papers/2612.11880",
+      "arxiv_url": "https://arxiv.org/abs/2612.11880",
+      "github_url": "https://github.com/VAST-AI-Research/EdenLive",
+      "project_url": "https://vast-eden.ai/?p=edenlive",
+      "title_ko": "EdenLive: 거친 화면을 실시간 영상으로 바꾸는 렌더러",
+      "ai_type": "이미지/비디오 생성",
+      "summary_ko": "게임 엔진의 거친 화면을 실시간으로 자세한 영상으로 바꿔 주는 모델이에요.",
+      "summary_lines_ko": [
+        "간단한 모형 화면이나 직접 찍은 영상에 첫 장면 그림과 설명을 더해 넣어요. 그러면 움직임을 따라가면서 원하는 모습으로 그려 줘요.",
+        "게임 규칙과 물체 위치는 코드나 엔진이 맡고 EdenLive는 그리는 일만 해요. 그래서 세계의 상태를 직접 들여다보고 바꿀 수 있어요.",
+        "720P 영상을 GPU 한 장에서 초당 24장 넘게 그려 냈어요. 참고 영상을 잘 따라가면서 화질도 좋았대요."
+      ],
+      "use_idea_ko": "게임 시제품 화면을 원하는 화풍으로 바로 볼 수 있어요.",
+      "model_info": {
+        "kind_ko": "실시간 영상 렌더링 모델",
+        "architecture_ko": "vision encoder로 조건을 주는 autoregressive 영상 모델",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "영상을 실시간으로 그리는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 10,
+      "paper_id": "2612.13700",
+      "title_en": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+      "upvotes": 60,
+      "num_comments": 2,
+      "github_stars": 431,
+      "submitted_on_daily_at": "2026-12-09",
+      "affiliation": "alibaba",
+      "hf_url": "https://huggingface.co/papers/2612.13700",
+      "arxiv_url": "https://arxiv.org/abs/2612.13700",
+      "github_url": "https://github.com/TaobaoTmall-AlgorithmProducts/WearAct",
+      "project_url": "https://taobaotmall-algorithmproducts.github.io/wearact/",
+      "title_ko": "WearAct: 옷을 만지는 동작까지 살리는 영상 가상 피팅",
+      "ai_type": "이미지/비디오 생성",
+      "summary_ko": "영상 속 내 옷을 실시간으로 바꾸고 재킷을 여는 동작까지 살려 주는 모델이에요.",
+      "summary_lines_ko": [
+        "내 영상과 옷 사진을 넣으면 그 옷을 입은 영상이 이어서 나와요. 모자를 올리거나 재킷을 열 때도 옷이 함께 움직여요.",
+        "옷을 만지는 순간에 맞춘 reinforcement learning을 새로 넣었어요. 지금 화면과 함께 뒤에 이어질 장면까지 보고 점수를 매겨요.",
+        "공개 시험과 직접 만든 WearAct-Bench에서 모두 기존 방법보다 점수가 높았어요. WearAct-Bench는 옷 모양과 동작 반응 등을 재는 시험이에요."
+      ],
+      "use_idea_ko": "옷을 사기 전에 입고 움직이는 모습을 볼 수 있어요.",
+      "model_info": {
+        "kind_ko": "영상 virtual try-on 모델",
+        "architecture_ko": "확인 필요",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "영상 속 옷을 바꾸는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    }
+  ]
+}

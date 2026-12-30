@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "issue_id": "2026-W50",
+  "stage": "explainer",
+  "data": {
+    "topic": "Mixture of Experts: 전문가를 골라 계산하는 구조",
+    "body_ko": "모델을 키우면 아는 것은 늘지만 답할 때마다 계산할 양도 같이 늘어요. Mixture of Experts, 줄여서 MoE는 모델 안에 expert라는 작은 묶음을 여러 개 두고 그때그때 몇 개만 골라 써요. 대신 쓰지 않는 expert도 어딘가에는 올려 둬야 해서 메모리가 많이 들어요. KTransformers-FineTune은 GPU에 다 올리지 못하는 부분을 CPU가 함께 계산해서 이 문제를 풀어요.",
+    "related_ranks": [
+      1,
+      6,
+      5
+    ],
+    "point_ko": "모델이 커도 매번 일부만 계산하면 돼요.",
+    "example_ko": "큰 병원에 의사가 많아도 감기에 걸리면 내과 선생님만 만나면 돼요. 다만 선생님이 모두 출근해 있으려면 진료실은 넉넉해야 해요.",
+    "image": {
+      "url": "https://raw.githubusercontent.com/kvcache-ai/ktransformers/HEAD/doc/assets/llamafactory-kt-integration-overview.png",
+      "width": 576,
+      "height": 324
+    }
+  }
+}

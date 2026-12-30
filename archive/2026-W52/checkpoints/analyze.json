@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "issue_id": "2026-W52",
+  "stage": "analyze",
+  "data": [
+    {
+      "rank": 1,
+      "paper_id": "2612.35593",
+      "title_en": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "upvotes": 92,
+      "num_comments": 6,
+      "github_stars": 1506,
+      "submitted_on_daily_at": "2026-12-23",
+      "affiliation": "Nanjing University",
+      "hf_url": "https://huggingface.co/papers/2612.35593",
+      "arxiv_url": "https://arxiv.org/abs/2612.35593",
+      "github_url": "https://github.com/MiG-NJU/MiniSkydive",
+      "project_url": "https://miniskydive.github.io/",
+      "title_ko": "MiniSkydive: 말하는 동안 함께 움직이는 컴퓨터 조작 agent",
+      "ai_type": "에이전트",
+      "summary_ko": "말하는 중에도 화면을 보며 컴퓨터를 대신 조작해 주는 에이전트예요.",
+      "summary_lines_ko": [
+        "화면을 보고 목소리를 듣는 일과 컴퓨터를 조작하는 일을 따로 돌려요. 그래서 말이 끝나기 전에 움직이고, 끼어들면 바로 반응해요.",
+        "기존 공개 agent는 차례를 주고받으며 느리게 생각했는데요. 간단한 조작은 바로 하고 어려운 일만 깊이 생각하게 했어요. 모델을 추가로 학습시키지도 않아요.",
+        "컴퓨터 조작 시험인 OSWorld-Verified에서 깊이 생각하는 agent와 비슷한 점수를 18.4% 적은 단계로 냈어요. 비공개인 Skydive보다는 아직 낮대요."
+      ],
+      "use_idea_ko": "말로 시키면서 컴퓨터 작업을 함께 하는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "full-duplex 컴퓨터 조작 agent",
+        "architecture_ko": "인식과 실행 분리, System 1·2가 나눠 쓰는 context",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "기법 적용 가능",
+        "reason_ko": "쉬운 일은 바로 하고 어려운 일만 계획을 세우게 해 볼 수 있어요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 2,
+      "paper_id": "2612.38897",
+      "title_en": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "upvotes": 32,
+      "num_comments": 2,
+      "github_stars": 1338,
+      "submitted_on_daily_at": "2026-12-25",
+      "affiliation": "LMMs-Lab",
+      "hf_url": "https://huggingface.co/papers/2612.38897",
+      "arxiv_url": "https://arxiv.org/abs/2612.38897",
+      "github_url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "project_url": "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/",
+      "title_ko": "LLaVA-OneVision-2.5: 답하면서도 영상을 계속 보는 모델",
+      "ai_type": "멀티모달",
+      "summary_ko": "초당 30장까지 들어오는 영상을 계속 보면서 질문에 답하는 모델이에요.",
+      "summary_lines_ko": [
+        "영상 파일에 담긴 압축 정보를 이용해 변화가 많은 부분을 골라 봐요. 답을 쓰는 동안에도 새 장면을 계속 받아들여요.",
+        "전에는 답을 쓰는 동안 새 장면이 밀렸는데요. 답 쓰는 일을 따로 갈라 냈다가 끝나면 보던 흐름의 기억에 합쳐요.",
+        "긴 답을 쓰는 동안 화면이 밀리는 시간이 25.2초에서 187ms로 줄었어요. 영상 시험 23개 중 22개에서 Qwen3.5-9B보다 점수가 높았대요."
+      ],
+      "use_idea_ko": "실시간 화면을 보며 질문에 답하는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "영상 이해 멀티모달 모델",
+        "architecture_ko": "codec 기반 tokenization, fork-and-commit 추론",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "직접 서버에 올려 쓰는 영상 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 3,
+      "paper_id": "2612.39766",
+      "title_en": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "upvotes": 234,
+      "num_comments": 12,
+      "github_stars": 1252,
+      "submitted_on_daily_at": "2026-12-24",
+      "affiliation": "Natural and Artificial Intelligence Lab",
+      "hf_url": "https://huggingface.co/papers/2612.39766",
+      "arxiv_url": "https://arxiv.org/abs/2612.39766",
+      "github_url": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+      "project_url": "https://website-bench.com/",
+      "title_ko": "WebsiteBench: 써 보기만 하고 웹사이트를 다시 만드는 시험",
+      "ai_type": "에이전트",
+      "summary_ko": "웹사이트를 써 보기만 하고 똑같이 만들 수 있는지 AI를 시험하는 benchmark예요.",
+      "summary_lines_ko": [
+        "agent에게 16시간을 주고 브라우저로 사이트를 둘러보게 해요. 소스 코드는 보여 주지 않고 겉모습과 동작이 같은 복제본을 만들게 해요.",
+        "전문가가 만들고 검토한 full-stack 사이트 70개를 써요. 화면과 함께 여러 단계로 이어지는 동작도 숨겨 둔 검사로 확인해요.",
+        "모델 여덟 개의 통과율은 7.3%에서 26.1% 사이였어요. 시간이 많이 남았는데도 일찍 멈추는 경우가 있었대요."
+      ],
+      "use_idea_ko": "코딩 agent가 웹사이트를 얼마나 잘 만드는지 비교할 수 있어요.",
+      "model_info": {
+        "kind_ko": "웹 개발 agent benchmark",
+        "architecture_ko": "full-stack 사이트 70개, 숨은 검사 46,916개",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "기법 적용 가능",
+        "reason_ko": "사이트를 충분히 둘러본 뒤에 만들게 시키는 방식을 써 볼 수 있어요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 4,
+      "paper_id": "2612.37438",
+      "title_en": "Roll-JEPA: Compressing the World Without Losing Control",
+      "upvotes": 8,
+      "num_comments": 2,
+      "github_stars": 669,
+      "submitted_on_daily_at": "2026-12-24",
+      "affiliation": "Tianjin University",
+      "hf_url": "https://huggingface.co/papers/2612.37438",
+      "arxiv_url": "https://arxiv.org/abs/2612.37438",
+      "github_url": "https://github.com/teee000/Roll-JEPA",
+      "project_url": "https://teee000.github.io/Roll-JEPA/",
+      "title_ko": "Roll-JEPA: 필요한 정보만 남기는 작은 로봇 모델",
+      "ai_type": "기타",
+      "summary_ko": "로봇이 꼭 필요한 정보만 남겨 배우게 해서 작은 모델로도 물건을 다루게 해요.",
+      "summary_lines_ko": [
+        "다음 장면을 예측하면서 쓸모없는 변화는 버려요. 동시에 시범 동작을 따라 배우기 때문에 조작에 필요한 정보는 남아요.",
+        "이런 학습은 모델이 모든 장면을 똑같이 보게 되는 문제가 있어 장치를 더 붙이곤 했는데요. Roll-JEPA는 동작 학습으로 그 문제를 막아요.",
+        "로봇 조작 시험인 LIBERO에서 두 시간 학습하고 96.7% 성공했어요. 쓸 때 모델 크기는 20M이에요."
+      ],
+      "use_idea_ko": "GPU 한 장으로 로봇 팔 동작을 가르치는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "로봇 조작 표현 학습 모델",
+        "architecture_ko": "Joint-Embedding Predictive Architecture, action supervision",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "로봇 동작을 학습시키는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 5,
+      "paper_id": "2612.20556",
+      "title_en": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
+      "upvotes": 15,
+      "num_comments": 14,
+      "github_stars": 520,
+      "submitted_on_daily_at": "2026-12-21",
+      "affiliation": "Shanghai Jiao Tong University",
+      "hf_url": "https://huggingface.co/papers/2612.20556",
+      "arxiv_url": "https://arxiv.org/abs/2612.20556",
+      "github_url": "https://github.com/vharness/veriDSH",
+      "project_url": "https://github.com/vharness/veriDSH",
+      "title_ko": "vHarness: 증명으로 버그를 막는 agent harness",
+      "ai_type": "에이전트",
+      "summary_ko": "에이전트를 돌리는 프로그램의 중심부가 규칙을 지키는지 증명해 둔 구조예요.",
+      "summary_lines_ko": [
+        "agent가 도구를 부르고 멈추는 순서를 작은 kernel 하나가 맡아요. 이 kernel이 늘 규칙대로 움직인다는 걸 수학으로 증명했어요.",
+        "기존 harness는 취소한 뒤에도 파일을 고치는 버그를 거듭 고쳐야 했는데요. 잘 바뀌지 않는 중심부만 떼어 내 증명하고 나머지는 그대로 뒀어요.",
+        "Pi와 DeepSeek Harness에 붙였더니 예전 버그의 52.0%를 막을 수 있었어요. 늘어난 시간은 한 차례에 1ms쯤이래요."
+      ],
+      "use_idea_ko": "취소한 agent가 파일을 계속 고치는 사고를 막을 수 있어요.",
+      "model_info": {
+        "kind_ko": "검증된 agent harness 구조",
+        "architecture_ko": "microkernel 구조, Verus 기반 3층 검증",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "agent를 돌리는 프로그램 내부를 바꾸는 기술이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 6,
+      "paper_id": "2612.29558",
+      "title_en": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
+      "upvotes": 14,
+      "num_comments": 3,
+      "github_stars": 446,
+      "submitted_on_daily_at": "2026-12-21",
+      "affiliation": "AI at Meta",
+      "hf_url": "https://huggingface.co/papers/2612.29558",
+      "arxiv_url": "https://arxiv.org/abs/2612.29558",
+      "github_url": "https://github.com/facebookresearch/ActionMeshV2",
+      "project_url": "https://actionmeshv2.rsabathier.com/",
+      "title_ko": "ActionMeshV2: 3D 캐릭터에 영상 속 동작 입히기",
+      "ai_type": "이미지/비디오 생성",
+      "summary_ko": "3D asset에 영상 속 움직임을 입혀 애니메이션으로 만들어 주는 모델이에요.",
+      "summary_lines_ko": [
+        "3D asset 하나와 영상 하나를 넣으면 모양은 그대로 두고 움직임만 따라 하게 해요.",
+        "전에는 장면마다 3D 모양을 새로 만들어서 점점 망가졌는데요. 이제는 모양을 한 번만 뽑아 고정하고 자세만 만들어요.",
+        "이전 버전인 ActionMesh보다 11배 빨랐어요. 긴 영상에서는 점수가 최대 23% 좋아졌대요."
+      ],
+      "use_idea_ko": "3D 캐릭터에 영상 속 동작을 입히는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "video-to-4D 애니메이션 모델",
+        "architecture_ko": "identity와 pose 분리, motion diffusion model",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "3D 애니메이션을 만드는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 7,
+      "paper_id": "2612.41443",
+      "title_en": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "upvotes": 35,
+      "num_comments": 2,
+      "github_stars": 243,
+      "submitted_on_daily_at": "2026-12-25",
+      "affiliation": "Show Lab",
+      "hf_url": "https://huggingface.co/papers/2612.41443",
+      "arxiv_url": "https://arxiv.org/abs/2612.41443",
+      "github_url": "https://github.com/Enderfga/PixRenderer",
+      "project_url": "https://enderfga.cn/PixRenderer/",
+      "title_ko": "PixRenderer: VAE를 빼서 빨라진 실사 렌더러",
+      "ai_type": "이미지/비디오 생성",
+      "summary_ko": "게임이나 시뮬레이터의 거친 화면을 실사 같은 영상으로 빠르게 바꿔 줘요.",
+      "summary_lines_ko": [
+        "depth 지도나 상자 몇 개처럼 대충 그린 참고 화면을 받아 실사 영상으로 그려요. 참고 화면을 얼마나 따를지도 정할 수 있어요.",
+        "보통은 영상을 압축하고 푸는 VAE를 거치느라 느리고 참고 화면의 색이 묻어났는데요. PixRenderer는 이 과정을 빼고 바로 픽셀을 그려요.",
+        "VAE를 쓰는 같은 모델과 품질은 비슷하고 속도는 두 배였어요. 워크스테이션 GPU 두 장으로 초당 25.65장을 그렸대요."
+      ],
+      "use_idea_ko": "시뮬레이터 화면을 실사처럼 바꾸는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "실시간 영상 렌더링 모델",
+        "architecture_ko": "5B VAE-free 영상 모델, Feature-Coupled Streaming Decoder",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "영상을 실시간으로 그리는 별도 모델이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 8,
+      "paper_id": "2612.41432",
+      "title_en": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "upvotes": 10,
+      "num_comments": 2,
+      "github_stars": 228,
+      "submitted_on_daily_at": "2026-12-25",
+      "affiliation": "Mohamed Bin Zayed University of Artificial Intelligence",
+      "hf_url": "https://huggingface.co/papers/2612.41432",
+      "arxiv_url": "https://arxiv.org/abs/2612.41432",
+      "github_url": "https://github.com/mbzuai-oryx/LoopedWSP",
+      "project_url": "https://mbzuai-oryx.github.io/LoopedWSP/",
+      "title_ko": "Looped WSP: LLM이 가중치를 직접 써 넣은 transformer",
+      "ai_type": "LLM",
+      "summary_ko": "LLM이 알고리즘 한 단계를 작은 모델의 가중치에 직접 써 넣게 하는 방법이에요.",
+      "summary_lines_ko": [
+        "LLM이 계산 한 단계를 transformer 가중치로 적어요. 그 블록을 문제 크기에 맞춰 여러 번 되풀이하면 답이 나와요.",
+        "보통 가중치는 데이터로 학습해서 얻는데요. LLM은 알고리즘을 실행하기보다 설명하기를 훨씬 잘해서 가중치를 직접 쓰게 했어요.",
+        "미로 찾기 시험인 Maze-Hard를 100% 풀었어요. 같은 구조를 보통 방식으로 학습시키면 하나도 풀지 못했대요."
+      ],
+      "use_idea_ko": "답을 아는 모델로 해석 방법을 시험하는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "transformer 가중치 작성 기법",
+        "architecture_ko": "LLM이 작성한 블록을 되풀이하는 looped transformer",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "기법 적용 가능",
+        "reason_ko": "알고리즘 한 단계를 가중치로 적어 달라고 맡겨 볼 수 있어요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 9,
+      "paper_id": "2612.38455",
+      "title_en": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+      "upvotes": 21,
+      "num_comments": 2,
+      "github_stars": 188,
+      "submitted_on_daily_at": "2026-12-24",
+      "affiliation": "Zhejiang University",
+      "hf_url": "https://huggingface.co/papers/2612.38455",
+      "arxiv_url": "https://arxiv.org/abs/2612.38455",
+      "github_url": "https://github.com/ziplab/ZPressor",
+      "project_url": "https://lhmd.top/zpressorpp/",
+      "title_ko": "ZPressor++: 사진이 많아도 버티는 3D 장면 압축",
+      "ai_type": "비전",
+      "summary_ko": "사진이 많아도 메모리가 넘치지 않게 3D 장면을 만들도록 돕는 압축 방법이에요.",
+      "summary_lines_ko": [
+        "여러 각도에서 찍은 사진 중 대표를 고르고 비슷한 사진의 정보를 거기에 모아요. 줄어든 정보로 찍지 않은 각도의 모습을 그려요.",
+        "전에는 대표 사진 수를 미리 정하거나 카메라 위치를 정확히 알아야 했는데요. 이제는 장면에 맞춰 필요한 수를 스스로 정해요.",
+        "사진을 120장까지 넣어도 메모리가 넘치지 않았어요. 여섯 가지 3D 모델에 붙여 봤더니 복원 품질도 꾸준히 올랐대요."
+      ],
+      "use_idea_ko": "많은 사진으로 공간을 3D로 옮기는 데 쓸 수 있어요.",
+      "model_info": {
+        "kind_ko": "3D 장면 입력 압축 기법",
+        "architecture_ko": "spherical RBF 유사도, anchor 선택, AdaLN-Zero 융합",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "3D 모델에 붙여 쓰는 별도 방법이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    },
+    {
+      "rank": 10,
+      "paper_id": "2612.35478",
+      "title_en": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+      "upvotes": 2,
+      "num_comments": 2,
+      "github_stars": 173,
+      "submitted_on_daily_at": "2026-12-24",
+      "affiliation": "ETH Zurich - Computer Vision and Geometry Lab",
+      "hf_url": "https://huggingface.co/papers/2612.35478",
+      "arxiv_url": "https://arxiv.org/abs/2612.35478",
+      "github_url": "https://github.com/cvg/dmap",
+      "project_url": "https://dmap.observer/",
+      "title_ko": "DMap: 촘촘한 matching으로 더 정확한 3D 복원",
+      "ai_type": "비전",
+      "summary_ko": "여러 사진에서 카메라 위치와 3D 모양을 더 정확하게 맞춰 주는 방법이에요.",
+      "summary_lines_ko": [
+        "사진끼리 같은 지점을 촘촘하게 찾아 연결해요. 그다음 카메라 위치와 거리를 한꺼번에 계산해 맞춰요.",
+        "딥러닝만 쓰면 세밀한 오차가 남고, 예전 계산법은 점이 아주 많으면 감당하지 못했는데요. DMap은 둘을 이어 붙였어요.",
+        "3D 복원 시험인 ETH3D에서 카메라 위치를 맞추는 점수가 88.6%까지 올랐어요."
+      ],
+      "use_idea_ko": "여러 장의 사진으로 정밀한 3D 모형을 만들 수 있어요.",
+      "model_info": {
+        "kind_ko": "3D 복원 matching·최적화 기법",
+        "architecture_ko": "고정한 multi-view backbone, dense bundle adjustment",
+        "size": "확인 필요",
+        "training_data": "확인 필요",
+        "release": "확인 필요",
+        "evidence": []
+      },
+      "image": null,
+      "commercial": {
+        "verdict": "확인 필요",
+        "code_license": null,
+        "weights_license": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "poc": {
+        "verdict": "확인 필요",
+        "has_weights": null,
+        "has_code": null,
+        "has_demo": null,
+        "evidence": [],
+        "reason_ko": null
+      },
+      "hardware": {
+        "param_count": null,
+        "est_vram_gb": null,
+        "local_run": "확인 필요",
+        "evidence": []
+      },
+      "claude_gpt": {
+        "verdict": "해당 없음",
+        "reason_ko": "사진으로 3D를 복원하는 별도 방법이에요."
+      },
+      "skill_gpt": {
+        "fit": "해당 없음",
+        "reason_ko": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>👀 말이 끝나기 전에 움직인다? 이번 주 AI 모델 10 · 모닥로그 AI 리포트</title>
+<style>
+body { margin: 0; padding: 0; background-color: #FFFFFF; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+
+@font-face { font-family: "SUIT Variable"; font-weight: 100 900; font-display: swap; src: url("https://silbergirl60.github.io/AI_news_log/assets/web/suit/SUIT-Variable.woff2") format("woff2-variations"); }
+:root { --ink: #111213; --sub: #4E5355; --mut: #6C7173; --gray: #F5F5F5; --line: #EBEBEB; --violet: #6D4AFF; --plum: #5230DB; --lav: #E9E2FF; --tint: #F6F3FF; --font: "SUIT Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.nav-in { max-width: 1248px; margin: 0 auto; padding: 0 24px; }
+.util { border-bottom: 1px solid var(--line); font-size: 12px; line-height: 18px; color: var(--sub); }
+.util .nav-in { display: flex; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+.util a { color: inherit; text-decoration: none; }
+.util a:hover, .gnb a:hover { color: var(--plum); }
+.util a + a { margin-left: 12px; padding-left: 13px; border-left: 1px solid var(--line); }
+.visit b { font-weight: 700; color: var(--plum); font-variant-numeric: tabular-nums; }
+.mast .nav-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-top: 26px; padding-bottom: 16px; }
+.logo { grid-column: 2; font-size: 32px; font-weight: 900; line-height: 40px; letter-spacing: -0.04em; color: var(--ink); text-decoration: none; }
+.nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.nav-links .ico { display: flex; padding: 8px; color: var(--ink); border-radius: 8px; }
+.nav-links .ico:hover { background: var(--gray); }
+.nav-links .nav-cta { font-size: 14px; font-weight: 700; line-height: 20px; color: var(--plum); background: var(--lav); border-radius: 8px; padding: 8px 12px; text-decoration: none; }
+.nav-links .nav-cta:hover { background: #DBD0FF; }
+.gnb { position: sticky; top: 0; z-index: 5; background: #FFFFFF; border-bottom: 1px solid var(--line); }
+.gnb .nav-in { display: flex; justify-content: safe center; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+.gnb .nav-in::-webkit-scrollbar { display: none; }
+.gnb a { flex: none; font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: -0.01em; color: var(--ink); padding: 11px 12px; border-bottom: 3px solid transparent; text-decoration: none; }
+@media (max-width: 900px) {
+  .gnb .nav-in { gap: 0; }
+  .gnb a { padding: 11px; }
+}
+@media (max-width: 767px) {
+  .nav-in { padding: 0 16px; }
+  .util { display: none; }
+  .util:has(.visit:not([hidden])) { display: block; }
+  .util .nav-in { justify-content: center; padding-top: 7px; padding-bottom: 7px; }
+  .util span:not(.visit) { display: none; }
+  .mast .nav-in { grid-template-columns: 1fr auto; padding-top: 18px; padding-bottom: 10px; }
+  .logo { grid-column: 1; font-size: 21px; line-height: 32px; }
+  .nav-links { gap: 4px; }
+  .gnb .nav-in { justify-content: flex-start; gap: 0; padding: 0 6px; }
+  .gnb a { font-size: 15px; padding: 9px 10px; }
+}
+body, table { font-family: var(--font) !important; }
+body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
+[data-card] { scroll-margin-top: 72px; }
+@media (max-width: 680px) {
+  .wrap { width: 100% !important; }
+  .wrap img { max-width: 100% !important; height: auto !important; }
+  .in { padding-left: 16px !important; padding-right: 16px !important; }
+  .h { font-size: 21px !important; }
+  .t { font-size: 20px !important; }
+  .hl { font-size: 25px !important; }
+  .say-o { padding: 0 14px 0 0 !important; }
+  .say-r { padding: 0 0 0 14px !important; }
+  .say-o img { max-width: 144px !important; }
+  .say-t { font-size: 17px !important; }
+}
+</style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FFFFFF;">
+<div class="util"><div class="nav-in">
+<span><a href="https://silbergirl60.github.io/AI_news_log/#subscribe">뉴스레터 무료 구독하기</a><a href="https://silbergirl60.github.io/AI_news_log/#archive">지난 호 보기</a></span>
+<span class="visit" data-visit="https://script.google.com/macros/s/AKfycbwE-1PysSDJn_tkkinRVATaeCqnsm2wOwFCXy0fSrobig7Sb03AEx-ei0so6ueILzRetw/exec" hidden>누적 방문자 <b></b>명</span>
+<script defer src="https://silbergirl60.github.io/AI_news_log/assets/web/visit-v1.js"></script>
+</div></div>
+<header class="mast" data-section="nav"><div class="nav-in">
+<a class="logo" href="https://silbergirl60.github.io/AI_news_log/">모닥로그 AI 리포트</a>
+<div class="nav-links">
+<a class="ico" href="https://silbergirl60.github.io/AI_news_log/search/" aria-label="모델 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.8 4.8"/></svg></a>
+<a class="nav-cta" href="https://silbergirl60.github.io/AI_news_log/#subscribe">구독하기</a>
+</div>
+</div></header>
+<nav class="gnb" aria-label="분야"><div class="nav-in">
+<a href="https://silbergirl60.github.io/AI_news_log/#models">이번 주</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#agent">에이전트</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#llm">LLM</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#visual">이미지·영상</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#vision">비전</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#audio">음성</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#multimodal">멀티모달</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#etc">기타</a>
+<a href="https://silbergirl60.github.io/AI_news_log/#archive">지난 호</a>
+<a href="https://silbergirl60.github.io/AI_news_log/search/">다른 모델 찾기</a>
+</div></nav>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #FFFFFF;">
+<tr><td align="center" style="padding: 0;">
+<table role="presentation" class="wrap" width="640" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; width: 640px; max-width: 640px; background-color: #FFFFFF;">
+<tr data-section="back"><td class="in" style="padding: 24px 24px 0 24px; font-size: 14px; font-weight: bold;"><a href="https://silbergirl60.github.io/AI_news_log/#archive" style="color: #4E5355; text-decoration: none;">← 지난 호 전체 보기</a></td></tr>
+
+<tr data-section="header"><td align="center" class="in" style="padding: 24px 24px 16px 24px; text-align: center; font-size: 14px; line-height: 170%; color: #333638;"><b style="color: #5230DB;">#에이전트 #멀티모달 #기타</b><br>2026.12.28 월요일</td></tr>
+
+<tr data-section="banner"><td class="in" style="padding: 0 24px;"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/hero.jpg" width="592" height="259" alt="신문을 읽는 해달" style="display: block; border: 0; outline: none; text-decoration: none; width: 100%; max-width: 592px; height: auto; border-radius: 8px;"></td></tr>
+
+<tr data-section="hero"><td align="center" class="in hl" style="padding: 28px 24px 0 24px; text-align: center; font-size: 30px; font-weight: bold; line-height: 140%; color: #111213;">👀 말이 끝나기 전에 움직인다?<br>이번 주 AI 모델 10</td></tr>
+
+<tr data-section="greeting"><td class="in" style="padding: 20px 24px 0 24px; font-size: 16px; line-height: 180%; color: #333638;">구독자님, 안녕하세요. 한 주 잘 보내셨나요? 지난주 Hugging Face Papers에 올라온 모델 중 GitHub star를 많이 받은 10개를 골라 왔어요.</td></tr>
+<tr data-section="trend"><td class="in" style="padding: 12px 24px 0 24px; font-size: 16px; line-height: 180%; color: #333638;">이번 주에는 agent가 일하는 방식을 다룬 연구가 앞쪽에 모였어요. MiniSkydive는 말하는 도중에도 컴퓨터를 조작하고, WebsiteBench는 웹사이트를 다시 만들게 시험하고, vHarness는 agent를 돌리는 프로그램을 증명으로 단단하게 해요. DMap과 ZPressor++처럼 사진 여러 장으로 3D를 복원하는 연구도 함께 올랐어요.</td></tr>
+<tr data-section="aside"><td align="center" class="in" style="padding: 32px 24px 0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td align="center" style="background-color: #6D4AFF; border-radius: 8px; padding: 28px 12px;">
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; margin: 0 auto;">
+<tr><td valign="middle" class="say-t" style="padding: 0; font-size: 22px; font-weight: bold; line-height: 150%; color: #FFFFFF;">바쁘면 Top 3만 봐도<br>이번 주 흐름은<br>충분하달!</td>
+<td valign="middle" style="padding: 0 0 0 28px;" class="say-o say-r"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/say-magnifier.gif" width="249" height="175" alt="돋보기를 든 해달" style="display: block; border: 0; outline: none; text-decoration: none;"></td></tr>
+</table>
+</td></tr></table></td></tr>
+
+<tr data-section="top3"><td class="in" style="padding: 56px 24px 0 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td style="padding: 0 0 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="padding: 0 0 12px 0;"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/icon-magnifier.png" width="88" height="88" alt="돋보기를 든 해달" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto;"></td></tr>
+<tr><td align="center" class="h" style="text-align: center; font-size: 24px; font-weight: bold; line-height: 140%; color: #111213;">이번 주 AI 모델 Top 3 🔥<br><span style="font-size: 14px; font-weight: normal; color: #6C7173;">GitHub star 기준</span></td></tr>
+</table></td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m1" data-card="1" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">1위ㅣ에이전트ㅣ★ 1,506</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">MiniSkydive: <br>말하는 동안 함께 움직이는 컴퓨터 조작 agent</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">MiniSkydive: <br>Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://raw.githubusercontent.com/MiG-NJU/MiniSkydive/HEAD/assets/skydive-arena-overview.png" width="576" height="307" alt="MiniSkydive: 말하는 동안 함께 움직이는 컴퓨터 조작 agent 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>말하는 중에도 화면을 보며 컴퓨터를 대신 조작해 주는 에이전트예요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>화면을 보고 목소리를 듣는 일과 컴퓨터를 조작하는 일을 따로 돌려요. 그래서 말이 끝나기 전에 움직이고, 끼어들면 바로 반응해요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>기존 공개 agent는 차례를 주고받으며 느리게 생각했는데요. 간단한 조작은 바로 하고 어려운 일만 깊이 생각하게 했어요. 모델을 추가로 학습시키지도 않아요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>컴퓨터 조작 시험인 OSWorld-Verified에서 깊이 생각하는 agent와 비슷한 점수를 18.4% 적은 단계로 냈어요. 비공개인 Skydive보다는 아직 낮대요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>말로 시키면서 컴퓨터 작업을 함께 하는 데 쓸 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="1" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">full-duplex 컴퓨터 조작 agent</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">인식과 실행 분리, System 1·2가 나눠 쓰는 context</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">GitHub · 데모</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">코드 상업 이용 가능 · 바로 써볼 수 있어요 · Claude/GPT 기법 적용 · <a href="https://github.com/MiG-NJU/MiniSkydive/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="1" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">가능 · 코드는 Apache-2.0이고 가중치 라이선스는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/MiG-NJU/MiniSkydive/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">Apache-2.0</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">바로 가능 · 코드와 브라우저에서 해 보는 데모가 공개됐어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">Claude/GPT</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">기법 적용 가능 · 쉬운 일은 바로 하고 어려운 일만 계획을 세우게 해 볼 수 있어요.</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://github.com/MiG-NJU/MiniSkydive/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a> · <a data-evidence href="https://huggingface.co/spaces/lxysl/skydive-arena" style="color: #111213; text-decoration: underline;">HF 데모</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.35593" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/MiG-NJU/MiniSkydive" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://miniskydive.github.io/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m2" data-card="2" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">2위ㅣ멀티모달ㅣ★ 1,338</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">LLaVA-OneVision-2.5: <br>답하면서도 영상을 계속 보는 모델</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://arxiv.org/html/2612.38897v1/fig2_blocks.png" width="576" height="377" alt="LLaVA-OneVision-2.5: 답하면서도 영상을 계속 보는 모델 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>초당 30장까지 들어오는 영상을 계속 보면서 질문에 답하는 모델이에요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>영상 파일에 담긴 압축 정보를 이용해 변화가 많은 부분을 골라 봐요. 답을 쓰는 동안에도 새 장면을 계속 받아들여요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>전에는 답을 쓰는 동안 새 장면이 밀렸는데요. 답 쓰는 일을 따로 갈라 냈다가 끝나면 보던 흐름의 기억에 합쳐요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>긴 답을 쓰는 동안 화면이 밀리는 시간이 25.2초에서 187ms로 줄었어요. 영상 시험 23개 중 22개에서 Qwen3.5-9B보다 점수가 높았대요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>실시간 화면을 보며 질문에 답하는 데 쓸 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="2" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">영상 이해 멀티모달 모델</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">codec 기반 tokenization, fork-and-commit 추론</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">크기</td><td valign="top" style="padding: 2px 0; color: #111213;">5.3B 파라미터 (외 1개 모델)</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">가중치 · GitHub · 데모</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">상업 이용 가능 · 바로 써볼 수 있어요 · 개인 GPU 약 13GB · <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="2" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">가능 · 코드는 MIT이고 가중치는 Apache-2.0이에요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">MIT</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct" style="color: #111213; text-decoration: underline;">apache-2.0</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">바로 가능 · 가중치와 코드, 데모가 모두 공개됐어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">로컬 실행 가능 · 약 13GB · 5.3B 파라미터</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct" style="color: #111213; text-decoration: underline;">가중치 라이선스</a> · <a data-evidence href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a> · <a data-evidence href="https://huggingface.co/spaces/lmms-lab-encoder/llava-onevision-2-5-4b" style="color: #111213; text-decoration: underline;">HF 데모</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.38897" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m3" data-card="3" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">3위ㅣ에이전트ㅣ★ 1,252</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">WebsiteBench: <br>써 보기만 하고 웹사이트를 다시 만드는 시험</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://arxiv.org/html/2612.39766v1/fig01overview.png" width="576" height="382" alt="WebsiteBench: 써 보기만 하고 웹사이트를 다시 만드는 시험 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>웹사이트를 써 보기만 하고 똑같이 만들 수 있는지 AI를 시험하는 benchmark예요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>agent에게 16시간을 주고 브라우저로 사이트를 둘러보게 해요. 소스 코드는 보여 주지 않고 겉모습과 동작이 같은 복제본을 만들게 해요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>전문가가 만들고 검토한 full-stack 사이트 70개를 써요. 화면과 함께 여러 단계로 이어지는 동작도 숨겨 둔 검사로 확인해요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>모델 여덟 개의 통과율은 7.3%에서 26.1% 사이였어요. 시간이 많이 남았는데도 일찍 멈추는 경우가 있었대요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>코딩 agent가 웹사이트를 얼마나 잘 만드는지 비교할 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="3" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">웹 개발 agent benchmark</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">full-stack 사이트 70개, 숨은 검사 46,916개</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">GitHub</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">코드 상업 이용 가능 · 코드만 공개됐어요 · Claude/GPT 기법 적용 · <a href="https://github.com/TIGER-AI-Lab/WebsiteBench/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="3" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">가능 · 코드는 Apache-2.0이고 가중치 라이선스는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/TIGER-AI-Lab/WebsiteBench/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">Apache-2.0</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">코드만 · 코드만 공개했고 가중치는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">Claude/GPT</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">기법 적용 가능 · 사이트를 충분히 둘러본 뒤에 만들게 시키는 방식을 써 볼 수 있어요.</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://github.com/TIGER-AI-Lab/WebsiteBench/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a> · <a data-evidence href="https://github.com/TIGER-AI-Lab/WebsiteBench" style="color: #111213; text-decoration: underline;">GitHub</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.39766" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/TIGER-AI-Lab/WebsiteBench" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://website-bench.com/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr>
+
+<tr data-section="promo"><td class="in" style="padding: 0 24px;"><a href="https://play.google.com/store/apps/details?id=com.modaclog.girogi" style="text-decoration: none;"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/promo-v5/girogi-mail.jpg" width="592" height="185" alt="뉴스레터 개발자가 만든 앱 보러가기: AI 그림일기 기로기" style="display: block; border: 0; outline: none; text-decoration: none; width: 100%; max-width: 592px; height: auto; border-radius: 24px;"></a></td></tr>
+
+<tr data-section="highlight"><td class="in" style="padding: 48px 24px 0 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F3EFFF; border-top: 1px dashed #6D4AFF; border-bottom: 1px dashed #6D4AFF;"><tr><td class="in" style="padding: 28px 24px 30px 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="padding: 0 0 12px 0;"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/icon-tool.png" width="88" height="88" alt="안전모를 쓴 해달" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto;"></td></tr>
+<tr><td align="center" class="h" style="text-align: center; font-size: 24px; font-weight: bold; line-height: 140%; color: #111213;">바로 써볼 만한 것 🛠️</td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td style="padding: 22px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="color: #111213;"><span style="color: #5230DB;">데모ㅣ</span>DMap: <br>촘촘한 matching으로 더 정확한 3D 복원</b><br>사진 몇 장만으로 카메라 위치와 3D 점 구름을 얻을 수 있어요. 데모에 물건 하나를 여러 각도에서 찍은 사진을 겹치게 넣어 보면 돼요. 👉&nbsp;<a href="https://huggingface.co/spaces/J0hnTitor/dmap" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">데모 써보기</a></td></tr>
+<tr><td style="padding: 22px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="color: #111213;"><span style="color: #5230DB;">데모ㅣ</span>PixRenderer: <br>VAE를 빼서 빨라진 실사 렌더러</b><br>대충 만든 회색 상자 영상이 실사 같은 장면으로 바뀌어요. 데모에 간단한 3D 화면 영상을 넣고 원하는 분위기를 글로 적어 보면 돼요. 👉&nbsp;<a href="https://huggingface.co/spaces/Enderfga/PixRenderer" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">데모 써보기</a></td></tr>
+<tr><td style="padding: 22px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="color: #111213;"><span style="color: #5230DB;">데모ㅣ</span>LLaVA-OneVision-2.5: <br>답하면서도 영상을 계속 보는 모델</b><br>긴 영상을 다 보지 않고도 궁금한 장면을 물어볼 수 있어요. 데모에 짧은 영상을 올리고 언제 무슨 일이 있었는지 물어보면 돼요. 👉&nbsp;<a href="https://huggingface.co/spaces/lmms-lab-encoder/llava-onevision-2-5-4b" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">데모 써보기</a></td></tr>
+</table>
+</td></tr></table>
+</td></tr>
+<tr data-section="explainer"><td class="in" style="padding: 56px 24px 0 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="padding: 0 0 12px 0;"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/icon-chalkboard.png" width="88" height="88" alt="칠판 앞의 해달" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto;"></td></tr>
+<tr><td align="center" class="h" style="text-align: center; font-size: 24px; font-weight: bold; line-height: 140%; color: #111213;">이게 뭐냐면 📚<br><span style="font-size: 14px; font-weight: normal; color: #6C7173;">AI 기술 쉽게 보기</span></td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="padding: 6px 0 0 0; text-align: center; font-size: 18px; font-weight: bold; line-height: 150%; color: #5230DB;">Full-duplex: <br>들으면서 동시에 움직이는 방식</td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">오늘의 포인트ㅣ</b>말이 끝나길 기다리지 않고 바로 반응해요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🤔 무슨 기술이야?</b><br>보통 음성 비서는 내 말이 끝나야 답을 시작하고, 답하는 동안에는 새 말을 잘 듣지 못해요. full-duplex는 듣는 쪽과 행동하는 쪽을 동시에 열어 둬서 서로 기다리지 않게 해요. MiniSkydive는 보고 듣는 일과 컴퓨터를 조작하는 일을 따로 돌려요. 그래서 설명을 듣는 중에 먼저 움직이고, 도중에 말을 바꾸면 바로 방향을 틀 수 있어요.</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://raw.githubusercontent.com/MiG-NJU/MiniSkydive/HEAD/assets/skydive-arena-overview.png" width="576" height="307" alt="Full-duplex: 들으면서 동시에 움직이는 방식 관련 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🙋 예를 들면?</b><br>무전기는 한 사람이 말하는 동안 상대가 기다려야 하지만 전화는 중간에 끼어들 수 있어요. full-duplex는 전화 쪽에 가까워요.</td></tr>
+</table>
+</td></tr>
+<tr data-section="rest"><td class="in" style="padding: 56px 24px 0 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td style="padding: 0 0 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="padding: 0 0 12px 0;"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/icon-read.png" width="88" height="88" alt="신문을 읽는 해달" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto;"></td></tr>
+<tr><td align="center" class="h" style="text-align: center; font-size: 24px; font-weight: bold; line-height: 140%; color: #111213;">놓치면 아쉬운 모델 7 ⚡️<br><span style="font-size: 14px; font-weight: normal; color: #6C7173;">GitHub star 기준</span></td></tr>
+</table></td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m4" data-card="4" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">4위ㅣ기타ㅣ★ 669</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">Roll-JEPA: <br>필요한 정보만 남기는 작은 로봇 모델</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">Roll-JEPA: Compressing the World Without Losing Control</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://raw.githubusercontent.com/teee000/Roll-JEPA/HEAD/assets/roll-jepa/Roll-JEPA-Highlights-v2.png" width="576" height="324" alt="Roll-JEPA: 필요한 정보만 남기는 작은 로봇 모델 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>로봇이 꼭 필요한 정보만 남겨 배우게 해서 작은 모델로도 물건을 다루게 해요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>다음 장면을 예측하면서 쓸모없는 변화는 버려요. 동시에 시범 동작을 따라 배우기 때문에 조작에 필요한 정보는 남아요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>이런 학습은 모델이 모든 장면을 똑같이 보게 되는 문제가 있어 장치를 더 붙이곤 했는데요. Roll-JEPA는 동작 학습으로 그 문제를 막아요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>로봇 조작 시험인 LIBERO에서 두 시간 학습하고 96.7% 성공했어요. 쓸 때 모델 크기는 20M이에요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>GPU 한 장으로 로봇 팔 동작을 가르치는 데 쓸 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="4" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">로봇 조작 표현 학습 모델</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">Joint-Embedding Predictive Architecture, action supervision</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">GitHub</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">코드만 공개됐어요</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="4" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요 · 공개된 근거를 찾지 못해 확인이 필요해요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">코드만 · 코드만 공개했고 가중치는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://github.com/teee000/Roll-JEPA" style="color: #111213; text-decoration: underline;">GitHub</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.37438" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/teee000/Roll-JEPA" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://teee000.github.io/Roll-JEPA/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m5" data-card="5" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">5위ㅣ에이전트ㅣ★ 520</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">vHarness: <br>증명으로 버그를 막는 agent harness</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://raw.githubusercontent.com/vharness/veriDSH/HEAD/docs/assets/brand/veriDSH-light.png" width="576" height="182" alt="vHarness: 증명으로 버그를 막는 agent harness 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>에이전트를 돌리는 프로그램의 중심부가 규칙을 지키는지 증명해 둔 구조예요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>agent가 도구를 부르고 멈추는 순서를 작은 kernel 하나가 맡아요. 이 kernel이 늘 규칙대로 움직인다는 걸 수학으로 증명했어요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>기존 harness는 취소한 뒤에도 파일을 고치는 버그를 거듭 고쳐야 했는데요. 잘 바뀌지 않는 중심부만 떼어 내 증명하고 나머지는 그대로 뒀어요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>Pi와 DeepSeek Harness에 붙였더니 예전 버그의 52.0%를 막을 수 있었어요. 늘어난 시간은 한 차례에 1ms쯤이래요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>취소한 agent가 파일을 계속 고치는 사고를 막을 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="5" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">검증된 agent harness 구조</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">microkernel 구조, Verus 기반 3층 검증</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">GitHub</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">코드 상업 이용 가능 · 코드만 공개됐어요 · <a href="https://github.com/vharness/veriDSH/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="5" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">가능 · 코드는 MIT이고 가중치 라이선스는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/vharness/veriDSH/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">MIT</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">코드만 · 코드만 공개했고 가중치는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://github.com/vharness/veriDSH/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a> · <a data-evidence href="https://github.com/vharness/veriDSH" style="color: #111213; text-decoration: underline;">GitHub</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.20556" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/vharness/veriDSH" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://github.com/vharness/veriDSH" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m6" data-card="6" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">6위ㅣ이미지/비디오 생성ㅣ★ 446</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">ActionMeshV2: <br>3D 캐릭터에 영상 속 동작 입히기</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://arxiv.org/html/2612.29558v1/figures/source/coupler_decoupler.jpg" width="576" height="271" alt="ActionMeshV2: 3D 캐릭터에 영상 속 동작 입히기 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>3D asset에 영상 속 움직임을 입혀 애니메이션으로 만들어 주는 모델이에요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>3D asset 하나와 영상 하나를 넣으면 모양은 그대로 두고 움직임만 따라 하게 해요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>전에는 장면마다 3D 모양을 새로 만들어서 점점 망가졌는데요. 이제는 모양을 한 번만 뽑아 고정하고 자세만 만들어요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>이전 버전인 ActionMesh보다 11배 빨랐어요. 긴 영상에서는 점수가 최대 23% 좋아졌대요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>3D 캐릭터에 영상 속 동작을 입히는 데 쓸 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="6" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">video-to-4D 애니메이션 모델</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">identity와 pose 분리, motion diffusion model</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">가중치 · GitHub · 데모</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">상업 이용 불가 · 바로 써볼 수 있어요 · <a href="https://huggingface.co/facebook/ActionMeshV2/blob/main/LICENSE.txt" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="6" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">불가 · 가중치에 fair-noncommercial-research-license가 붙어 있어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/facebookresearch/ActionMeshV2/blob/HEAD/LICENSE.txt" style="color: #111213; text-decoration: underline;">Other</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://huggingface.co/facebook/ActionMeshV2/blob/main/LICENSE.txt" style="color: #111213; text-decoration: underline;">other</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">바로 가능 · 가중치와 코드, 데모가 모두 공개됐어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://huggingface.co/facebook/ActionMeshV2/blob/main/LICENSE.txt" style="color: #111213; text-decoration: underline;">가중치 라이선스</a> · <a data-evidence href="https://github.com/facebookresearch/ActionMeshV2/blob/HEAD/LICENSE.txt" style="color: #111213; text-decoration: underline;">코드 라이선스</a> · <a data-evidence href="https://huggingface.co/spaces/facebook/ActionMeshV2" style="color: #111213; text-decoration: underline;">HF 데모</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.29558" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/facebookresearch/ActionMeshV2" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://actionmeshv2.rsabathier.com/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m7" data-card="7" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">7위ㅣ이미지/비디오 생성ㅣ★ 243</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">PixRenderer: <br>VAE를 빼서 빨라진 실사 렌더러</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">PixRenderer: VAE-Free Streaming Generative Reference Rendering</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://arxiv.org/html/2612.41443v2/method.png" width="576" height="206" alt="PixRenderer: VAE를 빼서 빨라진 실사 렌더러 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>게임이나 시뮬레이터의 거친 화면을 실사 같은 영상으로 빠르게 바꿔 줘요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>depth 지도나 상자 몇 개처럼 대충 그린 참고 화면을 받아 실사 영상으로 그려요. 참고 화면을 얼마나 따를지도 정할 수 있어요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>보통은 영상을 압축하고 푸는 VAE를 거치느라 느리고 참고 화면의 색이 묻어났는데요. PixRenderer는 이 과정을 빼고 바로 픽셀을 그려요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>VAE를 쓰는 같은 모델과 품질은 비슷하고 속도는 두 배였어요. 워크스테이션 GPU 두 장으로 초당 25.65장을 그렸대요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>시뮬레이터 화면을 실사처럼 바꾸는 데 쓸 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="7" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">실시간 영상 렌더링 모델</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">5B VAE-free 영상 모델, Feature-Coupled Streaming Decoder</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">가중치 · GitHub · 데모</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">상업 이용 가능 · 바로 써볼 수 있어요 · <a href="https://huggingface.co/Enderfga/PixRenderer" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="7" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">가능 · 코드와 가중치 모두 Apache-2.0이에요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/Enderfga/PixRenderer/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">Apache-2.0</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://huggingface.co/Enderfga/PixRenderer" style="color: #111213; text-decoration: underline;">apache-2.0</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">바로 가능 · 가중치와 코드, 데모가 모두 공개됐어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://huggingface.co/Enderfga/PixRenderer" style="color: #111213; text-decoration: underline;">가중치 라이선스</a> · <a data-evidence href="https://github.com/Enderfga/PixRenderer/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a> · <a data-evidence href="https://huggingface.co/spaces/Enderfga/PixRenderer" style="color: #111213; text-decoration: underline;">HF 데모</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.41443" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/Enderfga/PixRenderer" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://enderfga.cn/PixRenderer/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m8" data-card="8" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">8위ㅣLLMㅣ★ 228</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">Looped WSP: <br>LLM이 가중치를 직접 써 넣은 transformer</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">Looped Weight-Space Programming: <br>LLM-Written Transformers for Long Algorithmic Reasoning</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/HEAD/assets/teaser.png" width="576" height="248" alt="Looped WSP: LLM이 가중치를 직접 써 넣은 transformer 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>LLM이 알고리즘 한 단계를 작은 모델의 가중치에 직접 써 넣게 하는 방법이에요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>LLM이 계산 한 단계를 transformer 가중치로 적어요. 그 블록을 문제 크기에 맞춰 여러 번 되풀이하면 답이 나와요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>보통 가중치는 데이터로 학습해서 얻는데요. LLM은 알고리즘을 실행하기보다 설명하기를 훨씬 잘해서 가중치를 직접 쓰게 했어요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>미로 찾기 시험인 Maze-Hard를 100% 풀었어요. 같은 구조를 보통 방식으로 학습시키면 하나도 풀지 못했대요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>답을 아는 모델로 해석 방법을 시험하는 데 쓸 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="8" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">transformer 가중치 작성 기법</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">LLM이 작성한 블록을 되풀이하는 looped transformer</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">가중치 · GitHub</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">상업 이용 가능 · 바로 써볼 수 있어요 · Claude/GPT 기법 적용 · <a href="https://huggingface.co/ahmedheakl/LoopedWSP" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="8" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">가능 · 코드와 가중치 모두 MIT예요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/mbzuai-oryx/LoopedWSP/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">MIT</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://huggingface.co/ahmedheakl/LoopedWSP" style="color: #111213; text-decoration: underline;">mit</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">바로 가능 · 가중치와 코드가 공개됐고 데모는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">Claude/GPT</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">기법 적용 가능 · 알고리즘 한 단계를 가중치로 적어 달라고 맡겨 볼 수 있어요.</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://huggingface.co/ahmedheakl/LoopedWSP" style="color: #111213; text-decoration: underline;">가중치 라이선스</a> · <a data-evidence href="https://github.com/mbzuai-oryx/LoopedWSP/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.41432" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/mbzuai-oryx/LoopedWSP" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://mbzuai-oryx.github.io/LoopedWSP/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m9" data-card="9" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">9위ㅣ비전ㅣ★ 188</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">ZPressor++: <br>사진이 많아도 버티는 3D 장면 압축</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://raw.githubusercontent.com/ziplab/ZPressor/HEAD/assets/pipeline.png" width="576" height="237" alt="ZPressor++: 사진이 많아도 버티는 3D 장면 압축 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>사진이 많아도 메모리가 넘치지 않게 3D 장면을 만들도록 돕는 압축 방법이에요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>여러 각도에서 찍은 사진 중 대표를 고르고 비슷한 사진의 정보를 거기에 모아요. 줄어든 정보로 찍지 않은 각도의 모습을 그려요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>전에는 대표 사진 수를 미리 정하거나 카메라 위치를 정확히 알아야 했는데요. 이제는 장면에 맞춰 필요한 수를 스스로 정해요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>사진을 120장까지 넣어도 메모리가 넘치지 않았어요. 여섯 가지 3D 모델에 붙여 봤더니 복원 품질도 꾸준히 올랐대요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>많은 사진으로 공간을 3D로 옮기는 데 쓸 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="9" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">3D 장면 입력 압축 기법</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">spherical RBF 유사도, anchor 선택, AdaLN-Zero 융합</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">학습 데이터</td><td valign="top" style="padding: 2px 0; color: #111213;">lhmd/re10k_torch, lhmd/acid_torch</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">가중치 · GitHub</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">상업 이용 가능 · 바로 써볼 수 있어요 · <a href="https://huggingface.co/lhmd/ZPressor" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="9" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">가능 · 코드와 가중치 모두 MIT예요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/ziplab/ZPressor/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">MIT</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://huggingface.co/lhmd/ZPressor" style="color: #111213; text-decoration: underline;">mit</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">바로 가능 · 가중치와 코드가 공개됐고 데모는 찾지 못했어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://huggingface.co/lhmd/ZPressor" style="color: #111213; text-decoration: underline;">가중치 라이선스</a> · <a data-evidence href="https://github.com/ziplab/ZPressor/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.38455" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/ziplab/ZPressor" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://lhmd.top/zpressorpp/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 0 0 48px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="m10" data-card="10" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">10위ㅣ비전ㅣ★ 173</td></tr>
+<tr><td align="center" class="t" style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">DMap: <br>촘촘한 matching으로 더 정확한 3D 복원</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">DMap: <br>Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction</td></tr>
+<tr><td align="center" style="padding: 18px 0 0 0;"><img src="https://raw.githubusercontent.com/cvg/dmap/HEAD/assets/pipeline.jpg" width="576" height="221" alt="DMap: 촘촘한 matching으로 더 정확한 3D 복원 대표 그림" style="display: block; border: 0; outline: none; text-decoration: none; margin: 0 auto; border-radius: 8px;"></td></tr>
+<tr><td style="padding: 18px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">한 줄 요약ㅣ</b>여러 사진에서 카메라 위치와 3D 모양을 더 정확하게 맞춰 주는 방법이에요.</td></tr></table></td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">👀 어떤 모델이야?</b><br>사진끼리 같은 지점을 촘촘하게 찾아 연결해요. 그다음 카메라 위치와 거리를 한꺼번에 계산해 맞춰요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">🔍 뭐가 새로운데?</b><br>딥러닝만 쓰면 세밀한 오차가 남고, 예전 계산법은 점이 아주 많으면 감당하지 못했는데요. DMap은 둘을 이어 붙였어요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">📊 결과는 어땠어?</b><br>3D 복원 시험인 ETH3D에서 카메라 위치를 맞추는 점수가 88.6%까지 올랐어요.</td></tr>
+<tr><td style="padding: 20px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="font-size: 17px; color: #111213;">💡 어디에 쓸 수 있어?</b><br>여러 장의 사진으로 정밀한 3D 모형을 만들 수 있어요.</td></tr>
+<tr><td style="font-size: 20px; line-height: 20px;">&nbsp;</td></tr>
+<tr><td style="border-top: 1px dashed #B9A8FF; border-bottom: 1px dashed #B9A8FF; padding: 10px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-model-info="10" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; font-size: 14px; line-height: 165%;">
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">유형</td><td valign="top" style="padding: 2px 0; color: #111213;">3D 복원 matching·최적화 기법</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">구조</td><td valign="top" style="padding: 2px 0; color: #111213;">고정한 multi-view backbone, dense bundle adjustment</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">공개 범위</td><td valign="top" style="padding: 2px 0; color: #111213;">가중치 · GitHub · 데모</td></tr>
+<tr><td width="76" valign="top" style="padding: 2px 0; font-weight: bold; color: #6C7173;">활용</td><td valign="top" style="padding: 2px 0; color: #111213;">상업 이용 불가 · 바로 써볼 수 있어요 · <a href="https://huggingface.co/ETH-CVG/dmap/blob/main/LICENSE.md" style="color: #111213; text-decoration: underline;">라이선스</a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding: 16px 0 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-basis="10" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px;">
+<tr><td colspan="2" style="padding: 16px 18px 4px 18px; font-size: 14px; font-weight: bold; color: #111213;">판정 근거</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">상업 이용</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">불가 · 코드는 Apache-2.0이지만 가중치는 per-file-noncommercial이에요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">코드 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://github.com/cvg/dmap/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">Apache-2.0</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">가중치 라이선스</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;"><a data-evidence href="https://huggingface.co/ETH-CVG/dmap/blob/main/LICENSE.md" style="color: #111213; text-decoration: underline;">other</a></td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">바로 써보기</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">바로 가능 · 가중치와 코드, 데모가 모두 공개됐어요.</td></tr>
+<tr><td width="106" valign="top" style="padding: 4px 0 4px 18px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6C7173;">GPU</td><td valign="top" style="padding: 4px 18px 4px 0; font-size: 13px; line-height: 160%; color: #111213;">확인 필요</td></tr>
+<tr><td colspan="2" style="padding: 6px 18px 16px 18px; font-size: 13px; line-height: 170%; color: #6C7173;">근거 링크: <a data-evidence href="https://huggingface.co/ETH-CVG/dmap/blob/main/LICENSE.md" style="color: #111213; text-decoration: underline;">가중치 라이선스</a> · <a data-evidence href="https://github.com/cvg/dmap/blob/HEAD/LICENSE" style="color: #111213; text-decoration: underline;">코드 라이선스</a> · <a data-evidence href="https://huggingface.co/spaces/J0hnTitor/dmap" style="color: #111213; text-decoration: underline;">HF 데모</a></td></tr>
+</table>
+</td></tr>
+<tr><td align="center" style="padding: 22px 0 0 0; text-align: center; font-size: 15px; line-height: 170%;"><a href="https://huggingface.co/papers/2612.35478" style="display: inline-block; padding: 13px 22px; border-radius: 6px; background-color: #6D4AFF; color: #FFFFFF; font-size: 16px; font-weight: bold; line-height: 22px; text-decoration: none;">논문 보기</a><br><span style="line-height: 260%;">🔗&nbsp;<a href="https://github.com/cvg/dmap" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">코드</a> &nbsp;&nbsp; 🔗&nbsp;<a href="https://dmap.observer/" style="color: #5230DB; font-weight: bold; text-decoration: underline; white-space: nowrap;">프로젝트</a></span></td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr>
+
+<tr data-section="closing"><td class="in" style="padding: 8px 24px 0 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;">
+<tr><td align="center" style="padding: 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word;"><tr><td align="center" style="background-color: #6D4AFF; border-radius: 8px; padding: 28px 12px;">
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; margin: 0 auto;">
+<tr><td valign="middle" style="padding: 0 28px 0 0;" class="say-o"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/say-wave.gif" width="142" height="200" alt="손을 흔드는 해달" style="display: block; border: 0; outline: none; text-decoration: none;"></td>
+<td valign="middle" class="say-t" style="padding: 0; font-size: 22px; font-weight: bold; line-height: 150%; color: #FFFFFF;">이번 주 리포트는<br>여기까지!<br>다음 주 월요일에 또 온달!</td></tr>
+</table>
+</td></tr></table></td></tr>
+</table>
+</td></tr>
+
+<tr data-section="footer"><td align="center" class="in" style="padding: 40px 24px 40px 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: break-word; background-color: #F5F5F5; border-radius: 8px; font-size: 12px; line-height: 165%; color: #5F6466;">
+<tr><td align="center" style="padding: 24px 20px 6px 20px; text-align: center; font-size: 15px; font-weight: bold; color: #111213;">모닥로그 AI 리포트</td></tr>
+<tr><td align="center" style="padding: 0 20px 6px 20px; text-align: center;">매주 월요일 오전 8시에 보내드려요. 출처: Hugging Face Papers</td></tr>
+<tr><td align="center" style="padding: 0 20px 6px 20px; text-align: center;">상업적 사용 판정은 공개 라이선스 정보를 바탕으로 한 참고용이에요. 실제 사용 전 원문을 확인해 주세요.</td></tr>
+<tr><td align="center" style="padding: 0 20px; text-align: center;">구독 해지는 받으신 메일 아래쪽 링크에서 할 수 있어요.</td></tr>
+<tr><td align="center" style="padding: 8px 20px 24px 20px; text-align: center; font-size: 13px; font-weight: bold;"><a href="https://silbergirl60.github.io/AI_news_log/#archive" style="color: #111213; text-decoration: none;">지난 호 보기</a></td></tr>
+</table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

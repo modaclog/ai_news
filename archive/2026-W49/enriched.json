@@ -1,0 +1,395 @@
+{
+  "issue_id": "2026-W49",
+  "count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "paper_id": "2612.04209",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "linked_models": [
+        {
+          "id": "PaddlePaddle/PaddleOCR-VL-1.8",
+          "gated": false
+        },
+        {
+          "id": "PaddlePaddle/PP-DocLayoutV4",
+          "gated": false
+        },
+        {
+          "id": "PaddlePaddle/PP-DocLayoutV4_onnx",
+          "gated": false
+        },
+        {
+          "id": "PaddlePaddle/PP-DocLayoutV4_safetensors",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "PaddlePaddle/PaddleOCR-VL-1.8_Online_Demo"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 958588736,
+        "parameters": {
+          "BF16": 958588736
+        }
+      },
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/PaddlePaddle/PaddleOCR/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+        "https://huggingface.co/spaces/PaddlePaddle/PaddleOCR-VL-1.8_Online_Demo",
+        "https://github.com/PaddlePaddle/PaddleOCR/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 2,
+      "paper_id": "2612.00985",
+      "model_id": "manina-ai/Manina-4B-HD-1.1-GGUF",
+      "linked_models": [
+        {
+          "id": "manina-ai/Manina-4B-HD-1.0",
+          "gated": false
+        },
+        {
+          "id": "manina-ai/Manina-4B-HD-1.1-GGUF",
+          "gated": false
+        },
+        {
+          "id": "manina-ai/Manina-4B-HD-1.1",
+          "gated": false
+        },
+        {
+          "id": "Aayush9029/Manina-4B-HD-1.1-MLX-8bit",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "henryht11111/Manina-4B-HD-1.0-Demo"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "other",
+        "license_name": "manina-research-1.0",
+        "license_link": "LICENSE"
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [
+        "base_model:manina-ai/Manina-4B-HD-1.1",
+        "base_model:quantized:manina-ai/Manina-4B-HD-1.1"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/onehumanbeing/esp32-iphone-agent/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/manina-ai/Manina-4B-HD-1.1-GGUF",
+        "https://huggingface.co/spaces/henryht11111/Manina-4B-HD-1.0-Demo",
+        "https://huggingface.co/manina-ai/Manina-4B-HD-1.1-GGUF/blob/main/LICENSE",
+        "https://github.com/onehumanbeing/esp32-iphone-agent/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 3,
+      "paper_id": "2612.02442",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/microsoft/FreeHand/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/microsoft/FreeHand/blob/HEAD/LICENSE",
+        "https://github.com/microsoft/FreeHand"
+      ]
+    },
+    {
+      "rank": 4,
+      "paper_id": "2612.01413",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/OpenDCAI/GameFactory-3A/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/OpenDCAI/GameFactory-3A/blob/HEAD/LICENSE",
+        "https://huggingface.co/papers/2612.01413"
+      ]
+    },
+    {
+      "rank": 5,
+      "paper_id": "2612.02332",
+      "model_id": "LumineResearch/Lumine2",
+      "linked_models": [
+        {
+          "id": "LumineResearch/Lumine2",
+          "gated": false
+        },
+        {
+          "id": "LumineResearch/Lumine2-EN",
+          "gated": false
+        },
+        {
+          "id": "VisualInference/Lumine2-MLX-6bit",
+          "gated": false
+        },
+        {
+          "id": "sho0501/Lumine2-EN-4bit-W4A16",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "hugging-apps/lumine2"
+      ],
+      "datasets": [
+        "LumineResearch/Lumine2-data"
+      ],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 9653104368,
+        "parameters": {
+          "BF16": 9653104368
+        }
+      },
+      "base_model_tags": [
+        "base_model:Qwen/Qwen3.5-9B",
+        "base_model:finetune:Qwen/Qwen3.5-9B"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/LumineResearch/Lumine2/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/LumineResearch/Lumine2",
+        "https://huggingface.co/spaces/hugging-apps/lumine2",
+        "https://github.com/LumineResearch/Lumine2/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 6,
+      "paper_id": "2611.36099",
+      "model_id": "robbyant/lingbot-map-v2-base-streaming",
+      "linked_models": [
+        {
+          "id": "robbyant/lingbot-map-v2-base-streaming",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "robbyant/lingbot-v2-space",
+        "hugging-apps/lingbot-map-v2-streaming"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "cc-by-nc-4.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 1156796676,
+        "parameters": {
+          "F32": 1156796676
+        }
+      },
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "CC-BY-NC-4.0",
+        "name": "CC-BY-NC-4.0",
+        "html_url": "https://github.com/Robbyant/lingbot-map-v2/blob/HEAD/LICENSE.txt"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/robbyant/lingbot-map-v2-base-streaming",
+        "https://huggingface.co/spaces/robbyant/lingbot-v2-space",
+        "https://github.com/Robbyant/lingbot-map-v2/blob/HEAD/LICENSE.txt"
+      ]
+    },
+    {
+      "rank": 7,
+      "paper_id": "2612.06090",
+      "model_id": "InternRobotics/SageVLA-A2-base",
+      "linked_models": [
+        {
+          "id": "InternRobotics/SageVLA-A2-base",
+          "gated": false
+        },
+        {
+          "id": "InternRobotics/SageVLA-A2-WET-OP",
+          "gated": false
+        },
+        {
+          "id": "InternRobotics/SageVLA-A2-RoboDojo",
+          "gated": false
+        },
+        {
+          "id": "InternRobotics/SageVLA-A2-X2Real-Desktop",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "InternRobotics/SageVLA-A2-Playground"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "cc-by-nc-sa-4.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 5413718560,
+        "parameters": {
+          "F32": 3248160,
+          "BF16": 5410470400
+        }
+      },
+      "base_model_tags": [
+        "base_model:Qwen/Qwen3.5-4B",
+        "base_model:finetune:Qwen/Qwen3.5-4B"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "CC-BY-NC-SA-4.0",
+        "name": "CC-BY-NC-SA-4.0",
+        "html_url": "https://github.com/Sage-PhysicalAI/SageVLA-A-series/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/InternRobotics/SageVLA-A2-base",
+        "https://huggingface.co/spaces/InternRobotics/SageVLA-A2-Playground",
+        "https://github.com/Sage-PhysicalAI/SageVLA-A-series/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 8,
+      "paper_id": "2611.37932",
+      "model_id": "Luo-Yihang/Mundo",
+      "linked_models": [
+        {
+          "id": "Luo-Yihang/Mundo",
+          "gated": false
+        },
+        {
+          "id": "ACERobotics/Mundo",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "hugging-apps/mundo-world-model",
+        "nathanplacroix/mundo-world-model"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/Luo-Yihang/Mundo/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/Luo-Yihang/Mundo",
+        "https://huggingface.co/spaces/hugging-apps/mundo-world-model",
+        "https://github.com/Luo-Yihang/Mundo/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 9,
+      "paper_id": "2611.41771",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/leggedrobotics/terrain-grounded-imagination/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/leggedrobotics/terrain-grounded-imagination/blob/HEAD/LICENSE",
+        "https://github.com/leggedrobotics/terrain-grounded-imagination"
+      ]
+    },
+    {
+      "rank": 10,
+      "paper_id": "2611.38151",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/Steller-Chen/VideoRSI-code/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/Steller-Chen/VideoRSI-code/blob/HEAD/LICENSE",
+        "https://github.com/Steller-Chen/VideoRSI-code"
+      ]
+    }
+  ]
+}

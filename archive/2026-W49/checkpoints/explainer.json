@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "issue_id": "2026-W49",
+  "stage": "explainer",
+  "data": {
+    "topic": "Layout analysis: 글자보다 배치를 먼저 읽는 단계",
+    "body_ko": "문서에는 제목과 본문, 표가 섞여 있어서 글자만 차례로 읽으면 내용이 뒤엉키기 쉬워요. layout analysis는 글자를 읽기 전에 어디에 무엇이 있는지 구역부터 나눠요. PaddleOCR-VL-1.8은 기울어진 구역까지 네모로 잡고, 어느 구역을 먼저 읽을지도 함께 정해요. 그다음 작은 모델이 구역마다 내용을 글자로 옮겨요.",
+    "related_ranks": [
+      1
+    ],
+    "point_ko": "표와 글이 섞인 문서도 순서대로 읽게 해 줘요.",
+    "example_ko": "이삿짐을 풀 때 상자마다 주방, 침실이라고 적힌 표부터 확인하는 것과 비슷해요. 어디부터 열지 알고 나면 짐이 뒤섞이지 않아요.",
+    "image": {
+      "url": "https://raw.githubusercontent.com/cuicheng01/PaddleX_doc_images/main/images/paddleocr/README/Banner.png",
+      "width": 576,
+      "height": 162
+    }
+  }
+}

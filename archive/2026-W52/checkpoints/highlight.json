@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "issue_id": "2026-W52",
+  "stage": "highlight",
+  "data": [
+    {
+      "rank": 10,
+      "tag": "데모",
+      "why_ko": "사진 몇 장만으로 카메라 위치와 3D 점 구름을 얻을 수 있어요.",
+      "how_ko": "데모에 물건 하나를 여러 각도에서 찍은 사진을 겹치게 넣어 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/J0hnTitor/dmap"
+    },
+    {
+      "rank": 7,
+      "tag": "데모",
+      "why_ko": "대충 만든 회색 상자 영상이 실사 같은 장면으로 바뀌어요.",
+      "how_ko": "데모에 간단한 3D 화면 영상을 넣고 원하는 분위기를 글로 적어 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/Enderfga/PixRenderer"
+    },
+    {
+      "rank": 2,
+      "tag": "데모",
+      "why_ko": "긴 영상을 다 보지 않고도 궁금한 장면을 물어볼 수 있어요.",
+      "how_ko": "데모에 짧은 영상을 올리고 언제 무슨 일이 있었는지 물어보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/lmms-lab-encoder/llava-onevision-2-5-4b"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "issue_id": "2026-W50",
+  "stage": "highlight",
+  "data": [
+    {
+      "rank": 8,
+      "tag": "데모",
+      "why_ko": "어려운 질문에도 바로 말을 시작하면서 뒤로는 계속 따져 봐요.",
+      "how_ko": "데모에서 계산이 필요한 질문을 던지고 생각하는 과정을 같이 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2"
+    },
+    {
+      "rank": 10,
+      "tag": "데모",
+      "why_ko": "옷을 입고 움직이는 모습을 영상으로 미리 볼 수 있어요.",
+      "how_ko": "데모에 사람이 나오는 짧은 영상과 옷 사진을 함께 넣어 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/hugging-apps/wearact-2612"
+    },
+    {
+      "rank": 7,
+      "tag": "Claude Skill",
+      "why_ko": "오래 쌓인 코드를 기능은 지키면서 짧게 정리하는 순서를 배울 수 있어요.",
+      "how_ko": "작은 저장소로 명세와 검사부터 만든 뒤 다시 쓰게 하는 지시문을 적어 보세요.",
+      "demo_url": "https://nvlabs.github.io/nanolize/"
+    }
+  ]
+}

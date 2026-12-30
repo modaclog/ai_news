@@ -1,0 +1,336 @@
+{
+  "issue_id": "2026-W52",
+  "count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "paper_id": "2612.35593",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [
+        "lxysl/skydive-arena"
+      ],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/MiG-NJU/MiniSkydive/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/spaces/lxysl/skydive-arena",
+        "https://github.com/MiG-NJU/MiniSkydive/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 2,
+      "paper_id": "2612.38897",
+      "model_id": "lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+      "linked_models": [
+        {
+          "id": "lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+          "gated": false
+        },
+        {
+          "id": "lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "lmms-lab-encoder/llava-onevision-2-5-4b",
+        "hugging-apps/llava-onevision-2-5-9b"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": {
+        "total": 5253089792,
+        "parameters": {
+          "BF16": 5253089792
+        }
+      },
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+        "https://huggingface.co/spaces/lmms-lab-encoder/llava-onevision-2-5-4b",
+        "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 3,
+      "paper_id": "2612.39766",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/TIGER-AI-Lab/WebsiteBench/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/TIGER-AI-Lab/WebsiteBench/blob/HEAD/LICENSE",
+        "https://github.com/TIGER-AI-Lab/WebsiteBench"
+      ]
+    },
+    {
+      "rank": 4,
+      "paper_id": "2612.37438",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "none",
+        "spdx_id": null,
+        "name": null,
+        "html_url": null
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/teee000/Roll-JEPA"
+      ]
+    },
+    {
+      "rank": 5,
+      "paper_id": "2612.20556",
+      "model_id": null,
+      "linked_models": [],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": null,
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/vharness/veriDSH/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://github.com/vharness/veriDSH/blob/HEAD/LICENSE",
+        "https://github.com/vharness/veriDSH"
+      ]
+    },
+    {
+      "rank": 6,
+      "paper_id": "2612.29558",
+      "model_id": "facebook/ActionMeshV2",
+      "linked_models": [
+        {
+          "id": "facebook/ActionMeshV2",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "facebook/ActionMeshV2"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "other",
+        "license_name": "fair-noncommercial-research-license",
+        "license_link": "https://huggingface.co/facebook/ActionMeshV2/blob/main/LICENSE.txt"
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "NOASSERTION",
+        "name": "Other",
+        "html_url": "https://github.com/facebookresearch/ActionMeshV2/blob/HEAD/LICENSE.txt"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/facebook/ActionMeshV2",
+        "https://huggingface.co/spaces/facebook/ActionMeshV2",
+        "https://huggingface.co/facebook/ActionMeshV2/blob/main/LICENSE.txt",
+        "https://github.com/facebookresearch/ActionMeshV2/blob/HEAD/LICENSE.txt"
+      ]
+    },
+    {
+      "rank": 7,
+      "paper_id": "2612.41443",
+      "model_id": "Enderfga/PixRenderer",
+      "linked_models": [
+        {
+          "id": "Enderfga/PixRenderer",
+          "gated": false
+        },
+        {
+          "id": "vanch007/PixRenderer-MLX-Q8",
+          "gated": false
+        },
+        {
+          "id": "vanch007/PixRenderer-MLX-Q4",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "Enderfga/PixRenderer"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "apache-2.0",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [
+        "base_model:Wan-AI/Wan2.2-TI2V-5B",
+        "base_model:finetune:Wan-AI/Wan2.2-TI2V-5B"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/Enderfga/PixRenderer/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/Enderfga/PixRenderer",
+        "https://huggingface.co/spaces/Enderfga/PixRenderer",
+        "https://github.com/Enderfga/PixRenderer/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 8,
+      "paper_id": "2612.41432",
+      "model_id": "ahmedheakl/LoopedWSP",
+      "linked_models": [
+        {
+          "id": "ahmedheakl/LoopedWSP",
+          "gated": false
+        }
+      ],
+      "spaces": [],
+      "datasets": [],
+      "weights_license": {
+        "license": "mit",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/mbzuai-oryx/LoopedWSP/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/ahmedheakl/LoopedWSP",
+        "https://github.com/mbzuai-oryx/LoopedWSP/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 9,
+      "paper_id": "2612.38455",
+      "model_id": "lhmd/ZPressor",
+      "linked_models": [
+        {
+          "id": "lhmd/ZPressor",
+          "gated": false
+        }
+      ],
+      "spaces": [],
+      "datasets": [
+        "lhmd/re10k_torch",
+        "lhmd/acid_torch"
+      ],
+      "weights_license": {
+        "license": "mit",
+        "license_name": null,
+        "license_link": null
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "MIT",
+        "name": "MIT License",
+        "html_url": "https://github.com/ziplab/ZPressor/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/lhmd/ZPressor",
+        "https://github.com/ziplab/ZPressor/blob/HEAD/LICENSE"
+      ]
+    },
+    {
+      "rank": 10,
+      "paper_id": "2612.35478",
+      "model_id": "ETH-CVG/dmap",
+      "linked_models": [
+        {
+          "id": "ETH-CVG/dmap",
+          "gated": false
+        },
+        {
+          "id": "vanch007/DMap-Pi4-MLX",
+          "gated": false
+        }
+      ],
+      "spaces": [
+        "J0hnTitor/dmap"
+      ],
+      "datasets": [],
+      "weights_license": {
+        "license": "other",
+        "license_name": "per-file-noncommercial",
+        "license_link": "LICENSE.md"
+      },
+      "gated": false,
+      "safetensors": null,
+      "base_model_tags": [
+        "base_model:facebook/VGGT-Omega",
+        "base_model:finetune:facebook/VGGT-Omega"
+      ],
+      "github_license": {
+        "status": "ok",
+        "spdx_id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "html_url": "https://github.com/cvg/dmap/blob/HEAD/LICENSE"
+      },
+      "paper_fetch_ok": true,
+      "evidence": [
+        "https://huggingface.co/ETH-CVG/dmap",
+        "https://huggingface.co/spaces/J0hnTitor/dmap",
+        "https://huggingface.co/ETH-CVG/dmap/blob/main/LICENSE.md",
+        "https://github.com/cvg/dmap/blob/HEAD/LICENSE"
+      ]
+    }
+  ]
+}

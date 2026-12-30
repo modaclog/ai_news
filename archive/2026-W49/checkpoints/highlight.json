@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "issue_id": "2026-W49",
+  "stage": "highlight",
+  "data": [
+    {
+      "rank": 1,
+      "tag": "데모",
+      "why_ko": "종이 문서를 찍은 사진에서 글과 표를 꺼내 바로 옮겨 쓸 수 있어요.",
+      "how_ko": "데모에 비스듬히 찍은 영수증이나 표를 넣고 순서까지 맞는지 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/PaddlePaddle/PaddleOCR-VL-1.8_Online_Demo"
+    },
+    {
+      "rank": 6,
+      "tag": "데모",
+      "why_ko": "영상만으로 공간이 3D로 쌓여 가는 과정을 볼 수 있어요.",
+      "how_ko": "방을 한 바퀴 돌며 찍은 짧은 영상을 데모에 넣어 보면 돼요.",
+      "demo_url": "https://huggingface.co/spaces/robbyant/lingbot-v2-space"
+    },
+    {
+      "rank": 5,
+      "tag": "데모",
+      "why_ko": "게임 화면을 본 모델이 다음에 어떤 키를 누를지 알려 줘요.",
+      "how_ko": "데모에 게임 화면 한 장을 넣고 나라면 어떻게 움직일지 견줘 보면 재밌어요.",
+      "demo_url": "https://huggingface.co/spaces/hugging-apps/lumine2"
+    }
+  ]
+}
