@@ -76,6 +76,9 @@ main section { scroll-margin-top: 48px; }
 .thumb.agent { background: #E9E2FF; }
 .thumb.visual { background: #F3E2FA; }
 .thumb.own { background: var(--violet); } /* the white otter needs a strong color behind it */
+.item .thumb:not(.own) { position: relative; padding: 0; }
+.item .thumb:not(.own) img { object-fit: cover; }
+.item .thumb:not(.own)::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(17, 18, 19, 0.1); border-radius: inherit; } /* figures are often white, like the page */
 .lead { padding-top: 32px; }
 .lead a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .lead .thumb { padding: 24px; }

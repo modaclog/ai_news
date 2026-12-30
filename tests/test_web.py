@@ -923,3 +923,10 @@ def test_home_has_one_promo_banner(home_html):
     for name in ("girogi-wide.jpg", "girogi-mobile.jpg"):
         assert f"{render.PROMO_ASSET_BASE_URL}/{name}" in promo
     assert "그림 한 장으로 남겨 볼까요" not in home_html
+
+
+def test_feed_figures_fill_their_tile():
+    """Owner 2026-12-30: feed figures fill the tile, cropped. The otter is never cropped."""
+    css = (store.TEMPLATES_DIR / "web" / "home.html.j2").read_text(encoding="utf-8")
+    assert ".item .thumb:not(.own) { position: relative; padding: 0; }" in css
+    assert ".item .thumb:not(.own) img { object-fit: cover; }" in css
