@@ -378,9 +378,10 @@ def test_latest_issue_leads_the_page_once(home_html, issue_w44):
 
 
 def test_logo_is_the_name_only(home_html):
-    """Owner 2026-12-30: no otter in the logo."""
+    """Owner 2026-12-30: no otter in the logo, and the English name."""
     logo = home_html[home_html.index('<a class="logo"') :]
     assert "<img" not in logo[: logo.index("</a>")]
+    assert logo[: logo.index("</a>")].endswith(">MODACLOG AI")
 
 
 def test_nav_archive_link_uses_anchor(home_html):
@@ -416,7 +417,7 @@ def test_templates_hold_no_literal_brand():
 
 def test_no_page_uses_old_brand(home_html):
     assert render.BRAND in home_html
-    assert home_html.count(render.BRAND) >= 3  # title, nav, footer
+    assert home_html.count(render.BRAND) >= 2  # title, footer (the logo is MODACLOG AI)
     for p in (REPO / "docs").rglob("*.html"):
         assert OLD_BRAND not in p.read_text(encoding="utf-8"), p
 
