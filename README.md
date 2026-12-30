@@ -1,7 +1,7 @@
 # 모닥로그 AI 리포트 (AI_news_log)
 
 매주 월요일 아침, 지난주 Hugging Face Papers에 올라온 AI 모델 중 주목할 만한 것들을 골라 **쉬운 한국어로 풀어 메일로 보내 주는 뉴스레터**예요.
-논문 수집부터 분석, 메일 작성, 발송, 웹 아카이브 게시까지 전부 GitHub Actions와 Claude로 자동화돼 있어요.
+논문 수집부터 분석, 메일 작성, 발송, 웹 아카이브 게시까지 GitHub Actions와 Claude로 처리하고, 발행은 운영자가 매주 직접 실행해요.
 
 ### 👉 [silbergirl60.github.io/AI_news_log](https://silbergirl60.github.io/AI_news_log/)
 
@@ -63,15 +63,14 @@ Hugging Face Papers ─▶ build (Claude 분석) ─▶ deliver (메일 발송) 
 
 보낸 호를 `data/issues/`에 저장하고 `docs/` 아래 GitHub Pages 파일을 다시 만들어요. 템플릿만 바꿨을 때는 `python -m newsletter site`로 `docs/`만 다시 생성해요.
 
-### 자동 실행 일정 (매주 월요일, KST)
+### 매주 발행하기 (직접 실행)
 
-| 시각 | 하는 일 |
-| --- | --- |
-| 05:47 | 지난주 호를 빌드하고 운영자에게 테스트 메일 발송 |
-| 08:17 | 구독자에게 정식 발송 |
-| 10:17, 12:47 | 예비 발송 (이미 보냈으면 아무에게도 안 보내요) |
+자동 발송은 꺼져 있어요. 월요일(KST)에 GitHub의 **Actions → newsletter → Run workflow**에서 직접 실행해요.
 
-GitHub의 cron이 늦거나 빠지는 경우가 있어서 정각을 피하고 예비 실행을 둬요. 저장소 변수 `SEND_PAUSED`로 정기 발송을 잠시 멈출 수 있어요. 매 실행 결과는 운영자에게 리포트 메일로 와요.
+1. `mode`를 `test`로 실행해요. 지난주 호를 만들어 운영자 메일함으로만 보내요.
+2. 메일을 확인한 뒤 `mode`를 `send`로 실행해요. 구독자에게 보내고 사이트에 그 호를 올려요.
+
+`preview`는 메일을 보내지 않고 결과 파일만 만들어요. 월요일이 지나면 `send`가 막히고, 늦게라도 보내려면 `allow_stale`을 켜야 해요. 실행 결과는 운영자에게 리포트 메일로 와요.
 
 ---
 

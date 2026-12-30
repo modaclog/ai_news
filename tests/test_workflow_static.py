@@ -469,20 +469,14 @@ SEND_CRON = SEND_CRONS[0]
 TEST_CRON = "47 5 * * 1"
 
 
-def _cron_lines(text: str) -> list[str]:
-    return [line.strip() for line in _code(text) if line.strip().startswith("- cron:")]
-
-
-def test_kst_crons_off_the_hour_with_backup_sends():
-    # 2026-11-09: GitHub ran 06:00 3.5 h late and dropped 08:00; crons now avoid :00 and
-    # two backup sends retry (the ledger keeps them from mailing anyone twice).
-    code = _code(_text(NEWSLETTER))
-    crons = [i for i, line in enumerate(code) if line.strip().startswith("- cron:")]
-    assert [code[i].strip() for i in crons] == [f'- cron: "{c}"' for c in [TEST_CRON, *SEND_CRONS]]
-    for i in crons:
-        assert code[i + 1].strip() == 'timezone: "Asia/Seoul"'
-        assert not code[i].split('"')[1].startswith("0 ")
-    assert sum("timezone:" in line for line in code) == 4
+def test_newsletter_runs_only_by_hand():
+    """Owner 2026-12-30: no automatic Monday run; the owner starts every test and send."""
+    text = _text(NEWSLETTER)
+    code = _code(text)
+    assert not any("cron:" in ln or ln.strip() == "schedule:" for ln in code)
+    triggers = "\n".join(code).split("\non:\n")[1].split("\npermissions:")[0]
+    assert re.findall(r"^  (\w+):", triggers, re.MULTILINE) == ["workflow_dispatch"]
+    assert "        default: preview\n" in text  # a run started without choosing mails nobody
 
 
 def test_mode_mapping_sends_only_on_the_send_crons():
@@ -491,7 +485,7 @@ def test_mode_mapping_sends_only_on_the_send_crons():
     mode = [ln.strip() for ln in _code(run_header) if ln.strip().startswith("MODE:")]
     assert len(mode) == 1
     listed = re.search(r"fromJSON\('(\[[^']+\])'\)", mode[0]).group(1)
-    assert json.loads(listed) == SEND_CRONS == [c.split('"')[1] for c in _cron_lines(text)[1:]]
+    assert json.loads(listed) == SEND_CRONS
     assert TEST_CRON not in mode[0]
     assert mode[0].endswith("&& 'send' || 'test') || inputs.mode }}")
     backup = [ln.strip() for ln in _code(run_header) if ln.strip().startswith("BACKUP_RUN:")]
@@ -556,8 +550,7 @@ def test_deliver_passes_allow_stale_only_for_literal_true():
     assert "ALLOW_STALE" not in "\n".join(b for b in blocks if b != deliver)
 
 
-def test_no_actions_write_and_four_crons_in_code():
-    # Owner answer A3: the weekly commit is the keepalive; no re-enable step, no actions: write.
+def test_no_actions_write():
+    # Owner answer A3: no actions: write.
     code = _code(_text(NEWSLETTER))
     assert not any("actions: write" in line for line in code)
-    assert sum("cron:" in line for line in code) == 4  # one test + three send (2026-11-09)

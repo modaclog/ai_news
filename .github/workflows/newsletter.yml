@@ -1,22 +1,13 @@
 name: newsletter
 
-# Monday runs in KST (D-01): 05:47 builds the previous week and mails the owner a test;
-# 08:17 sends that issue to the subscribers, and 10:17 / 12:47 are backup sends. On
-# 2026-11-09 GitHub ran the 06:00 cron 3.5 h late and dropped the 08:00 one, so the crons
-# avoid the top of the hour and a backup retries the send. The ledger (DLVR-05) makes a
-# backup after a full send mail nobody; its outcome is already_sent and it sends no report.
-# Manual dispatch keeps working for every mode. The send literals in MODE below must
-# match these cron strings exactly.
+# Manual only (owner, 2026-12-30): the owner publishes each issue by hand, so there is no
+# `schedule:` trigger. Every Monday: Actions tab, newsletter, Run workflow, mode test first,
+# then mode send. The send works only on the issue's Monday in KST unless allow_stale is set,
+# and the ledger (DLVR-05) keeps a second send from mailing anyone twice.
+# The 'schedule' branches below are inert. They stay so that old crons can come back safely:
+# "47 5 * * 1" test, "17 8", "17 10" and "47 12 * * 1" send, timezone Asia/Seoul. The send
+# literals in MODE must match those cron strings exactly.
 on:
-  schedule:
-    - cron: "47 5 * * 1"
-      timezone: "Asia/Seoul"
-    - cron: "17 8 * * 1"
-      timezone: "Asia/Seoul"
-    - cron: "17 10 * * 1"
-      timezone: "Asia/Seoul"
-    - cron: "47 12 * * 1"
-      timezone: "Asia/Seoul"
   workflow_dispatch:
     inputs:
       mode:
@@ -149,9 +140,7 @@ jobs:
     # Every test or send run on main, even a failed or cancelled one (AUTO-03, D-04); preview
     # commits nothing. The topic record, web pages and Pages artifact follow only a sent issue.
     # The only job with a write-scoped token, and the one serialized push path (D-08).
-    # Keepalive (D-07): this weekly content commit is the repository activity that stops the
-    # 60-day schedule auto-disable. No actions: write and no re-enable step (owner, A3). If the
-    # schedule is ever disabled: Actions tab, newsletter, Enable workflow.
+    # No actions: write (owner, A3).
     if: ${{ always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode != 'preview') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
