@@ -119,6 +119,9 @@ def _home_context(issues: list[Issue]) -> dict:
         "promo_asset": render.PROMO_ASSET_BASE_URL,
         "promo_url": render.PROMO_URL,
         "web_font_file": render.WEB_FONT_FILE,
+        "share_image": render.SHARE_IMAGE,
+        "share_text": render.SHARE_TEXT,
+        "share_url": render.SITE_URL,
     }
 
 
@@ -127,6 +130,7 @@ def _unsubscribe_context() -> dict:
     return {
         **_home_context([]),
         "subscribe_url": None,  # no subscribe CTA on the way out
+        "share_url": None,
         "visit_endpoint": None,  # the link carries a token: load nothing extra here
         "home_href": "../",
         "archive_href": "../" + render.ARCHIVE_ANCHOR,
@@ -141,6 +145,7 @@ def _privacy_context() -> dict:
     return {
         **_home_context([]),
         "visit_endpoint": None,  # this page stays free of scripts
+        "share_url": PRIVACY_URL,
         "home_href": "../",
         "archive_href": "../" + render.ARCHIVE_ANCHOR,
     }
@@ -160,6 +165,7 @@ def _search_context() -> dict:
         **_home_context([]),
         "home_href": "../",
         "archive_href": "../" + render.ARCHIVE_ANCHOR,
+        "share_url": render.SITE_URL + "search/",
         "search_api": SEARCH_API,
         "search_limit": SEARCH_LIMIT,
         "models_api": MODELS_API,

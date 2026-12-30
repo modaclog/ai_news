@@ -10,6 +10,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ brand }}{% endblock %}</title>
+{%- set share_title = self.title() %}
+{% include "_share.html.j2" %}
 {%- block head %}{% endblock %}
 <style>
 *, *::before, *::after { box-sizing: border-box; }

@@ -1,0 +1,16 @@
+{#- What KakaoTalk, Slack and others show for a shared link (owner 2026-12-30). Needs
+    share_title, share_text and share_url (None on pages whose address may carry a token).
+    The picture address must be absolute; build it with scripts/build_share_image.py. #}
+<meta name="description" content="{{ share_text }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ brand }}">
+<meta property="og:title" content="{{ share_title }}">
+<meta property="og:description" content="{{ share_text }}">
+{%- if share_url %}
+<meta property="og:url" content="{{ share_url }}">
+{%- endif %}
+<meta property="og:image" content="{{ share_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="손을 흔드는 해달">
+<meta name="twitter:card" content="summary_large_image">

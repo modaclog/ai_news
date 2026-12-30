@@ -68,6 +68,9 @@ ASSET_BASE_URL = SITE_URL + "assets/email/v5"
 # (girogi-mail) and on the home page (girogi-wide, girogi-mobile). promo-v1 to promo-v4 stay
 # published for mails already sent.
 PROMO_ASSET_BASE_URL = SITE_URL + "assets/email/promo-v5"
+# The picture and the line under a shared link (KakaoTalk and others, owner 2026-12-30).
+SHARE_IMAGE = SITE_URL + "assets/web/share-v1.png"
+SHARE_TEXT = "이번 주 주목받은 AI 모델을 쉽게 풀어 드려요. 매주 월요일 아침, 메일로 받아 보세요."
 PROMO_URL = "https://play.google.com/store/apps/details?id=com.modaclog.girogi"
 ARCHIVE_ANCHOR = "#archive"
 # Max hashtags in the header (research Assumption A9).
@@ -354,6 +357,11 @@ def _context(
         "promo_asset": PROMO_ASSET_BASE_URL,
         "promo_url": PROMO_URL,
         "site_url": SITE_URL,
+        # The issue page only (web/_share.html.j2).
+        "share_image": SHARE_IMAGE,
+        "share_title": issue.headline_ko,
+        "share_text": issue.trend_ko or issue.items[0].summary_ko,
+        "share_url": issue_url(issue.issue_id),
         "issue_url": issue_url(issue.issue_id),
         "archive_url": archive_url(),
         "hashtags": _hashtags(issue),

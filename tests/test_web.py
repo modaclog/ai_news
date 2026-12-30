@@ -972,3 +972,32 @@ def test_visit_script_sends_only_the_action():
     assert "textContent" in js and "innerHTML" not in js
     for banned in ("cookie", "referrer", "userAgent", "location"):
         assert banned not in js, banned
+
+
+def test_shared_links_show_the_otter_in_the_middle(site, issue_w44):
+    # Owner 2026-12-30: KakaoTalk cut a page banner, so the otter stood at the edge.
+    from PIL import Image
+
+    web.publish(issue_w44)
+    web.build_site()
+    pages = _html_files(site)
+    assert len(pages) == 5
+    for page in pages:
+        head = page.read_text(encoding="utf-8").split("</head>")[0]
+        assert head.count(f'<meta property="og:image" content="{render.SHARE_IMAGE}">') == 1
+        for name in ("og:title", "og:description"):
+            assert re.search(rf'<meta property="{name}" content="[^"]+">', head), (page, name)
+    issue_head = (site / "docs" / "issues" / ISSUE_ID / "index.html").read_text(encoding="utf-8")
+    assert f'<meta property="og:title" content="{issue_w44.headline_ko}">' in issue_head
+    # The 구독 해지 address carries a token, so that page names no address.
+    assert "og:url" not in (site / "docs/unsubscribe/index.html").read_text(encoding="utf-8")
+    assert "og:" not in render.render_html(issue_w44, "홍길동님")  # never in the mail
+    assert not [c for c in humanize.lint(render.SHARE_TEXT) if c in humanize.HARD_CODES]
+
+    path = REPO / "docs" / render.SHARE_IMAGE.removeprefix(render.SITE_URL)
+    with Image.open(path) as im:
+        assert im.size == (1200, 630)
+        white = im.convert("L").point(lambda v: 255 if v > 240 else 0)
+    left, _, right, _ = white.getbbox()
+    assert abs((left + right) / 2 - 600) <= 3
+    assert left > 285 and right < 915  # inside the middle square

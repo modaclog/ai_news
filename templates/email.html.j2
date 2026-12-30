@@ -128,6 +128,9 @@
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <title>{% if web %}{{ issue.headline_ko }} · {{ brand }}{% else %}{{ brand }} {{ issue.issue_id }}{% endif %}</title>
+{%- if web %}
+{% include "web/_share.html.j2" %}
+{%- endif %}
 {%- if not web %}
 <link rel="stylesheet" href="{{ web_font_url }}">
 {%- endif %}
