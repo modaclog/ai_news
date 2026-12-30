@@ -218,12 +218,12 @@ def test_archive_covers_newest_first_without_the_lead_issue(site, issue_w44):
     assert "otter-read.png" in archive
 
 
-def test_home_otter_waves_with_a_speech_bubble(site, issue_w44):
+def test_home_otter_waves_without_a_speech_bubble(site, issue_w44):
     web.publish(issue_w44)
     web.build_site()
     home = _home(site)
     hello = home[home.index('<div class="hello">') :]
-    assert "say-wave.gif" in hello and "들고 온달!" in hello
+    assert "say-wave.gif" in hello and "bubble" not in home
     # A reader who asked for less motion gets the still picture.
     assert re.search(r'prefers-reduced-motion: reduce\)" srcset="[^"]*/say-wave\.png"', hello)
 

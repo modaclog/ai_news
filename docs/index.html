@@ -75,6 +75,7 @@ main section { scroll-margin-top: 48px; }
 .thumb.audio { background: #FFE2EE; }
 .thumb.agent { background: #E9E2FF; }
 .thumb.visual { background: #F3E2FA; }
+.thumb.own { background: var(--violet); } /* the white otter needs a strong color behind it */
 .lead { padding-top: 32px; }
 .lead a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .lead .thumb { padding: 24px; }
@@ -129,9 +130,9 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 .issues { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; margin-top: 24px; }
 .cover { position: relative; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--violet); }
 .cover img { height: 88%; width: auto; transition: transform 0.25s ease-out; }
-.issue:nth-child(4n+2) .cover { background: #C9BBFF; }
+.issue:nth-child(4n+2) .cover { background: #7F60FF; }
 .issue:nth-child(4n+3) .cover { background: #4A2BCC; }
-.issue:nth-child(4n) .cover { background: #9D84FF; }
+.issue:nth-child(4n) .cover { background: var(--plum); }
 .cover b { position: absolute; left: 12px; top: 12px; font-size: 13px; font-weight: 700; line-height: 18px; background: #FFFFFF; border-radius: 6px; padding: 3px 8px; }
 .issue h3 { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 14px 0 6px; }
 .empty { font-size: 16px; color: var(--sub); }
@@ -153,12 +154,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 .cta h2.big { font-size: 48px; font-weight: 800; line-height: 1.3; }
 .cta .body { font-size: 18px; font-weight: 600; margin-top: 14px; }
 .hello { display: flex; align-items: flex-start; margin-top: 28px; }
-.hello picture img { width: 280px; height: auto; margin-bottom: -4px; }
-.bubble { width: 250px; margin: 8px 0 0 -12px; animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) both; transform-origin: 35% 100%; }
-.bubble img { width: 100%; height: auto; }
-.bubble p { background: #FFFFFF; border: solid var(--ink); border-width: 0 2.5px; font-size: 19px; font-weight: 700; line-height: 1.45; text-align: center; color: var(--ink); }
-@keyframes pop { from { opacity: 0; transform: scale(.8); } }
-@media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
+.hello picture img { width: 200px; height: auto; margin-bottom: -6px; }
 .stick { position: sticky; bottom: 0; z-index: 4; color: #FFFFFF; background: var(--violet); }
 .stick .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 16px; padding-bottom: 16px; }
 .stick p { font-size: 15px; font-weight: 600; line-height: 1.45; }
@@ -173,7 +169,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
   .lead h1 { font-size: 30px; }
   .cta-in { gap: 32px; }
   .cta h2.big { font-size: 38px; }
-  .hello picture img { width: 220px; }
+  .hello picture img { width: 170px; }
 }
 @media (max-width: 767px) {
   .sec { padding: 40px 0; }
@@ -213,8 +209,6 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
   .cta .body { font-size: 16px; }
   .hello { margin-top: 20px; }
   .hello picture img { width: 170px; }
-  .bubble { width: 180px; margin-top: 0; }
-  .bubble p { font-size: 16px; border-width: 0 2px; }
   .cta .form-card { margin-bottom: 0; }
   .stick p { font-size: 13px; }
   .stick strong { font-size: 15px; }
@@ -299,7 +293,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <p class="meta">에이전트 · ★ 724</p>
 </a>
 <a class="item llm" href="issues/2026-W48/#m5">
-<span class="thumb llm"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="361" height="400" alt="" loading="lazy"></span>
+<span class="thumb llm own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
 <h3>Clover-35B-A3B-Preview: <br>MoE diffusion 언어 모델</h3>
 <p class="meta">LLM · ★ 170</p>
 </a>
@@ -334,7 +328,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <p class="meta">에이전트 · ★ 1,299</p>
 </a>
 <a class="item vision more" href="issues/2026-W47/#m3">
-<span class="thumb vision"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="361" height="400" alt="" loading="lazy"></span>
+<span class="thumb vision own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
 <h3>Depth Pro 2: <br>이미지와 영상의 선명한 metric depth 추정</h3>
 <p class="meta">비전 · ★ 444</p>
 </a>
@@ -394,7 +388,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <p class="meta">LLM · ★ 508</p>
 </a>
 <a class="item vision more" href="issues/2026-W46/#m5">
-<span class="thumb vision"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="361" height="400" alt="" loading="lazy"></span>
+<span class="thumb vision own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
 <h3>InstantHMR: <br>휴대폰에서 실시간으로 사람 3D mesh 복원</h3>
 <p class="meta">비전 · ★ 406</p>
 </a>
@@ -414,7 +408,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <p class="meta">기타 · ★ 297</p>
 </a>
 <a class="item agent more" href="issues/2026-W46/#m9">
-<span class="thumb agent"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="361" height="400" alt="" loading="lazy"></span>
+<span class="thumb agent own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
 <h3>Embodied First Exam: <br>코딩 에이전트의 로봇 제어 평가</h3>
 <p class="meta">에이전트 · ★ 279</p>
 </a>
@@ -454,7 +448,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <p class="meta">에이전트 · ★ 124</p>
 </a>
 <a class="item llm more" href="issues/2026-W45/#m7">
-<span class="thumb llm"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="361" height="400" alt="" loading="lazy"></span>
+<span class="thumb llm own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
 <h3>Drex: <br>선택지별 확률을 바로 내는 decision model</h3>
 <p class="meta">LLM · ★ 117</p>
 </a>
@@ -469,7 +463,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <p class="meta">음성 · ★ 100</p>
 </a>
 <a class="item llm more" href="issues/2026-W44/#m1">
-<span class="thumb llm"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="361" height="400" alt="" loading="lazy"></span>
+<span class="thumb llm own"><img class="otter" src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/otter-magnifier.png" width="453" height="318" alt="" loading="lazy"></span>
 <h3>S3AC: <br>LLM 추론용 actor-critic 학습 안정화</h3>
 <p class="meta">LLM · ★ 5,222</p>
 </a>
@@ -595,7 +589,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 </section>
 
 <section class="promo" data-section="promo">
-<div class="wrap"><a href="https://play.google.com/store/apps/details?id=com.modaclog.girogi"><picture><source media="(max-width: 767px)" srcset="https://silbergirl60.github.io/AI_news_log/assets/email/promo-v3/girogi-mobile.jpg" width="1074" height="600"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/promo-v3/girogi-wide.jpg" width="2240" height="400" alt="뉴스레터 개발자가 만든 앱 보러가기: AI 그림일기 기로기" loading="lazy"></picture></a></div>
+<div class="wrap"><a href="https://play.google.com/store/apps/details?id=com.modaclog.girogi"><picture><source media="(max-width: 767px)" srcset="https://silbergirl60.github.io/AI_news_log/assets/email/promo-v4/girogi-mobile.jpg" width="1074" height="600"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/promo-v4/girogi-wide.jpg" width="2240" height="400" alt="뉴스레터 개발자가 만든 앱 보러가기: AI 그림일기 기로기" loading="lazy"></picture></a></div>
 </section>
 
 <section class="cta" data-section="cta">
@@ -603,7 +597,7 @@ body:has(#etc:target) .gnb a[href="#etc"] { border-bottom-color: var(--violet); 
 <div>
 <h2 class="big">어려운 AI 소식,<br>쉽게 풀어 드려요</h2>
 <p class="body">메일 한 통이면 이번 주 AI 흐름이 정리돼요.</p>
-<div class="hello"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://silbergirl60.github.io/AI_news_log/assets/email/v5/say-wave.png"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/say-wave.gif" width="396" height="400" alt="손을 흔드는 해달" loading="lazy"></picture><div class="bubble"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/bubble-top.png" width="600" height="72" alt=""><p>매주 월요일에<br>들고 온달!</p><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/bubble-bottom.png" width="600" height="124" alt=""></div></div>
+<div class="hello"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://silbergirl60.github.io/AI_news_log/assets/email/v5/say-wave.png"><img src="https://silbergirl60.github.io/AI_news_log/assets/email/v5/say-wave.gif" width="317" height="447" alt="손을 흔드는 해달" loading="lazy"></picture></div>
 </div>
 
 <form class="form-card" id="subscribe" method="post" action="https://script.google.com/macros/s/AKfycbwE-1PysSDJn_tkkinRVATaeCqnsm2wOwFCXy0fSrobig7Sb03AEx-ei0so6ueILzRetw/exec" data-endpoint="https://script.google.com/macros/s/AKfycbwE-1PysSDJn_tkkinRVATaeCqnsm2wOwFCXy0fSrobig7Sb03AEx-ei0so6ueILzRetw/exec">

@@ -1,5 +1,6 @@
 """Guards for the published email assets in docs/assets/email/ (v5 in use; v1-v4 kept for sent mail)."""
 
+import math
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,7 @@ V1_DIR = EMAIL_DIR / "v1"
 MAX_BYTES = 200 * 1024
 
 BANNERS = ("otter-banner.jpg", "otter-wave.jpg")
-# White-outlined stickers of v3; v4 and v5 are made from them.
+# White-outlined stickers of v3; v4 is made from them.
 OTTERS = {
     "otter-tool.png": (382, 400),
     "otter-magnifier.png": (361, 400),
@@ -21,21 +22,20 @@ OTTERS = {
 ALL_FILES = set(BANNERS) | set(OTTERS)
 
 
-# v4 is the otter in color, v5 the otter in black and white; both on purple.
-ICON_SETS = [EMAIL_DIR / "v4", EMAIL_DIR / "v5"]
-MOTION = {f"say-{p}.{x}" for p in ("wave", "magnifier") for x in ("gif", "png")} | {
-    "bubble-top.png",
-    "bubble-bottom.png",
-}
+V4_DIR = EMAIL_DIR / "v4"
+V5_DIR = EMAIL_DIR / "v5"
+# v4 is the painted otter in color, v5 the white silhouette with glasses; both on purple.
+ICON_SETS = [V4_DIR, V5_DIR]
+MOTION = {f"say-{p}.{x}" for p in ("wave", "magnifier") for x in ("gif", "png")}
 POSES = ("tool", "magnifier", "chalkboard", "read", "wave")
 
 
 @pytest.mark.parametrize("folder", ICON_SETS, ids=lambda d: d.name)
 def test_icon_set_files_and_sizes(folder):
     names = {"hero.jpg", *(f"icon-{p}.png" for p in POSES), *(f"otter-{p}.png" for p in POSES)}
-    extra = MOTION if folder.name == "v5" else set()
+    extra = MOTION if folder == V5_DIR else set()
     assert {p.name for p in folder.iterdir()} == names | extra
-    assert all((folder / n).stat().st_size <= MAX_BYTES for n in names)
+    assert all((folder / n).stat().st_size <= MAX_BYTES for n in names | extra)
     with Image.open(folder / "hero.jpg") as im:
         assert (im.format, im.size) == ("JPEG", (1280, 560))
 
@@ -51,24 +51,40 @@ def test_icon_is_a_round_purple_tile(folder, pose):
     # Inside it the purple shows beside the head, on one side at least.
     sides = [rgba.getpixel(p) for p in ((50, 30), (204, 50))]
     assert any(a >= 250 and b > r > g and b - g > 30 for r, g, b, a in sides)
-    # The otter fills the circle down to its lower edge instead of floating in it.
-    r, _, b, a = rgba.getpixel((120, 232))
-    assert a >= 250 and (b < r if folder.name == "v4" else abs(b - r) <= 6)
+    if folder == V4_DIR:
+        # The painted otter fills the circle down to its lower edge.
+        r, _, b, a = rgba.getpixel((120, 232))
+        assert a >= 250 and b < r
+
+
+@pytest.mark.parametrize("pose", POSES)
+def test_v5_icon_keeps_a_purple_rim(pose):
+    """The body is white like the page, so a rim has to keep the circle whole."""
+    with Image.open(V5_DIR / f"icon-{pose}.png") as im:
+        rgba = im.convert("RGBA")
+    for deg in range(0, 360, 10):
+        x = round(119.5 + 116 * math.cos(math.radians(deg)))
+        y = round(119.5 + 116 * math.sin(math.radians(deg)))
+        r, g, b, a = rgba.getpixel((x, y))
+        assert a >= 250 and b - g > 100 and b - r > 100, (deg, r, g, b)
 
 
 @pytest.mark.parametrize("pose", POSES)
 def test_v5_otter_is_black_and_white(pose):
-    """Owner 2026-12-30: only the otter loses its color; the purple stays."""
-    with Image.open(EMAIL_DIR / "v5" / f"otter-{pose}.png") as im:
-        r, g, b, _ = im.convert("RGBA").split()
+    """Owner 2026-12-30: only the background is purple, never the otter."""
+    with Image.open(V5_DIR / f"otter-{pose}.png") as im:
+        rgba = im.convert("RGBA")
+    assert rgba.getpixel((0, 0))[3] == 0
+    seen = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+    seen.alpha_composite(rgba)
+    r, g, b, _ = seen.split()
     for x, y in ((r, g), (g, b)):
         assert ImageChops.difference(x, y).getextrema()[1] <= 6
 
 
-@pytest.mark.parametrize("folder", ICON_SETS, ids=lambda d: d.name)
 @pytest.mark.parametrize("pose", POSES)
-def test_otter_has_no_background_and_a_white_outline(folder, pose):
-    with Image.open(folder / f"otter-{pose}.png") as im:
+def test_v4_otter_has_no_background_and_a_white_outline(pose):
+    with Image.open(V4_DIR / f"otter-{pose}.png") as im:
         rgba = im.convert("RGBA")
     assert rgba.getpixel((0, 0))[3] == 0
     # The palette stores some opaque pixels as alpha 254.

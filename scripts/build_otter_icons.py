@@ -1,4 +1,4 @@
-"""Build the otter set in docs/assets/email/v5/: a black-and-white otter on purple (owner 2026-12-30).
+"""Build the purple otter set in docs/assets/email/v4/ (owner 2026-12-30).
 
 Run from the repo root:
     uv run python scripts/build_otter_icons.py <cutout-dir>
@@ -6,8 +6,8 @@ Run from the repo root:
 <cutout-dir> holds cut_wave.png and cut_read.png: figma-assets/otter-wave.png and
 moalog-banner.png with the background removed (rembg, isnet-general-use). The three v3
 stickers are already transparent. Output: five stickers with one white outline, a round
-purple icon of each, and the email hero. v4 is the same set with the otter in color.
-Published versions are never overwritten: change the art by adding v6.
+purple icon of each, and the email hero. Published versions are never overwritten: change
+the art by adding v5.
 """
 
 import sys
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 V3 = Path("docs/assets/email/v3")
-OUT = Path("docs/assets/email/v5")
+OUT = Path("docs/assets/email/v4")
 VIOLET = (109, 74, 255)
 # One shade of the brand purple per otter.
 SHADES = {
@@ -82,17 +82,6 @@ def sticker(src: Image.Image, height: int, crop_bottom: float = 1.0, erase=None)
     return Image.alpha_composite(out, big)
 
 
-def mono(art: Image.Image) -> Image.Image:
-    """The otter in black and white, with more contrast than a plain grayscale."""
-
-    def tone(v: int) -> int:
-        x = min(1.0, max(0.0, (v / 255 - 0.10) / 0.80))
-        return round(255 * (0.55 * x * x * (3 - 2 * x) + 0.45 * x))
-
-    gray = art.convert("L").point([tone(v) for v in range(256)])
-    return Image.merge("RGBA", (gray, gray, gray, art.getchannel("A")))
-
-
 def icon(
     art: Image.Image, shade: tuple[int, int, int], frame: tuple[int, int, int], size: int = 240
 ) -> Image.Image:
@@ -140,7 +129,6 @@ def main(cutouts: Path) -> None:
     art["wave"] = sticker(Image.open(cutouts / "cut_wave.png"), 440)
     # The chair legs end in grass, so the reading otter is cut below the seat.
     art["read"] = sticker(Image.open(cutouts / "cut_read.png"), 560, 0.79, CHAIR_BACK)
-    art = {name: mono(im) for name, im in art.items()}
     for name, im in art.items():
         q = im.quantize(256, method=Image.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
         q.save(OUT / f"otter-{name}.png", optimize=True)
