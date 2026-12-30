@@ -322,11 +322,7 @@
           }
         ]
       },
-      "image": {
-        "url": "https://raw.githubusercontent.com/OmniJev/Flide/HEAD/demos/email_triage/answers.gif",
-        "width": 576,
-        "height": 253
-      },
+      "image": null,
       "commercial": {
         "verdict": "가능",
         "code_license": {
