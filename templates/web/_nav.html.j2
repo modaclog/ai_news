@@ -1,10 +1,10 @@
 {#- Top of every web page. The logo is the name only (owner 2026-12-30). 분야 links open the
     home page's model feed filtered by CSS :target, so they need no script. home_href defaults
-    to the page itself; pages one level down pass "../", issue pages the site URL. -#}
+    to the page itself; pages one level down pass "../", issue pages the site URL.
+    다른 모델 찾기 is the last menu item, not a link in the top line (owner 2026-12-30). -#}
 {%- set base = home_href | default("") -%}
 <div class="util"><div class="nav-in">
 <span>{% if subscribe_url %}<a href="{{ base }}#subscribe">뉴스레터 무료 구독하기</a>{% endif %}<a href="{{ archive_href }}">지난 호 보기</a></span>
-<a href="{{ base }}search/"><strong>🔍 다른 모델 찾아보기</strong></a>
 </div></div>
 <header class="mast" data-section="nav"><div class="nav-in">
 <a class="logo" href="{{ base or "./" }}">{{ brand }}</a>
@@ -21,4 +21,5 @@
 <a href="{{ base }}#{{ slug }}">{{ label }}</a>
 {%- endfor %}
 <a href="{{ archive_href }}">지난 호</a>
+<a href="{{ base }}search/">다른 모델 찾기</a>
 </div></nav>

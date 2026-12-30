@@ -930,3 +930,12 @@ def test_figures_fill_their_tile():
     css = (store.TEMPLATES_DIR / "web" / "home.html.j2").read_text(encoding="utf-8")
     assert "\n.thumb:not(.own) { position: relative; padding: 0; }" in css
     assert "\n.thumb:not(.own) img { object-fit: cover; }" in css
+
+
+def test_search_is_the_last_menu_item():
+    """Owner 2026-12-30: 다른 모델 찾기 sits at the far right of the menu, not in the top line."""
+    nav = (store.TEMPLATES_DIR / "web" / "_nav.html.j2").read_text(encoding="utf-8")
+    util, menu = nav.split('<nav class="gnb"')
+    assert "다른 모델" not in util
+    links = re.findall(r'<a href="([^"]*)">([^<]*)</a>', menu)
+    assert links[-1] == ("{{ base }}search/", "다른 모델 찾기")
