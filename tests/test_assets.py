@@ -40,8 +40,12 @@ def test_v4_icon_is_a_round_purple_tile(pose):
         assert im.size == (240, 240)
         rgba = im.convert("RGBA")
     assert rgba.getpixel((0, 0))[3] == 0  # outside the circle
-    r, g, b, a = rgba.getpixel((12, 120))  # inside it, beside the otter
-    assert a >= 250 and b > r > g
+    # Inside it the purple shows beside the head, on one side at least.
+    sides = [rgba.getpixel(p) for p in ((50, 30), (204, 50))]
+    assert any(a >= 250 and b > r > g and b - g > 30 for r, g, b, a in sides)
+    # The otter fills the circle down to its lower edge instead of floating in it.
+    r, _, b, a = rgba.getpixel((120, 232))
+    assert a >= 250 and b < r
 
 
 @pytest.mark.parametrize("pose", POSES)

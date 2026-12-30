@@ -26,6 +26,15 @@ SHADES = {
     "read": (157, 132, 255),
     "wave": (74, 43, 204),
 }
+# The circle each icon shows, in sticker pixels: center x, center y, diameter. The otter sits in
+# the middle and its flat lower edge falls outside the circle.
+FRAMES = {
+    "tool": (212, 190, 358),
+    "magnifier": (205, 198, 346),
+    "chalkboard": (256, 180, 312),
+    "read": (312, 244, 492),
+    "wave": (208, 206, 406),
+}
 
 
 # The half-transparent chair back behind the reading otter, in source pixels.
@@ -73,16 +82,15 @@ def sticker(src: Image.Image, height: int, crop_bottom: float = 1.0, erase=None)
     return Image.alpha_composite(out, big)
 
 
-def icon(art: Image.Image, shade: tuple[int, int, int], size: int = 240) -> Image.Image:
-    """A round purple tile with the otter standing on its lower edge."""
+def icon(
+    art: Image.Image, shade: tuple[int, int, int], frame: tuple[int, int, int], size: int = 240
+) -> Image.Image:
+    """A round purple tile filled by the otter. `frame` is the circle on the sticker."""
+    cx, cy, d = frame
     s = size * 3
+    view = art.crop((cx - d // 2, cy - d // 2, cx - d // 2 + d, cy - d // 2 + d))
     tile = Image.new("RGBA", (s, s), (*shade, 255))
-    h = round(s * 0.84)
-    w = round(art.width * h / art.height)
-    if w > s * 0.9:
-        w, h = round(s * 0.9), round(art.height * s * 0.9 / art.width)
-    a = art.resize((w, h), Image.LANCZOS)
-    tile.alpha_composite(a, ((s - w) // 2, s - h - round(s * (0.02 if h > s * 0.8 else 0.12))))
+    tile.alpha_composite(view.resize((s, s), Image.LANCZOS))
     mask = Image.new("L", (s, s), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, s - 1, s - 1), fill=255)
     tile.putalpha(mask)
@@ -124,7 +132,7 @@ def main(cutouts: Path) -> None:
     for name, im in art.items():
         q = im.quantize(256, method=Image.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
         q.save(OUT / f"otter-{name}.png", optimize=True)
-        icon(im, SHADES[name]).quantize(256, method=Image.FASTOCTREE).save(
+        icon(im, SHADES[name], FRAMES[name]).quantize(256, method=Image.FASTOCTREE).save(
             OUT / f"icon-{name}.png", optimize=True
         )
     hero(art["read"]).save(OUT / "hero.jpg", quality=86, optimize=True)
