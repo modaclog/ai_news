@@ -76,7 +76,7 @@ def card(issue: Issue) -> dict:
     return {
         "url": f"issues/{issue.issue_id}/",
         "date": render.date_line(issue),
-        "headline": issue.headline_ko,
+        "headline_lines": render.headline_lines(issue.headline_ko),
         "top3": [it.title_ko for it in issue.items[:3]],
         "image": first.image,  # ItemImage | None; hotlinked like the email
         "image_alt": first.title_ko,

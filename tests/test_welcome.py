@@ -30,8 +30,9 @@ WEEKLY_PIN_URL = render.SITE_URL + "unsubscribe/?t=" + "0" * 32
 # the previous output is exactly the two promo rows and the two promo text lines. HTML re-pinned
 # again the same day: the banner images moved from promo-v1 to promo-v2 (owner's edited art).
 # Re-pinned 2026-12-30 for the move to the silbergirl60 account; only the site host changed.
-WEEKLY_HTML_SHA256 = "45776093a695f0bb20521e2ceec6e9b2d63fac717f209c4f65085b187683eae0"
-WEEKLY_TEXT_SHA256 = "c0f62cb6fa4d9cb36fba85d199794bd48dfa1873450220accfa47c23779c4690"
+# Re-pinned the same day for the redesign (html template-version 11, text 9).
+WEEKLY_HTML_SHA256 = "839d737138db8d5d10d5573091ea39ced5a1a46fbd478b2d2af65d41b42c8f58"
+WEEKLY_TEXT_SHA256 = "db378c9c6ed3793ce7b37ae077f9dab182ba53d7218756fd987167cdcb682a9d"
 
 
 @pytest.fixture

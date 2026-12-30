@@ -17,6 +17,10 @@ version directory.
 v2 (2026-11-04, brand 모닥로그 AI 리포트): the top banner is the Figma node
 34:711 "모닥로그_해달" export, resized to 1280x719. The other four files are
 byte-identical copies of v1. v1 stays published for emails already sent.
+
+v3 (2026-12-30, Figma page 뉴스레터_리뉴얼) is not built here: its banners are copies of v2 and
+its three otters are the transparent Figma originals with a white outline and a soft shadow.
+promo-v3 holds the 기로기 banner exported from the same page (mail, wide, mobile).
 """
 
 from __future__ import annotations

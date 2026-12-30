@@ -1,97 +1,102 @@
-{# template-version: 10 #}
-{#- Figma v2 email (Phase 1.1, D-01..D-05). Tables + inline CSS only, 640px.
-    One <tr data-section="..."> per section, in Figma order. The trend and explainer
-    sections render only when their data exists (D-04). The highlight section always
-    renders and shows a fallback line when there is no pick (D-01, HILT-03).
-    The <style> block is moved inline by css_inline and then dropped.
-    The font stack is also written on every presentation <table> (template-version 7, D-14)
-    for clients that strip styles; cells and spans inherit it from their nearest table.
-    template-version 8 (schema v4): a highlight pick links its demo (HF Space, else
-    the project page) when code found one.
-    template-version 9 (04-01): 지난 호 보기 links the Pages site (웹에서 보기 removed by the owner
-    on 2026-11-04; issue pages are still published and linked from the archive); web=True renders
-    the public copy (no reply line, no recipient data; D-06, D-15).
-    04-02 (still v9): web=True adds the 판정 근거 block under every card (code-built rows from
-    render.basis_rows), the headline page title, the 680px phone rule and the 지난 호 전체 보기 link;
-    the 640 table gets the wrap class in web mode only, so the email bytes do not change.
-    04-05 (still v9): the email footer adds the per-recipient 구독 해지 link when unsubscribe_url
-    is set (D-11, D-14); the 수신거부 reply line stays as a fallback.
-    04-07 (still v9): light-only color-scheme metas in the head and no dark-mode CSS (D-16, DSGN-05). -#}
-{%- set ff = "font-family: " ~ font ~ ";" -%}
+{# template-version: 11 #}
+{#- 뉴스레터_리뉴얼 (Figma 39:2933, owner-approved 2026-12-30). Tables + inline CSS only, 640px:
+    a cream page with rounded white cards, ink + campfire orange, blue only for the explainer.
+    One <tr data-section="..."> per section. banner, hero and greeting are three rows of one
+    black card. The trend and explainer sections render only when their data exists (D-04).
+    The highlight section always renders and shows a fallback line when there is no pick
+    (D-01, HILT-03).
+    Email: ranks 1-3 are full cards, rank 4 on is a short list whose details are on the public
+    issue page (웹에서 자세히 보기). web=True (that page) renders every rank as a full card with
+    the 판정 근거 block, and drops the reply line and all recipient data (D-05, D-06, D-15).
+    The <style> block is moved inline by css_inline and then dropped, so class= is written in
+    web mode only (for the phone rules). The font stack sits on every presentation <table>
+    (D-14); cells and spans inherit it. Light only, no dark-mode CSS (D-16, DSGN-05). -#}
+{%- set ff = "font-family: " ~ font ~ "; word-break: keep-all; overflow-wrap: break-word;" -%}
 {%- set img_style = "display: block; border: 0; outline: none; text-decoration: none;" -%}
-{%- set banner_style = img_style ~ " width: 100%; max-width: 640px; height: auto;" -%}
+{%- set banner_style = img_style ~ " width: 100%; max-width: 608px; height: auto;" -%}
+{%- set t100 = 'role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"'|safe -%}
+{%- set t0 = 'role="presentation" cellpadding="0" cellspacing="0" border="0"'|safe -%}
+{%- macro cls(name) -%}{% if web %} class="{{ name }}"{% endif %}{%- endmacro -%}
 
-{%- macro title_row(title, sub, otter, otter_w, otter_alt, color="#222222", align="left") -%}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}"><tr>
-<td valign="middle" align="{{ align }}" style="font-size: 20px; font-weight: bold; line-height: 140%; color: {{ color }};">{{ title }}{% if sub %}<br><span style="font-size: 12px; font-weight: normal; color: #A3A3A3;">{{ sub }}</span>{% endif %}</td>
-{%- if otter %}
-<td width="{{ otter_w }}" valign="middle" align="right"><img src="{{ asset }}/{{ otter }}" width="{{ otter_w }}" height="{{ otter_w }}" alt="{{ otter_alt }}" style="{{ img_style }}"></td>
-{%- endif %}
+{#- Section title with an otter sticker beside it. #}
+{%- macro title_row(lines, sub, otter, w, h, otter_alt, color="#111111") -%}
+<table {{ t100 }} style="{{ ff }}"><tr>
+<td valign="middle" align="left"{{ cls("h") }} style="font-size: 27px; font-weight: bold; line-height: 135%; color: {{ color }};">{{ lines|join("<br>"|safe) }}{% if sub %}<br><span style="font-size: 14px; font-weight: normal; color: #6F6F75;">{{ sub }}</span>{% endif %}</td>
+<td width="{{ w }}" valign="middle" align="right"{{ cls("stk") }}><img src="{{ asset }}/{{ otter }}" width="{{ w }}" height="{{ h }}" alt="{{ otter_alt }}" style="{{ img_style }}"></td>
 </tr></table>
 {%- endmacro -%}
 
-{#- Inline pill: one <span> inside a text cell, so a badge row costs one font-stack cell. #}
 {%- macro pill(text, bg, fg) -%}
-<span style="padding: 4px 10px; border-radius: 999px; background-color: {{ bg }}; color: {{ fg }}; white-space: nowrap;">{{ text }}</span>
+<span style="display: inline-block; padding: 5px 12px; border-radius: 999px; background-color: {{ bg }}; color: {{ fg }}; font-size: 13px; font-weight: bold; line-height: 18px; white-space: nowrap;">{{ text }}</span>
+{%- endmacro -%}
+
+{%- macro btn(url, text, bg="#111111", fg="#FFFFFF") -%}
+<a href="{{ url }}" style="display: inline-block; padding: 11px 20px; border-radius: 999px; background-color: {{ bg }}; color: {{ fg }}; font-size: 14px; font-weight: bold; line-height: 20px; text-decoration: none; white-space: nowrap;">{{ text }}</a>
 {%- endmacro -%}
 
 {%- macro box_cell(label, text) -%}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}"><tr><td style="background-color: #ffffff; border-radius: 8px; padding: 14px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="font-size: 13px; font-weight: bold; color: #303A83;">{{ label }}</td></tr>
-<tr><td style="padding: 4px 0 0 0; font-size: 15px; line-height: 170%; color: #222222;">{{ text }}</td></tr>
-</table>
-</td></tr></table>
+<table {{ t100 }} style="{{ ff }}"><tr><td style="background-color: #FFFFFF; border-radius: 16px; padding: 16px 18px; font-size: 16px; line-height: 165%; color: #111111;"><span style="font-size: 13px; font-weight: bold; color: #303A83;">{{ label }}</span><br>{{ text }}</td></tr></table>
 {%- endmacro -%}
 
 {#- 04-02 (D-05): web-only 판정 근거. Rows and links come from code; text is autoescaped. #}
 {%- macro basis(rank) -%}
-<tr><td style="padding: 12px 0 0 0;">
-<table role="presentation" data-basis="{{ rank }}" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} background-color: #F7F7F9; border-radius: 8px;">
-<tr><td colspan="2" style="padding: 14px 16px 4px 16px; font-size: 14px; font-weight: bold; color: #303A83;">판정 근거</td></tr>
+<tr><td{{ cls("in") }} style="padding: 18px 28px 0 28px;">
+<table {{ t100 }} data-basis="{{ rank }}" style="{{ ff }} background-color: #F4F4F6; border-radius: 14px;">
+<tr><td colspan="2" style="padding: 14px 16px 4px 16px; font-size: 14px; font-weight: bold; color: #111111;">판정 근거</td></tr>
 {%- for row in basis_rows[rank] %}
-<tr><td width="104" valign="top" style="padding: 4px 0 4px 16px; font-size: 13px; font-weight: 500; color: #737373;">{{ row.label }}</td><td valign="top" style="padding: 4px 16px 4px 0; font-size: 14px; line-height: 160%; color: #222222;">{% if row.url %}<a data-evidence href="{{ row.url }}" style="color: #222222; text-decoration: underline;">{{ row.value }}</a>{% else %}{{ row.value }}{% endif %}</td></tr>
+<tr><td width="104" valign="top" style="padding: 4px 0 4px 16px; font-size: 13px; font-weight: bold; line-height: 160%; color: #6F6F75;">{{ row.label }}</td><td valign="top" style="padding: 4px 16px 4px 0; font-size: 13px; line-height: 160%; color: #111111;">{% if row.url %}<a data-evidence href="{{ row.url }}" style="color: #111111; text-decoration: underline;">{{ row.value }}</a>{% else %}{{ row.value }}{% endif %}</td></tr>
 {%- endfor %}
 {%- set links = basis_links[rank] %}
-<tr><td colspan="2" style="padding: 6px 16px 14px 16px; font-size: 13px; line-height: 170%; color: #737373;">근거 링크: {% if links %}{% for ev in links %}<a data-evidence href="{{ ev.url }}" style="color: #FF6B00;">{{ ev.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% else %}확인 필요{% endif %}</td></tr>
+<tr><td colspan="2" style="padding: 6px 16px 14px 16px; font-size: 13px; line-height: 170%; color: #6F6F75;">근거 링크: {% if links %}{% for ev in links %}<a data-evidence href="{{ ev.url }}" style="color: #111111; text-decoration: underline;">{{ ev.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% else %}확인 필요{% endif %}</td></tr>
 </table>
 </td></tr>
 {%- endmacro -%}
 
-{#- Figma card (node 7:2): image, meta, titles, summary, 3 lines + 💡 idea, 모델 정보, verdict line (D-01), links.
-    v1.2 (D-07, D-08): no hero image; every card shows its own image, card 1 included. #}
+{#- Full card: rank, chips, image, titles, summary, 3 lines, 💡 idea, model info + 활용, links. #}
 {%- macro card(it) -%}
-<tr><td style="padding: 0 0 24px 0;">
-<table role="presentation" data-card="{{ it.rank }}" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
+<tr><td style="padding: 0 0 16px 0;">
+<table {{ t100 }} data-card="{{ it.rank }}" style="{{ ff }} background-color: #FFFFFF; border-radius: 24px;">
+<tr><td{{ cls("in") }} style="padding: 24px 28px 0 28px;"><table {{ t0 }} style="{{ ff }}"><tr>
+<td valign="middle" style="padding: 0 14px 0 0; font-size: 56px; font-weight: bold; line-height: 56px; color: #FF6B00;">{{ it.rank }}</td>
+<td valign="middle">{{ pill(it.ai_type, "#111111", "#FFFFFF") }} {% if it.github_stars is not none %}{{ pill("★ " ~ "{:,}".format(it.github_stars), "#F4F4F6", "#111111") }}{% else %}{{ pill("▲ " ~ it.upvotes, "#F4F4F6", "#111111") }}{% endif %}</td>
+</tr></table></td></tr>
 {%- if it.image %}
-<tr><td style="padding: 0 0 10px 0;"><img src="{{ it.image.url }}" width="{{ it.image.width }}" height="{{ it.image.height }}" alt="{{ it.title_ko }} 대표 그림" style="{{ img_style }} border-radius: 8px;"></td></tr>
+{%- set w, h = fit_image(it.image, 552) %}
+<tr><td{{ cls("in") }} style="padding: 14px 28px 0 28px;"><img src="{{ it.image.url }}" width="{{ w }}" height="{{ h }}" alt="{{ it.title_ko }} 대표 그림" style="{{ img_style }} border-radius: 16px;"></td></tr>
 {%- endif %}
-<tr><td style="font-size: 13px; font-weight: bold; color: #FF6B00;">{{ it.rank }}위 ㅣ {{ it.ai_type }} ㅣ {% if it.github_stars is not none %}★ {{ "{:,}".format(it.github_stars) }}{% else %}▲ {{ it.upvotes }}{% endif %}</td></tr>
-<tr><td style="padding: 10px 0 0 0; font-size: 19px; font-weight: bold; line-height: 145%; color: #222222;">{{ it.title_ko }}</td></tr>
-<tr><td style="padding: 4px 0 0 0; font-size: 13px; color: #A3A3A3;">{{ it.title_en }}</td></tr>
-<tr><td style="padding: 10px 0 0 0; font-size: 16px; font-weight: bold; line-height: 170%; color: #222222;">{{ it.summary_ko }}</td></tr>
-<tr><td style="padding: 10px 0 0 0; font-size: 15px; line-height: 165%; color: #222222;">{% for line in it.summary_lines_ko %}· {{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}<br>💡 {{ it.use_idea_ko }}</td></tr>
+<tr><td{{ cls("in t") }} style="padding: 20px 28px 0 28px; font-size: 23px; font-weight: bold; line-height: 138%; color: #111111;">{{ it.title_ko }}</td></tr>
+<tr><td{{ cls("in") }} style="padding: 4px 28px 0 28px; font-size: 13px; line-height: 150%; color: #6F6F75;">{{ it.title_en }}</td></tr>
+<tr><td{{ cls("in") }} style="padding: 14px 28px 0 28px; font-size: 17px; font-weight: bold; line-height: 160%; color: #111111;">{{ it.summary_ko }}</td></tr>
+<tr><td{{ cls("in") }} style="padding: 10px 28px 0 28px; font-size: 15px; line-height: 180%; color: #555555;">{% for line in it.summary_lines_ko %}· {{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+<tr><td{{ cls("in") }} style="padding: 16px 28px 0 28px;"><table {{ t100 }} style="{{ ff }}"><tr><td style="background-color: #FFEBDC; border-radius: 14px; padding: 13px 16px; font-size: 15px; font-weight: 500; line-height: 160%; color: #111111;">💡 {{ it.use_idea_ko }}</td></tr></table></td></tr>
 {%- set rows = info_rows[it.rank] %}
-{%- if rows %}
-<tr><td style="padding: 10px 0 0 0;">
-<table role="presentation" data-model-info="{{ it.rank }}" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} background-color: #F7F7F9; border-radius: 8px;">
-<tr><td colspan="2" style="padding: 14px 16px 4px 16px; font-size: 14px; font-weight: bold; color: #303A83;">🧩 모델 정보</td></tr>
+{%- set vl = verdict_lines[it.rank] %}
+{%- if rows or vl %}
+<tr><td{{ cls("in") }} style="padding: 15px 28px 0 28px;">
+<table {{ t100 }} data-model-info="{{ it.rank }}" style="{{ ff }} font-size: 13px; line-height: 160%;">
 {%- for label, value in rows %}
-<tr><td width="84" valign="top" style="padding: 4px 0 {% if loop.last %}14px{% else %}4px{% endif %} 16px; font-size: 13px; font-weight: 500; color: #737373;">{{ label }}</td><td valign="top" style="padding: 4px 16px {% if loop.last %}14px{% else %}4px{% endif %} 0; font-size: 14px; color: #222222;">{{ value }}</td></tr>
+<tr><td width="76" valign="top" style="padding: 3px 0; font-weight: bold; color: #6F6F75;">{{ label }}</td><td valign="top" style="padding: 3px 0; color: #111111;">{{ value }}</td></tr>
 {%- endfor %}
+{%- if vl %}
+<tr><td width="76" valign="top" style="padding: 3px 0; font-weight: bold; color: #6F6F75;">활용</td><td valign="top" style="padding: 3px 0; color: #111111;">{{ vl|map("plain")|join(" · ") }}{% if license_links[it.rank] %} · <a href="{{ license_links[it.rank] }}" style="color: #111111; text-decoration: underline;">라이선스</a>{% endif %}</td></tr>
+{%- endif %}
 </table>
 </td></tr>
-{%- endif %}
-{%- set vl = verdict_lines[it.rank] %}
-{%- if vl %}
-<tr><td style="padding: 12px 0 0 0; font-size: 13px; line-height: 170%; color: #555555;">{{ vl|join(" · ") }}{% if license_links[it.rank] %} · <a href="{{ license_links[it.rank] }}" style="color: #A3A3A3;">라이선스</a>{% endif %}</td></tr>
 {%- endif %}
 {%- if web %}
 {{ basis(it.rank) }}
 {%- endif %}
-<tr><td style="padding: 10px 0 28px 0; font-size: 13px; font-weight: 500; border-bottom: 1px solid #E6E6E6;"><a href="{{ it.hf_url }}" style="color: #FF6B00; text-decoration: none;">논문 보기 →</a>{% if it.github_url %}&nbsp;&nbsp;&nbsp;<a href="{{ it.github_url }}" style="color: #FF6B00; text-decoration: none;">코드 →</a>{% endif %}{% if it.project_url %}&nbsp;&nbsp;&nbsp;<a href="{{ it.project_url }}" style="color: #FF6B00; text-decoration: none;">프로젝트 →</a>{% endif %}</td></tr>
+<tr><td{{ cls("in") }} style="padding: 20px 28px 28px 28px; line-height: 50px;">{{ btn(it.hf_url, "논문 보기 →") }}{% if it.github_url %}&nbsp; {{ btn(it.github_url, "코드 →", "#F4F4F6", "#111111") }}{% endif %}{% if it.project_url %}&nbsp; {{ btn(it.project_url, "프로젝트 →", "#F4F4F6", "#111111") }}{% endif %}</td></tr>
 </table>
 </td></tr>
+{%- endmacro -%}
+
+{#- Email only: rank 4 on. The rest of the card is on the public issue page. #}
+{%- macro text_link(url, text) -%}
+<a href="{{ url }}" style="color: #111111; text-decoration: none;">{{ text }}</a>
+{%- endmacro -%}
+{%- macro list_row(it) -%}
+<tr data-card="{{ it.rank }}"><td width="44" valign="top" style="border-top: 1px solid #EBEBEB; padding: 20px 0; font-size: 26px; font-weight: bold; line-height: 28px; color: #FF6B00;">{{ it.rank }}</td><td valign="top" style="border-top: 1px solid #EBEBEB; padding: 20px 0; font-size: 14px; line-height: 160%; color: #555555;"><span style="font-size: 17px; font-weight: bold; line-height: 145%; color: #111111;">{{ it.title_ko }}</span><br>{{ it.summary_ko }}<br><span style="font-size: 13px; font-weight: bold; line-height: 200%;">{{ text_link(it.hf_url, "논문 보기 →") }}{% if it.github_url %}&nbsp;&nbsp;&nbsp;&nbsp;{{ text_link(it.github_url, "코드 →") }}{% endif %}{% if it.project_url %}&nbsp;&nbsp;&nbsp;&nbsp;{{ text_link(it.project_url, "프로젝트 →") }}{% endif %}</span></td></tr>
 {%- endmacro -%}
 
 <!doctype html>
@@ -104,84 +109,87 @@
 <title>{% if web %}{{ issue.headline_ko }} · {{ brand }}{% else %}{{ brand }} {{ issue.issue_id }}{% endif %}</title>
 <link rel="stylesheet" href="{{ web_font_url }}">
 <style>
-body { margin: 0; padding: 0; background-color: #ffffff; font-family: {{ font }}; }
-a { color: #FF6B00; text-decoration: none; }
+body { margin: 0; padding: 0; background-color: #F6F4EE; font-family: {{ font }}; }
 {%- if web %}
-@media (max-width: 680px) { .wrap { width: 100% !important; } img { max-width: 100% !important; height: auto !important; } }
+@media (max-width: 680px) {
+  .wrap { width: 100% !important; }
+  img { max-width: 100% !important; height: auto !important; }
+  .in { padding-left: 20px !important; padding-right: 20px !important; }
+  .h { font-size: 23px !important; }
+  .t { font-size: 20px !important; }
+  .hl { font-size: 22px !important; }
+  .stk { width: 104px !important; }
+}
 {%- endif %}
 </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #ffffff;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} background-color: #ffffff;">
+<body style="margin: 0; padding: 0; background-color: #F6F4EE;">
+<table {{ t100 }} style="{{ ff }} background-color: #F6F4EE;">
 <tr><td align="center" style="padding: 0;">
-<table role="presentation"{% if web %} class="wrap"{% endif %} width="640" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} width: 640px; max-width: 640px; background-color: #ffffff;">
+<table role="presentation"{{ cls("wrap") }} width="640" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} width: 640px; max-width: 640px; background-color: #F6F4EE;">
 
 {%- if web %}
-<tr data-section="back"><td style="padding: 14px 32px; font-size: 13px; font-weight: 500;"><a href="{{ archive_url }}" style="color: #FF6B00; text-decoration: none;">← 지난 호 전체 보기</a></td></tr>
+<tr data-section="back"><td style="padding: 16px 28px 0 28px; font-size: 13px; font-weight: bold;"><a href="{{ archive_url }}" style="color: #111111; text-decoration: none;">← 지난 호 전체 보기</a></td></tr>
 {%- endif %}
 
-<tr data-section="banner"><td style="padding: 0;"><img src="{{ asset }}/otter-banner.jpg" width="640" height="359" alt="{{ brand }}" style="{{ banner_style }}"></td></tr>
-
-<tr data-section="header"><td style="padding: 28px 32px 8px 32px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-{%- if hashtags %}
-<tr><td style="font-size: 12px; font-weight: 500; color: #FF6B00; padding: 0 0 6px 0;">{{ hashtags|join(" ") }}</td></tr>
-{%- endif %}
-<tr><td style="font-size: 12px; color: #A3A3A3;">{{ date_line }}</td></tr>
-<tr><td style="padding: 16px 0 2px 0; font-size: 24px; font-weight: 900; color: #222222;">{{ brand }}</td></tr>
-<tr><td style="font-size: 13px; color: #808080;">매주 월요일, 실무에 바로 쓸 AI 모델만 골라 드려요</td></tr>
-</table>
-</td></tr>
-<tr data-section="promo-top"><td style="padding: 16px 32px 4px 32px;"><a href="{{ promo_url }}" style="text-decoration: none;"><img src="{{ promo_asset }}/girogi-top.jpg" width="576" height="180" alt="뉴스레터 개발자가 만든 앱 보러가기: AI 그림일기 기로기" style="{{ img_style }} width: 100%; max-width: 576px; height: auto; border-radius: 12px;"></a></td></tr>
-
-{% if welcome %}<tr data-section="welcome"><td style="padding: 20px 32px 0 32px; font-size: 16px; line-height: 175%; color: #222222;">구독해 주셔서 고마워요. 매주 월요일 오전 8시에 보내드려요.<br>직접 신청하지 않으셨다면 아래 구독 해지를 눌러 주세요.</td></tr>
-
-{% endif %}<tr data-section="hero"><td style="padding: 20px 32px 8px 32px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="font-size: 22px; font-weight: bold; line-height: 145%; color: #222222;">{{ issue.headline_ko }}</td></tr>
-</table>
-</td></tr>
-
-<tr data-section="greeting"><td style="padding: 20px 32px 8px 32px; font-size: 16px; line-height: 175%; color: #222222;">{{ greeting }}, 안녕하세요. 지난주 Hugging Face Papers에 올라온 모델 중 GitHub star를 많이 받은 {{ issue.items|length }}개를 골랐어요!</td></tr>
-
-{%- if issue.trend_ko %}
-<tr data-section="trend"><td style="padding: 28px 32px 28px 32px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="font-size: 18px; font-weight: bold; color: #222222;">이번 주 흐름 한눈에 📈</td></tr>
-<tr><td style="padding: 10px 0 0 0; font-size: 15px; line-height: 175%; color: #222222;">{{ issue.trend_ko }}</td></tr>
-</table>
-</td></tr>
-{%- endif %}
-
-<tr data-section="highlight"><td style="padding: 20px 32px 20px 32px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}"><tr><td style="background-color: #FFF6F0; border-radius: 12px; padding: 22px;">
-{{ title_row("이번 주 바로 써볼 만한 것 ✨", None, "otter-tool.png", 150, "공구를 든 해달", "#FF6B00") }}
-{%- if not issue.highlights %}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="padding: 14px 0 0 0; font-size: 14px; line-height: 165%; color: #222222;">이번 주는 해당 항목 없음</td></tr>
-</table>
-{%- endif %}
-{%- for h in issue.highlights %}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="padding: 14px 0 0 0;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}"><tr>
-<td style="font-size: 12px; font-weight: 500; line-height: 220%;">{{ pill(h.tag, "#ffffff", "#FF6B00") }}</td><td width="8"></td>
-<td style="font-size: 15px; font-weight: bold; color: #222222;">{{ issue.items[h.rank - 1].title_ko }}</td>
+<tr data-section="header"><td style="padding: 18px 28px 14px 28px;">
+<table {{ t100 }} style="{{ ff }}"><tr>
+<td align="left" style="font-size: 16px; font-weight: bold; color: #111111;">{{ brand }}</td>
+<td align="right" style="font-size: 13px; color: #6F6F75;">{{ date_line }}</td>
 </tr></table>
 </td></tr>
-<tr><td style="padding: 8px 0 0 0; font-size: 14px; line-height: 165%; color: #222222;">왜 좋은지: {{ h.why_ko }}<br>어떻게 써 볼지: {{ h.how_ko }}</td></tr>
-{%- if h.demo_url %}
-<tr><td style="padding: 6px 0 0 0; font-size: 13px; font-weight: 500;"><a href="{{ h.demo_url }}" style="color: #FF6B00; text-decoration: none;">{{ demo_label(h.demo_url) }} →</a></td></tr>
-{%- endif %}
+
+{% if welcome %}<tr data-section="welcome"><td style="padding: 0 16px 16px 16px;"><table {{ t100 }} style="{{ ff }}"><tr><td style="background-color: #FFFFFF; border-radius: 24px; padding: 22px 28px; font-size: 16px; line-height: 175%; color: #111111;">구독해 주셔서 고마워요. 매주 월요일 오전 8시에 보내드려요.<br>직접 신청하지 않으셨다면 아래 구독 해지를 눌러 주세요.</td></tr></table></td></tr>
+
+{% endif %}<tr><td style="padding: 0 16px 16px 16px;">
+<table {{ t100 }} style="{{ ff }} background-color: #111111; border-radius: 24px;">
+<tr data-section="banner"><td style="padding: 0;"><img src="{{ asset }}/otter-banner.jpg" width="608" height="342" alt="모닥불 앞에서 신문을 읽는 해달" style="{{ banner_style }} border-radius: 24px 24px 0 0;"></td></tr>
+<tr data-section="hero"><td{{ cls("in") }} style="padding: 26px 28px 0 28px;">
+{%- if hashtags %}{% for tag in hashtags %}{{ pill(tag, "#2E2E2E", "#FFFFFF") }} {% endfor %}{% endif -%}
+<table {{ t100 }} style="{{ ff }}"><tr><td{{ cls("hl") }} style="padding: 14px 0 0 0; font-size: 33px; font-weight: bold; line-height: 135%; color: #FFFFFF;">{{ headline_lines|join("<br>"|safe) }}</td></tr></table>
+</td></tr>
+<tr data-section="greeting"><td{{ cls("in") }} style="padding: 14px 28px 30px 28px; font-size: 16px; line-height: 170%; color: #D6D6D6;">{{ greeting }}, 안녕하세요. 지난주 Hugging Face Papers에 올라온 모델 중 GitHub star를 많이 받은 {{ issue.items|length }}개를 골랐어요!</td></tr>
 </table>
-{%- endfor %}
-</td></tr></table>
 </td></tr>
 
-<tr data-section="top3"><td style="padding: 28px 32px 12px 32px;">
-{{ title_row("이것만 보면 끝! 이번 주 AI 모델 Top 3 ⚡️", basis_note, "otter-magnifier.png", 150, "돋보기를 든 해달") }}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="padding: 24px 0 0 0;"></td></tr>
+{%- if issue.trend_ko %}
+<tr data-section="trend"><td style="padding: 0 16px 16px 16px;">
+<table {{ t100 }} style="{{ ff }} background-color: #FFFFFF; border-radius: 24px;">
+<tr><td{{ cls("in") }} style="padding: 26px 28px 0 28px; font-size: 21px; font-weight: bold; color: #111111;">이번 주 흐름 한눈에 📈</td></tr>
+<tr><td{{ cls("in") }} style="padding: 10px 28px 28px 28px; font-size: 16px; line-height: 175%; color: #111111;">{{ issue.trend_ko }}</td></tr>
+</table>
+</td></tr>
+{%- endif %}
+
+<tr data-section="highlight"><td style="padding: 0 16px 16px 16px;">
+<table {{ t100 }} style="{{ ff }} background-color: #FFEBDC; border-radius: 24px;">
+<tr><td style="padding: 20px 28px 0 28px;">{{ title_row(["이번 주", "바로 써볼 만한 것"], None, "otter-tool.png", 143, 150, "공구를 든 해달") }}</td></tr>
+{%- if not issue.highlights %}
+<tr><td style="padding: 12px 28px 28px 28px; font-size: 15px; line-height: 165%; color: #111111;">이번 주는 해당 항목 없음</td></tr>
+{%- endif %}
+{%- for h in issue.highlights %}
+<tr><td style="padding: 12px 20px {% if loop.last %}20px{% else %}0{% endif %} 20px;">
+<table {{ t100 }} style="{{ ff }} background-color: #FFFFFF; border-radius: 18px;"><tr><td style="padding: 20px; font-size: 15px; line-height: 165%; color: #111111;">
+{{ pill(h.tag, "#FF6B00", "#111111") }}
+<table {{ t100 }} style="{{ ff }}">
+<tr><td style="padding: 12px 0 0 0; font-size: 18px; font-weight: bold; line-height: 145%; color: #111111;">{{ issue.items[h.rank - 1].title_ko }}</td></tr>
+<tr><td style="padding: 12px 0 0 0; font-size: 15px; line-height: 165%; color: #111111;"><span style="font-size: 13px; font-weight: bold; color: #6F6F75;">왜 좋은지</span><br>{{ h.why_ko }}</td></tr>
+<tr><td style="padding: 12px 0 0 0; font-size: 15px; line-height: 165%; color: #111111;"><span style="font-size: 13px; font-weight: bold; color: #6F6F75;">어떻게 써 볼지</span><br>{{ h.how_ko }}</td></tr>
+{%- if h.demo_url %}
+<tr><td style="padding: 14px 0 0 0;">{{ btn(h.demo_url, demo_label(h.demo_url) ~ " →") }}</td></tr>
+{%- endif %}
+</table>
+</td></tr></table>
+</td></tr>
+{%- endfor %}
+</table>
+</td></tr>
+
+<tr data-section="promo"><td style="padding: 0 16px;"><a href="{{ promo_url }}" style="text-decoration: none;"><img src="{{ promo_asset }}/girogi-mail.jpg" width="608" height="190" alt="뉴스레터 개발자가 만든 앱 보러가기: AI 그림일기 기로기" style="{{ banner_style }} border-radius: 24px;"></a></td></tr>
+
+<tr data-section="top3"><td style="padding: 36px 16px 0 16px;">
+<table {{ t100 }} style="{{ ff }}">
+<tr><td style="padding: 0 16px 16px 12px;">{{ title_row(["이것만 보면 끝!", "이번 주 AI 모델 Top 3"], basis_note, "otter-magnifier.png", 135, 150, "돋보기를 든 해달") }}</td></tr>
 {%- for it in top3 %}
 {{ card(it) }}
 {%- endfor %}
@@ -190,55 +198,68 @@ a { color: #FF6B00; text-decoration: none; }
 
 {%- if issue.explainer %}
 {%- set ex = issue.explainer %}
-<tr data-section="explainer"><td style="padding: 32px; background-color: #EDF6FF;">
-{{ title_row("AI 기술 쉽게 보기 🔍", None, "otter-chalkboard.png", 170, "칠판 앞의 해달", "#303A83") }}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
+<tr data-section="explainer"><td style="padding: 0 16px 16px 16px;">
+<table {{ t100 }} style="{{ ff }} background-color: #DFECFF; border-radius: 24px;"><tr><td{{ cls("in") }} style="padding: 22px 24px 28px 24px;">
+{{ title_row(["AI 기술", "쉽게 보기"], None, "otter-chalkboard.png", 176, 160, "칠판 앞의 해달", "#303A83") }}
+<table {{ t100 }} style="{{ ff }}">
+<tr><td style="padding: 16px 0 0 0; font-size: 21px; font-weight: bold; line-height: 142%; color: #111111;">{{ ex.topic }}</td></tr>
 {%- if ex.point_ko %}
-<tr><td style="padding: 14px 0 0 0;">{{ box_cell("오늘의 포인트", ex.point_ko) }}</td></tr>
+<tr><td style="padding: 16px 0 0 0;">{{ box_cell("오늘의 포인트", ex.point_ko) }}</td></tr>
 {%- endif %}
-<tr><td style="padding: 14px 0 0 0; font-size: 17px; font-weight: bold; color: #222222;">{{ ex.topic }}</td></tr>
-<tr><td style="padding: 14px 0 0 0; font-size: 15px; line-height: 180%; color: #222222;">{{ ex.body_ko }}</td></tr>
+<tr><td style="padding: 16px 0 0 0; font-size: 16px; line-height: 175%; color: #111111;">{{ ex.body_ko }}</td></tr>
 {%- if ex.image %}
-<tr><td style="padding: 14px 0 0 0;"><img src="{{ ex.image.url }}" width="{{ ex.image.width }}" height="{{ ex.image.height }}" alt="{{ ex.topic }} 관련 그림" style="{{ img_style }} border-radius: 8px;"></td></tr>
+{%- set w, h = fit_image(ex.image, 560) %}
+<tr><td style="padding: 16px 0 0 0;"><img src="{{ ex.image.url }}" width="{{ w }}" height="{{ h }}" alt="{{ ex.topic }} 관련 그림" style="{{ img_style }} border-radius: 16px;"></td></tr>
 {%- endif %}
 {%- if ex.example_ko %}
-<tr><td style="padding: 14px 0 0 0;">{{ box_cell("예를 들어", ex.example_ko) }}</td></tr>
+<tr><td style="padding: 16px 0 0 0;">{{ box_cell("예를 들어", ex.example_ko) }}</td></tr>
 {%- endif %}
 </table>
+</td></tr></table>
 </td></tr>
 {%- endif %}
 
-{%- if rest %}
-<tr data-section="rest"><td style="padding: 32px 32px 12px 32px;">
-{{ title_row(rest_title, basis_note, None, 0, "") }}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="padding: 24px 0 0 0;"></td></tr>
+{%- if rest and web %}
+<tr data-section="rest"><td style="padding: 12px 16px 0 16px;">
+<table {{ t100 }} style="{{ ff }}">
+<tr><td{{ cls("h") }} style="padding: 0 12px 18px 12px; font-size: 27px; font-weight: bold; line-height: 135%; color: #111111;">{{ rest_title }}<br><span style="font-size: 14px; font-weight: normal; color: #6F6F75;">{{ basis_note }}</span></td></tr>
 {%- for it in rest %}
 {{ card(it) }}
 {%- endfor %}
 </table>
 </td></tr>
+{%- elif rest %}
+<tr data-section="rest"><td style="padding: 0 16px 16px 16px;">
+<table {{ t100 }} style="{{ ff }} background-color: #FFFFFF; border-radius: 24px;"><tr><td style="padding: 28px;">
+<table {{ t100 }} style="{{ ff }}">
+<tr><td colspan="2" style="padding: 0 0 20px 0; font-size: 21px; font-weight: bold; line-height: 140%; color: #111111;">{{ rest_title }}<br><span style="font-size: 14px; font-weight: normal; color: #6F6F75;">{{ basis_note }}</span></td></tr>
+{%- for it in rest %}
+{{ list_row(it) }}
+{%- endfor %}
+<tr><td colspan="2" align="center" style="background-color: #111111; border-radius: 999px;"><a href="{{ issue_url }}" style="display: block; padding: 14px 20px; font-size: 15px; font-weight: bold; line-height: 21px; color: #FFFFFF; text-decoration: none;">웹에서 자세히 보기 →</a></td></tr>
+</table>
+</td></tr></table>
+</td></tr>
 {%- endif %}
 
-<tr data-section="promo-bottom"><td style="padding: 24px 32px 0 32px;"><a href="{{ promo_url }}" style="text-decoration: none;"><img src="{{ promo_asset }}/girogi-bottom.jpg" width="576" height="180" alt="오늘 하루, 그림 한 장으로 남겨 볼까요? AI 그림일기 기로기 보러가기" style="{{ img_style }} width: 100%; max-width: 576px; height: auto; border-radius: 12px;"></a></td></tr>
-<tr data-section="closing"><td style="padding: 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td align="center" style="padding: 32px 32px 16px 32px; font-size: 17px; font-weight: bold; color: #222222; text-align: center;">이번 주 리포트는 여기까지! 다음 주 월요일에 또 만나요 👋</td></tr>
-<tr><td style="padding: 0;"><img src="{{ asset }}/otter-wave.jpg" width="640" height="359" alt="다음 주에 또 만나요" style="{{ banner_style }}"></td></tr>
+<tr data-section="closing"><td style="padding: 0 16px 16px 16px;">
+<table {{ t100 }} style="{{ ff }} background-color: #FFFFFF; border-radius: 24px;">
+<tr><td style="padding: 0;"><img src="{{ asset }}/otter-wave.jpg" width="608" height="342" alt="다음 주에 또 만나요" style="{{ banner_style }} border-radius: 24px 24px 0 0;"></td></tr>
+<tr><td align="center" style="padding: 24px 28px 28px 28px; font-size: 21px; font-weight: bold; line-height: 145%; color: #111111; text-align: center;">이번 주 리포트는 여기까지!<br>다음 주 월요일에 또 만나요 👋</td></tr>
 </table>
 </td></tr>
 
-<tr data-section="footer"><td style="padding: 28px 32px 32px 32px; background-color: #F5F5F5;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ ff }}">
-<tr><td style="font-size: 14px; font-weight: bold; color: #222222; padding: 0 0 6px 0;">{{ brand }}</td></tr>
-<tr><td style="font-size: 12px; color: #808080; padding: 0 0 6px 0;">매주 월요일 오전 8시에 보내드려요. 출처: Hugging Face Papers</td></tr>
-<tr><td style="font-size: 12px; color: #808080; padding: 0 0 6px 0;">상업적 사용 판정은 공개 라이선스 정보를 바탕으로 한 참고용이에요. 실제 사용 전 원문을 확인해 주세요.</td></tr>
+<tr data-section="footer"><td style="padding: 16px 28px 36px 28px;">
+<table {{ t100 }} style="{{ ff }} font-size: 12px; line-height: 160%; color: #6F6F75;">
+<tr><td style="padding: 0 0 6px 0; font-size: 14px; font-weight: bold; color: #111111;">{{ brand }}</td></tr>
+<tr><td style="padding: 0 0 6px 0;">매주 월요일 오전 8시에 보내드려요. 출처: Hugging Face Papers</td></tr>
+<tr><td style="padding: 0 0 6px 0;">상업적 사용 판정은 공개 라이선스 정보를 바탕으로 한 참고용이에요. 실제 사용 전 원문을 확인해 주세요.</td></tr>
 {%- if web %}
-<tr><td style="font-size: 12px; color: #808080;">구독 해지는 받으신 메일 아래쪽 링크에서 할 수 있어요.</td></tr>
-<tr><td style="font-size: 12px; font-weight: 500; color: #FF6B00; padding: 6px 0 0 0;"><a href="{{ archive_url }}" style="color: #FF6B00;">지난 호 보기</a></td></tr>
+<tr><td>구독 해지는 받으신 메일 아래쪽 링크에서 할 수 있어요.</td></tr>
+<tr><td style="padding: 6px 0 0 0; font-size: 13px; font-weight: bold;"><a href="{{ archive_url }}" style="color: #111111; text-decoration: none;">지난 호 보기</a></td></tr>
 {%- else %}
-<tr><td style="font-size: 12px; color: #808080;">더 이상 받고 싶지 않다면 이 메일에 "수신거부"라고 회신해 주세요.</td></tr>
-<tr><td style="font-size: 12px; font-weight: 500; color: #FF6B00; padding: 6px 0 0 0;"><a href="{{ archive_url }}" style="color: #FF6B00;">지난 호 보기</a>{% if subscribe_url %} · <a href="{{ subscribe_url }}" style="color: #FF6B00;">구독하기</a>{% endif %}{% if unsubscribe_url %} · <a href="{{ unsubscribe_url }}" style="color: #FF6B00;">구독 해지</a>{% endif %}</td></tr>
+<tr><td>더 이상 받고 싶지 않다면 이 메일에 "수신거부"라고 회신해 주세요.</td></tr>
+<tr><td style="padding: 6px 0 0 0; font-size: 13px; font-weight: bold; color: #111111;"><a href="{{ archive_url }}" style="color: #111111; text-decoration: none;">지난 호 보기</a>{% if subscribe_url %} &nbsp;·&nbsp; <a href="{{ subscribe_url }}" style="color: #111111; text-decoration: none;">구독하기</a>{% endif %}{% if unsubscribe_url %} &nbsp;·&nbsp; <a href="{{ unsubscribe_url }}" style="color: #111111; text-decoration: none;">구독 해지</a>{% endif %}</td></tr>
 {%- endif %}
 </table>
 </td></tr>

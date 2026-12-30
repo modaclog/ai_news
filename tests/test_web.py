@@ -193,15 +193,16 @@ def _home(site) -> str:
 
 
 def _archive(home: str) -> str:
+    """The issues section; hand-broken titles read as one line."""
     start = home.index('id="archive"')
-    return home[start : home.index("</section>", start)]
+    return home[start : home.index("</section>", start)].replace("<br>", " ")
 
 
 def test_card_holds_date_headline_top3_and_image(issue_w44):
     c = web.card(issue_w44)
     assert c["url"] == f"issues/{ISSUE_ID}/"
     assert c["date"] == render.date_line(issue_w44)
-    assert c["headline"] == issue_w44.headline_ko
+    assert " ".join(c["headline_lines"]) == issue_w44.headline_ko
     assert c["top3"] == [it.title_ko for it in issue_w44.items[:3]]
     assert c["image"] == issue_w44.items[0].image
 
@@ -272,9 +273,9 @@ def test_archive_empty_state_line(site):
     assert "아직 발행된 호가 없어요." in _archive(_home(site))
 
 
-# --- 04-03 Task 2: Figma 25:356 landing (D-04, D-15) ---
+# --- Home page, Figma 뉴스레터_리뉴얼 42:3116 (D-04, D-15) ---
 
-SECTIONS = ["nav", "hero", "what-you-get", "search", "sample", "archive", "cta", "footer"]
+SECTIONS = ["nav", "hero", "what-you-get", "archive", "search", "promo", "cta", "footer"]
 # Sentences written for the page; each must appear in the home and pass the humanizer.
 HOME_SENTENCES = [
     (
@@ -291,7 +292,6 @@ HOME_SENTENCES = [
 HOME_NAMES = [
     "한 번 읽으면 이번 주 AI 흐름이 정리돼요",
     "이런 메일이 매주 도착해요",
-    "지금까지 보낸 메일",
     "첫 호를 준비하고 있어요",
     "매주 월요일 오전 8시 발송 · 출처: Hugging Face Papers",
 ]
@@ -324,16 +324,22 @@ def test_home_sections_follow_figma_order(home_html):
 def test_what_you_get_has_exactly_two_cards(home_html):
     assert home_html.count('data-card="what-you-get"') == 2
     assert "GitHub star Top 10" in home_html
-    assert "AI 기술 쉽게 보기" in home_html
+    assert "AI 기술<br>쉽게 보기" in home_html
     assert "바로 써볼 만한 것" not in home_html
 
 
-def test_sample_preview_has_no_banner_and_shows_latest(home_html, issue_w44):
-    sample = home_html[home_html.index('data-section="sample"') : home_html.index('id="archive"')]
-    assert "otter-banner" not in sample
-    assert issue_w44.headline_ko in sample
-    assert f'href="issues/{ISSUE_ID}/"' in sample
-    assert sample.count(f'href="{render.ARCHIVE_ANCHOR}"') == 1
+def test_latest_issue_leads_the_archive_once(home_html, issue_w44):
+    archive = _archive(home_html)
+    assert "otter-banner" not in archive
+    assert "최신 호" in archive and issue_w44.headline_ko in archive
+    assert archive.count(f'href="issues/{ISSUE_ID}/"') == 1
+    assert 'class="archive-list"' not in archive  # no older issue yet
+
+
+def test_logo_is_the_name_only(home_html):
+    """Owner 2026-12-30: no otter in the logo."""
+    logo = home_html[home_html.index('<a class="logo"') :]
+    assert "<img" not in logo[: logo.index("</a>")]
 
 
 def test_nav_archive_link_uses_anchor(home_html):
@@ -374,7 +380,7 @@ def test_no_page_uses_old_brand(home_html):
 
 
 def test_home_copy_is_rendered(home_html, site, issue_w44, monkeypatch):
-    for text in HOME_SENTENCES[:4] + HOME_NAMES[:3] + HOME_NAMES[4:] + OWNER_FIGMA_COPY:
+    for text in HOME_SENTENCES[:5] + HOME_NAMES[:2] + HOME_NAMES[3:] + OWNER_FIGMA_COPY:
         assert text in home_html, text
     # empty-state preview copy
     for p in (site / "data" / "issues").glob("*.json"):
@@ -384,8 +390,8 @@ def test_home_copy_is_rendered(home_html, site, issue_w44, monkeypatch):
     )
     web.build_site()
     empty = _home(site)
-    assert HOME_SENTENCES[4] in empty
-    assert HOME_NAMES[3] in empty
+    assert HOME_SENTENCES[5] in empty
+    assert HOME_NAMES[2] in empty
     for text in FORM_SENTENCES:
         assert text in empty, text
 
@@ -805,13 +811,6 @@ def test_search_page_queries_hf_papers_safely(site):
     assert 'href="../"' in page and 'href="../#archive"' in page
 
 
-def test_archive_links_to_search(site):
-    web.build_site()
-    home = (site / "docs" / "index.html").read_text(encoding="utf-8")
-    archive = home[home.index('data-section="archive"') :]
-    assert '<a class="link" href="search/">다른 모델 찾아보기 →</a>' in archive
-
-
 @pytest.mark.parametrize(
     "text",
     [
@@ -853,12 +852,16 @@ def test_search_compare_tab_uses_eval_results_only(site):
     assert "innerHTML" not in script
 
 
-def test_home_search_chapter_sits_between_get_and_sample(site):
+def test_home_search_chapter_sits_between_archive_and_promo(site):
     web.build_site()
     home = (site / "docs" / "index.html").read_text(encoding="utf-8")
-    assert home.index('data-section="what-you-get"') < home.index('data-section="search"')
-    assert home.index('data-section="search"') < home.index('data-section="sample"')
-    sec = home[home.index('data-section="search"') : home.index('data-section="sample"')]
+    assert home.index('data-section="archive"') < home.index('data-section="search"')
+    sec = home[home.index('data-section="search"') : home.index('data-section="promo"')]
+    assert re.findall(r'href="(search/[^"]*)"', sec) == [
+        "search/?q=video+generation",
+        "search/?q=robot",
+        "search/?q=RAG",
+    ]
     assert '<form class="find-card" action="search/" method="get" role="search">' in sec
     assert 'name="q"' in sec and "tab=compare" not in sec
     for text in (
@@ -870,21 +873,13 @@ def test_home_search_chapter_sits_between_get_and_sample(site):
         assert humanize.lint(text) == []
 
 
-def test_home_has_both_promo_banners(home_html):
-    """Owner 2026-11-16: the 기로기 banners also sit on the home page, under the hero and
-    above the closing CTA, both linking to the Play Store page."""
-    from newsletter.stages import render
-
-    top = home_html.index('data-section="promo-top"')
-    bottom = home_html.index('data-section="promo-bottom"')
-    assert (
-        home_html.index('data-section="hero"')
-        < top
-        < home_html.index('data-section="what-you-get"')
-    )
-    assert (
-        home_html.index('data-section="archive"') < bottom < home_html.index('data-section="cta"')
-    )
-    assert home_html.count(f'href="{render.PROMO_URL}"') == 2
-    assert f"{render.PROMO_ASSET_BASE_URL}/girogi-top.jpg" in home_html
-    assert f"{render.PROMO_ASSET_BASE_URL}/girogi-bottom.jpg" in home_html
+def test_home_has_one_promo_banner(home_html):
+    """Owner 2026-12-30: one 기로기 banner, wide on desktop and its own art on phones."""
+    promo = home_html[
+        home_html.index('data-section="promo"') : home_html.index('data-section="cta"')
+    ]
+    assert home_html.count(f'href="{render.PROMO_URL}"') == 1
+    assert f'href="{render.PROMO_URL}"' in promo
+    for name in ("girogi-wide.jpg", "girogi-mobile.jpg"):
+        assert f"{render.PROMO_ASSET_BASE_URL}/{name}" in promo
+    assert "그림 한 장으로 남겨 볼까요" not in home_html

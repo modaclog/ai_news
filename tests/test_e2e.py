@@ -231,18 +231,21 @@ def test_run_build_writes_archive(hf_pages, archive_tmp, monkeypatch):
     assert DEFAULT_EXPLAINER_TOPIC in html[ex_pos:]
     assert "IBM Plex Sans KR" in html
     cards = html.split("data-card=")[1:]
-    assert "🧪 코드만 공개됐어요" in cards[0]
-    assert "💼 코드 상업 이용 가능" in cards[0]
-    assert 'href="https://github.com/InternLM/xtuner/blob/main/LICENSE"' in cards[0]
-    assert "💼 상업 이용 가능" in cards[1]
-    assert "💼" not in cards[2]
-    assert "💼 조건부 상업 이용" in cards[4]
-    assert "🧪 바로 써볼 수 있어요" in cards[1]
-    assert "🖥️ 개인 GPU 약 1GB" in cards[4]
-    assert sum("🖥️" in c for c in cards) == 1
     assert len(cards) == 10
-    assert all("🤖 Claude/GPT 기법 적용" in c for c in cards)
-    assert "구독자님" in (week / "email.txt").read_text(encoding="utf-8")
+    assert "코드 상업 이용 가능 · 코드만 공개됐어요" in cards[0]
+    assert 'href="https://github.com/InternLM/xtuner/blob/main/LICENSE"' in cards[0]
+    assert ">상업 이용 가능 · 바로 써볼 수 있어요" in cards[1]
+    assert "상업 이용" not in cards[2]
+    assert all("Claude/GPT 기법 적용" in c for c in cards[:3])
+    # Rank 4 on is a short list in the html; the text part keeps every verdict.
+    text = (week / "email.txt").read_text(encoding="utf-8")
+    assert "구독자님" in text
+    blocks = text.split("-" * 40)[1:]
+    assert len(blocks) == 10
+    assert "💼 조건부 상업 이용" in blocks[4]
+    assert "🖥️ 개인 GPU 약 1GB" in blocks[4]
+    assert sum("🖥️" in b for b in blocks) == 1
+    assert all("🤖 Claude/GPT 기법 적용" in b for b in blocks)
 
 
 DIRTY_LINE = "혁신적인 이전 방법과 다른 점이에요."

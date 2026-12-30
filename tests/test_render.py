@@ -45,6 +45,17 @@ def _meta(it) -> str:
     return f"{it.rank}위 ㅣ {it.ai_type} ㅣ ▲ {it.upvotes}"
 
 
+def _chips(it) -> list[str]:
+    """The html card shows the same facts as chips: type, then ★ stars or ▲ upvotes."""
+    count = f"★ {it.github_stars:,}" if it.github_stars is not None else f"▲ {it.upvotes}"
+    return [f">{it.ai_type}</span>", f">{count}</span>"]
+
+
+def _joined(out: str) -> str:
+    """Titles are broken by hand with <br>; read them as one line."""
+    return out.replace("<br>", " ")
+
+
 def _build(hf_pages):
     from newsletter.pipeline import run_build
 
@@ -63,20 +74,22 @@ def test_build_renders_full_card_email(hf_pages, archive_tmp):
     assert out.count("data-card=") == 10
     for it in issue.items:
         assert html_lib.escape(it.title_ko, quote=False) in out
-        assert _meta(it) in out
-    assert "1위 ㅣ 멀티모달 ㅣ ★ 5,221" in out
+    for it, card in zip(issue.items[:3], _cards(out), strict=False):
+        assert _ordered(card, _chips(it))
+    assert "★ 5,221" in _cards(out)[0]
     assert "▲" not in out
     assert "구독자님" in out
     assert "2026.11.02 월요일" in out
 
 
 SECTION_ORDER = [
-    "banner",
     "header",
+    "banner",
     "hero",
     "greeting",
     "trend",
     "highlight",
+    "promo",
     "top3",
     "explainer",
     "rest",
@@ -114,11 +127,12 @@ def test_w44_sections_in_figma_order_without_phase3_slots(issue_w44):
     """W44 has no trend or explainer. The highlight section always renders (D-01)."""
     out = render_html(issue_w44, "구독자님")
     assert _sections(out) == [
-        "banner",
         "header",
+        "banner",
         "hero",
         "greeting",
         "highlight",
+        "promo",
         "top3",
         "rest",
         "closing",
@@ -131,8 +145,8 @@ def test_empty_highlights_render_the_fallback_line(issue_w44):
     with exactly one fallback line and no tag pill, in both parts."""
     issue = issue_w44.model_copy(update={"highlights": []})
     out = render_html(issue, "구독자님")
-    section = out[_section_pos(out, "highlight") : _section_pos(out, "top3")]
-    assert "이번 주 바로 써볼 만한 것 ✨" in section
+    section = out[_section_pos(out, "highlight") : _section_pos(out, "promo")]
+    assert "이번 주 바로 써볼 만한 것" in _joined(section)
     assert section.count("이번 주는 해당 항목 없음") == 1
     for tag in ("Claude Skill", "GPTs", "둘 다"):
         assert tag not in section
@@ -152,7 +166,7 @@ def test_filled_highlights_hide_the_fallback_line(issue_w44):
         assert "이번 주는 해당 항목 없음" not in part
 
 
-def test_all_eleven_sections_render_in_order_when_filled(issue_w44):
+def test_all_twelve_sections_render_in_order_when_filled(issue_w44):
     assert _sections(render_html(_full_issue(issue_w44), "구독자님")) == SECTION_ORDER
 
 
@@ -169,7 +183,7 @@ def test_cards_split_between_top3_and_rest(issue_w44):
             assert top3 < pos < explainer, rank
         else:
             assert pos > rest, rank
-    assert "이것만 보면 끝! 이번 주 AI 모델 Top 3 ⚡️" in out
+    assert "이것만 보면 끝! 이번 주 AI 모델 Top 3" in _joined(out)
     assert "놓치기 아까운 4위부터 10위까지 👀" in out
     assert out.count(BASIS_MIXED) == 2
 
@@ -188,7 +202,6 @@ def test_header_date_is_monday_after_week(issue_w44):
     assert "2026.11.02 월요일" in out
     assert "#멀티모달" in out
     assert "모닥로그 AI 리포트" in out
-    assert "매주 월요일, 실무에 바로 쓸 AI 모델만 골라 드려요" in out
 
 
 def test_hero_shows_headline_and_no_image(issue_w44):
@@ -196,9 +209,10 @@ def test_hero_shows_headline_and_no_image(issue_w44):
     assert issue_w44.items[0].image is not None
     out = render_html(issue_w44, "구독자님")
     hero = out[_section_pos(out, "hero") : _section_pos(out, "greeting")]
-    assert html_lib.escape(issue_w44.headline_ko, quote=False) in hero
+    assert html_lib.escape(issue_w44.headline_ko, quote=False) in _joined(hero)
+    assert "<br>이번 주 AI 모델 10<" in hero  # the fixed tail gets its own line
     assert "<img" not in hero
-    banner = out[_section_pos(out, "banner") : _section_pos(out, "header")]
+    banner = out[_section_pos(out, "banner") : _section_pos(out, "hero")]
     assert "otter-banner.jpg" in banner
 
 
@@ -258,7 +272,7 @@ def test_rest_title_follows_n(issue_w44, n, title):
         assert title in rest
         assert title in txt
         assert out.count("놓치기 아까운") == 1 and txt.count("놓치기 아까운") == 1
-    assert "이것만 보면 끝! 이번 주 AI 모델 Top 3 ⚡️" in out
+    assert "이것만 보면 끝! 이번 주 AI 모델 Top 3" in _joined(out)
 
 
 def test_basis_note_stars_only_when_every_item_has_stars(issue_w44):
@@ -431,10 +445,11 @@ def _visible_text(out: str) -> str:
 # Recomputed for the brand rename (모닥로그 AI 리포트, 이번 주 리포트는; the only text change).
 # Recomputed for the 04-01 web links (웹에서 보기 / 지난 호 보기; the only text change).
 # Recomputed after the owner removed 웹에서 보기 (header and footer; the only text change).
+# Recomputed for the 2026-12-30 redesign (template-version 11: short 4위 이하 list, new titles).
 PER_CELL_VISIBLE_SHA256 = {
-    "w44": "d648ac4eb899bed7b39ac0be88a4626ac7761e14aa349eb52c750249a8545e05",
-    "full": "3437f9db9defb7a89d29e97cd1adea6436d91fbbcaa0c386db0dac52e62b0c64",
-    "worst": "7bfd63b0427fd9e21e02298b477bf8fd7ae97b565f3c9c3ff81f0b16b8f78139",
+    "w44": "915149829bd1976957595e5fa9c384b398446b2b7019512ab82c1ccbb0537385",
+    "full": "11c3b0d00642bb1eee27a241bdb6816e3139aa9917763d6335163559a38aa110",
+    "worst": "52c4f28d4ef866bcfcfe0c72e1dcc28a7b06c6de60cc7f7635798ff182ad886a",
 }
 
 
@@ -452,7 +467,7 @@ def test_ai_type_appears_in_each_card(issue_w44):
         for i, it in enumerate(issue_w44.items)
     ]
     issue = issue_w44.model_copy(update={"items": items})
-    cards = render_html(issue, "구독자님").split("data-card=")[1:]
+    cards = _cards(render_mod.render_web_issue(issue))
     for it, card in zip(items, cards, strict=True):
         assert it.ai_type in card, it.rank
 
@@ -485,14 +500,15 @@ def test_card_content_in_figma_order(issue_w44):
     assert _ordered(
         cards[1],
         [
+            f">{it.rank}</td>",
+            *_chips(it),
             "<img",
-            _meta(it),
             f">{esc(it.title_ko)}<",
             f">{esc(it.title_en)}<",
             f">{esc(it.summary_ko)}<",
             "· " + esc(it.summary_lines_ko[0]),
             "💡 " + esc(it.use_idea_ko),
-            "🧩 모델 정보",
+            ">유형<",
             "논문 보기 →",
         ],
     )
@@ -508,7 +524,7 @@ def test_every_item_image_is_on_its_own_card(issue_w44):
         height=300,
     )
     issue = _with_item(issue_w44, 1, image=img2)
-    out = render_html(issue, "구독자님")
+    out = render_mod.render_web_issue(issue)
     cards = _cards(out)
     for it, card in zip(issue.items, cards, strict=True):
         if it.image is None:
@@ -517,10 +533,49 @@ def test_every_item_image_is_on_its_own_card(issue_w44):
         assert len(imgs) == 1, it.rank
         assert imgs[0]["src"] == it.image.url
         assert imgs[0]["alt"] == f"{it.title_ko} 대표 그림"
-        assert imgs[0]["width"] == str(it.image.width)
-        assert imgs[0]["height"] == str(it.image.height)
-        assert card.index("<img") < card.index(_meta(it)), it.rank
+        w, h = render_mod.fit_image(it.image, 552)
+        assert (imgs[0]["width"], imgs[0]["height"]) == (str(w), str(h))
+        assert card.index("<img") < card.index(html_lib.escape(it.title_ko, quote=False) + "</td>")
         assert out.count(it.image.url) == 1, it.rank
+
+
+def test_email_shows_images_on_the_top3_only(issue_w44):
+    items = [it.model_copy(update={"image": issue_w44.items[0].image}) for it in issue_w44.items]
+    cards = _cards(render_html(issue_w44.model_copy(update={"items": items}), "구독자님"))
+    assert [c.count("<img") for c in cards] == [1] * 3 + [0] * 7
+
+
+@pytest.mark.parametrize(
+    ("size", "shown"),
+    [((576, 288), (552, 276)), ((552, 300), (552, 300)), ((320, 200), (320, 200))],
+)
+def test_fit_image_only_shrinks(size, shown):
+    url = "https://raw.githubusercontent.com/acme/repo/main/a.png"
+    image = ItemImage(url=url, width=size[0], height=size[1])
+    assert render_mod.fit_image(image, 552) == shown
+
+
+def test_headline_lines_split_before_the_fixed_tail():
+    assert render_mod.headline_lines("🎬 안 변한다? 이번 주 AI 모델 9") == [
+        "🎬 안 변한다?",
+        "이번 주 AI 모델 9",
+    ]
+    assert render_mod.headline_lines("다른 제목") == ["다른 제목"]
+
+
+def test_email_rest_is_a_short_list_and_links_the_issue_page(issue_w44):
+    """2026-12-30: rank 4 on shows title, summary and links; the details are on the web."""
+    out = render_html(issue_w44, "구독자님")
+    for it, card in list(zip(issue_w44.items, _cards(out), strict=True))[3:]:
+        assert html_lib.escape(it.title_ko, quote=False) in card
+        assert html_lib.escape(it.summary_ko, quote=False) in card
+        assert f'href="{it.hf_url}"' in card
+        assert it.title_en not in card and "💡" not in card and "data-model-info" not in card
+    rest = out[_section_pos(out, "rest") : _section_pos(out, "closing")]
+    assert re.search(rf'href="{re.escape(ISSUE_URL)}"[^>]*>웹에서 자세히 보기 →<', rest)
+    web = render_mod.render_web_issue(issue_w44)
+    assert "웹에서 자세히 보기" not in web
+    assert web.count("data-model-info=") == len(issue_w44.items)
 
 
 def test_card_without_image_has_no_img(issue_w44):
@@ -543,14 +598,14 @@ def test_no_verdict_line_while_all_verdicts_unknown(issue_w44):
 def test_verdict_line_shows_only_poc_when_only_poc_known(issue_w44):
     it = issue_w44.items[4]
     issue = _with_item(issue_w44, 4, poc=it.poc.model_copy(update={"verdict": "바로 가능"}))
-    cards = _cards(render_html(issue, "구독자님"))
-    assert ">🧪 바로 써볼 수 있어요<" in cards[4]
+    cards = _cards(render_mod.render_web_issue(issue))
+    cards = [c.split("data-basis=")[0] for c in cards]
+    assert ">활용</td>" in cards[4] and ">바로 써볼 수 있어요<" in cards[4]
     for word in ("💼", "🖥️", "🤖", "확인 필요", "PoC"):
         assert word not in cards[4]
-    assert _ordered(cards[4], ["🧩 모델 정보", "🧪 바로 써볼 수 있어요", "논문 보기 →"])
     for i, card in enumerate(cards):
         if i != 4:
-            assert "🧪" not in card
+            assert ">활용</td>" not in card
     txt = render_text(issue, "구독자님")
     assert "\n🧪 바로 써볼 수 있어요\n" in txt
 
@@ -558,11 +613,11 @@ def test_verdict_line_shows_only_poc_when_only_poc_known(issue_w44):
 def test_highlight_pick_content(issue_w44):
     out = render_html(_full_issue(issue_w44), "구독자님")
     block = out[_section_pos(out, "highlight") : _section_pos(out, "top3")]
-    assert "이번 주 바로 써볼 만한 것 ✨" in block
+    assert "이번 주 바로 써볼 만한 것" in _joined(block)
     assert ">Claude Skill<" in block
     assert html_lib.escape(issue_w44.items[1].title_ko, quote=False) in block
-    assert "왜 좋은지: 왜 좋은지 문장" in block
-    assert "어떻게 써 볼지: 만드는 법 문장" in block
+    assert ">왜 좋은지</span><br>왜 좋은지 문장<" in block
+    assert ">어떻게 써 볼지</span><br>만드는 법 문장<" in block
     assert "otter-tool.png" in block
 
 
@@ -591,7 +646,7 @@ def test_explainer_title_is_left_aligned(issue_w44):
     # Owner request 2026-11-04: the 칸 title moved from center to left.
     full = render_html(_full_issue(issue_w44), "구독자님")
     block = full[_section_pos(full, "explainer") : _section_pos(full, "rest")]
-    head = block[: block.index("AI 기술 쉽게 보기 🔍")]
+    head = block[: block.index("AI 기술<br>쉽게 보기")]
     cell = head[head.rindex("<td") :]
     assert 'align="left"' in cell and "center" not in cell
 
@@ -599,7 +654,7 @@ def test_explainer_title_is_left_aligned(issue_w44):
 def test_explainer_point_and_example_boxes_only_when_set(issue_w44):
     full = render_html(_full_issue(issue_w44), "구독자님")
     block = full[_section_pos(full, "explainer") : _section_pos(full, "rest")]
-    assert _ordered(block, ["AI 기술 쉽게 보기 🔍", "오늘의 포인트", "핵심 한 줄", "MoE 해설"])
+    assert _ordered(block, ["AI 기술<br>쉽게 보기", "MoE 해설", "오늘의 포인트", "핵심 한 줄"])
     assert _ordered(block, ["전문가 혼합 설명", "예를 들어", "예시 문장"])
     assert "otter-chalkboard.png" in block
     bare = issue_w44.model_copy(
@@ -655,14 +710,14 @@ def test_affiliation_not_rendered_in_html(issue_w44):
 
 
 def test_card_has_three_lines_and_info_rows(issue_w44):
-    cards = render_html(issue_w44, "구독자님").split("data-card=")[1:]
+    cards = _cards(render_mod.render_web_issue(issue_w44))
     assert len(cards) == 10
     for it, card in zip(issue_w44.items, cards, strict=True):
         a, b, c = (html_lib.escape(s, quote=False) for s in it.summary_lines_ko)
         idea = html_lib.escape(it.use_idea_ko, quote=False)
-        # D-22: the idea sits inside the 3-line cell, after the three lines.
-        assert f"· {a}<br>· {b}<br>· {c}<br>💡 {idea}</td>" in card
-        assert "🧩 모델 정보" in card
+        # The idea has its own tinted box right under the three lines.
+        assert _ordered(card, [f"· {a}<br>· {b}<br>· {c}</td>", f">💡 {idea}</td>"])
+        assert "data-model-info=" in card
         for label, _ in _known_info(it):
             assert f">{label}<" in card, label
         assert "활용 아이디어" not in card
@@ -726,15 +781,10 @@ def test_info_rows_hidden_when_unknown(issue_w44):
     assert (mi.size, mi.training_data, mi.release) == (UNKNOWN,) * 3
     assert UNKNOWN not in (mi.kind_ko, mi.architecture_ko)
     box = _info_box(_cards(render_html(issue_w44, "구독자님"))[0])
-    assert "🧩 모델 정보" in box
     assert ">유형<" in box and ">구조<" in box
     for label in ("크기", "학습 데이터", "공개 범위"):
         assert f">{label}<" not in box, label
-    rows = box.split("<tr>")[2:]
-    assert len(rows) == 2
-    pads = ("padding: 4px 0 14px 16px", "padding: 4px 16px 14px 0")
-    assert not any(p in rows[0] for p in pads)
-    assert all(p in rows[1] for p in pads)  # last visible row gets the bottom padding
+    assert len(box.split("<tr>")[1:]) == 2
 
 
 def test_info_rows_hidden_drops_box_when_all_unknown(issue_w44):
@@ -742,10 +792,9 @@ def test_info_rows_hidden_drops_box_when_all_unknown(issue_w44):
         update={"kind_ko": UNKNOWN, "architecture_ko": UNKNOWN}
     )
     issue = _with_item(issue_w44, 6, model_info=mi)
-    cards = _cards(render_html(issue, "구독자님"))
+    cards = _cards(render_mod.render_web_issue(issue))
     assert "data-model-info=" not in cards[6]
-    assert "🧩 모델 정보" not in cards[6]
-    assert all("🧩 모델 정보" in c for i, c in enumerate(cards) if i != 6)
+    assert all("data-model-info=" in c for i, c in enumerate(cards) if i != 6)
     txt = render_text(issue, "구독자님")
     assert txt.count("🧩 모델 정보") == 9
 
@@ -753,7 +802,7 @@ def test_info_rows_hidden_drops_box_when_all_unknown(issue_w44):
 @pytest.mark.parametrize("full", [False, True])
 def test_info_rows_hidden_never_show_needs_check(issue_w44, full):
     issue = _full_issue(issue_w44) if full else issue_w44
-    cards = _cards(render_html(issue, "구독자님"))
+    cards = _cards(render_mod.render_web_issue(issue))
     for it, card in zip(issue.items, cards, strict=True):
         box = _info_box(card) or ""
         assert UNKNOWN not in box, it.rank
@@ -845,10 +894,10 @@ AUTHORSHIP_PHRASES = (
     "generated",
 )
 SECTION_TITLES = (
-    "이번 주 바로 써볼 만한 것 ✨",
+    "이번 주 바로 써볼 만한 것",
     "이번 주 흐름 한눈에 📈",
-    "이것만 보면 끝! 이번 주 AI 모델 Top 3 ⚡️",
-    "AI 기술 쉽게 보기 🔍",
+    "이것만 보면 끝! 이번 주 AI 모델 Top 3",
+    "AI 기술 쉽게 보기",
     "놓치기 아까운 4위부터 10위까지 👀",
     "이번 주 리포트는 여기까지! 다음 주 월요일에 또 만나요 👋",
 )
@@ -908,7 +957,7 @@ def _worst_verdicts(it, rank: int) -> dict:
 
 
 def _worst_case(issue):
-    """v1.2 worst case (DSGN-08): 10 card images and no hero, every link, max-length fields,
+    """v1.2 worst case (DSGN-08): an image on every item, every link, max-length fields,
     50-char ideas, 99,999 stars, all Phase 3 slots.
 
     Titles stay as in W44. Every 모델 정보 value is known, so all five rows render.
@@ -1007,13 +1056,13 @@ def test_worst_case_images_and_phase3_otters(issue_w44):
         "otter-tool.png",
         "otter-chalkboard.png",
     }
-    # 10 card images (D-08) + the explainer image (D-04), none in the hero (D-07)
+    # 3 card images (rank 4 on is a short list) + the explainer image (D-04), none in the hero
     raw = [i for i in imgs if i["src"].startswith("https://raw.githubusercontent.com/")]
-    assert len(raw) == 11
+    assert len(raw) == 4
     assert all(len(i["src"]) == 300 for i in raw)
     out = render_html(_worst_case(issue_w44), "구독자님")
     assert "<img" not in out[_section_pos(out, "hero") : _section_pos(out, "greeting")]
-    assert all(c.count("<img") == 1 for c in _cards(out))
+    assert [c.count("<img") for c in _cards(out)] == [1] * 3 + [0] * 7
     ex_imgs = _imgs(out[_section_pos(out, "explainer") : _section_pos(out, "rest")])
     assert [i["src"].rsplit("/", 1)[1] for i in ex_imgs if "otter-" in i["src"]] == [
         "otter-chalkboard.png"
@@ -1023,7 +1072,7 @@ def test_worst_case_images_and_phase3_otters(issue_w44):
     assert pics[0]["src"].startswith(EXPLAINER_IMAGE_HOSTS), pics[0]["src"]
     assert pics[0]["src"] == _raw_explainer_url()
     assert pics[0]["alt"] == "주" * 40 + " 관련 그림"
-    assert (pics[0]["width"], pics[0]["height"]) == ("576", "260")
+    assert (pics[0]["width"], pics[0]["height"]) == ("560", "253")
 
 
 EXPLAINER_IMAGE_HOSTS = (
@@ -1065,14 +1114,18 @@ def test_email_reads_with_images_blocked(issue_w44, variant):
     issue = {"w44": issue_w44, "full": _full_issue(issue_w44), "worst": _worst_case(issue_w44)}[
         variant
     ]
-    text = _strip_imgs(render_html(issue, "구독자님"))
+    text = _joined(_strip_imgs(render_html(issue, "구독자님")))
     # W44 has no trend or explainer; the highlight section always renders (D-01).
     titles = SECTION_TITLES if full else (SECTION_TITLES[0], SECTION_TITLES[2], *SECTION_TITLES[4:])
     for t in titles:
         assert t in text, t
     assert issue.headline_ko in text
     for it in issue.items:
-        for s in (it.title_ko, it.summary_ko, *it.summary_lines_ko, "💡 " + it.use_idea_ko):
+        for s in (it.title_ko, it.summary_ko):
+            assert s in text, (it.rank, s)
+        if it.rank > 3:
+            continue  # the short list; details are on the issue page
+        for s in (*it.summary_lines_ko, "💡 " + it.use_idea_ko):
             assert s in text, (it.rank, s)
         known = {label for label, _ in _known_info(it)}
         box = _info_box(text.split(f'data-card="{it.rank}"')[1]) or ""
@@ -1113,16 +1166,17 @@ def test_site_urls_are_fixed():
 
 
 def test_email_footer_has_archive_link_and_keeps_reply_line(issue_w44):
-    # Owner 2026-11-04: 웹에서 보기 removed from the email (header and footer).
+    # Owner 2026-11-04: 웹에서 보기 removed from the email (header and footer). Since
+    # 2026-12-30 the issue page is linked once, under the short 4위 이하 list.
     out = render_html(issue_w44, "구독자님")
     footer = out[_section_pos(out, "footer") :]
     assert "출처: Hugging Face Papers" in footer
     assert "수신거부" in footer
     assert re.search(rf'href="{re.escape(ARCHIVE_URL)}"[^>]*>지난 호 보기<', footer)
-    assert "웹에서 보기" not in out and ISSUE_URL not in out
+    assert "웹에서 보기" not in out and out.count(ISSUE_URL) == 1 and ISSUE_URL not in footer
     txt = render_text(issue_w44, "구독자님")
     assert "출처: Hugging Face Papers" in txt and "수신거부" in txt
-    assert "웹에서 보기" not in txt and ISSUE_URL not in txt
+    assert "웹에서 보기" not in txt and txt.count(f"웹에서 자세히 보기: {ISSUE_URL}") == 1
     assert f"지난 호 보기: {ARCHIVE_URL}" in txt
 
 
@@ -1176,6 +1230,11 @@ def test_footer_has_no_contact_address(issue_w44):
     assert "@" not in txt[txt.rindex("이번 주 리포트는 여기까지") :]
 
 
+def _plain(phrases: list[str]) -> str:
+    """The html 활용 row drops each phrase's leading emoji."""
+    return " · ".join(p.split(" ", 1)[1] for p in phrases)
+
+
 def test_worst_case_under_byte_limit(issue_w44):
     worst = _worst_case(issue_w44)
     assert all(len(it.use_idea_ko) == 50 and it.github_stars == 99999 for it in worst.items)
@@ -1184,9 +1243,9 @@ def test_worst_case_under_byte_limit(issue_w44):
     n = len(out.encode("utf-8"))
     print(f"worst-case email.html bytes={n} headroom={MAX_EMAIL_BYTES - n}")
     assert "★ 99,999" in out
-    assert out.count("💡 " + "활" * 50) == 10
-    for it, card in zip(worst.items, _cards(out), strict=True):
-        line = " · ".join(verdict_line(it))
+    assert out.count("💡 " + "활" * 50) == 3
+    for it, card in list(zip(worst.items, _cards(out), strict=True))[:3]:
+        line = _plain(verdict_line(it))
         assert len(verdict_line(it)) == 4, it.rank
         assert line in card, it.rank
         assert f'href="{_license_url(it.rank)}"' in card, it.rank
@@ -1326,8 +1385,8 @@ def test_verdict_line_order_and_join(issue_w44):
     )
     assert verdict_line(issue.items[1]) == line.split(" · ")
     card = _cards(render_html(issue, "구독자님"))[1]
-    assert line in card
-    assert _ordered(card, ["🧩 모델 정보", line, "논문 보기 →"])
+    plain = "조건부 상업 이용 · 코드만 공개됐어요 · 개인 GPU 약 7GB · Claude/GPT 기법 적용"
+    assert _ordered(card, [">유형<", ">활용<", plain, "논문 보기 →"])
     txt = render_text(issue, "구독자님")
     assert f"\n{line}\n라이선스: {HF_LIC}\n" in txt
 
@@ -1339,7 +1398,7 @@ def test_license_link_one_per_card_when_commercial_shown(issue_w44):
     cards = _cards(render_html(issue, "구독자님"))
     assert cards[1].count(">라이선스</a>") == 1
     assert re.search(
-        rf'· <a href="{re.escape(HF_LIC)}" style="[^"]*color: #A3A3A3;?[^"]*">라이선스</a>',
+        rf'· <a href="{re.escape(HF_LIC)}" style="[^"]*color: #111111;?[^"]*">라이선스</a>',
         cards[1],
     )
     assert all("라이선스" not in c for i, c in enumerate(cards) if i != 1)
@@ -1394,28 +1453,30 @@ def test_trend_order_sits_right_under_greeting(issue_w44):
     assert _ordered(txt, ["안녕하세요.", "이번 주 흐름 한눈에 📈", "이번 주 바로 써볼 만한 것 ✨"])
 
 
-# ------------------------------------------------- 기로기 promo banners (owner 2026-11-16)
+# ------------------------------------------------- 기로기 promo banner (owner 2026-12-30: one)
 
 
-def test_promo_banners_link_the_app(issue_w44):
+def test_one_promo_banner_links_the_app(issue_w44):
     out = render_html(issue_w44, "구독자님")
     url = render_mod.PROMO_URL
     assert url == "https://play.google.com/store/apps/details?id=com.modaclog.girogi"
-    header = out[_section_pos(out, "header") :]
-    top = out[out.index('data-section="promo-top"') :]
-    assert out.index('data-section="header"') < out.index('data-section="promo-top"')
-    assert out.index('data-section="promo-bottom"') < out.index('data-section="closing"')
-    assert f'href="{url}"' in top[: top.index("</tr>")]
-    assert "girogi-top.jpg" in out and "girogi-bottom.jpg" in out
-    assert "뉴스레터 개발자가 만든 앱 보러가기" in out  # alt text
-    assert header
+    promo = out[_section_pos(out, "promo") : _section_pos(out, "top3")]
+    assert f'href="{url}"' in promo and "girogi-mail.jpg" in promo
+    assert "뉴스레터 개발자가 만든 앱 보러가기" in promo  # alt text
     txt = render_text(issue_w44, "구독자님")
-    assert txt.count(url) == 2
+    for part in (out, txt):
+        assert part.count(url) == 1
+        assert "그림 한 장으로 남겨 볼까요" not in part
 
 
 def test_promo_assets_exist():
     from pathlib import Path
 
-    d = Path(__file__).resolve().parent.parent / "docs" / "assets" / "email" / "promo-v2"
-    for name in ("girogi-top.jpg", "girogi-bottom.jpg"):
-        assert (d / name).stat().st_size < 120 * 1024
+    email = Path(__file__).resolve().parent.parent / "docs" / "assets" / "email"
+    published = {
+        "promo-v3": ("girogi-mail.jpg", "girogi-wide.jpg", "girogi-mobile.jpg"),
+        "promo-v2": ("girogi-top.jpg", "girogi-bottom.jpg"),  # mails already sent
+    }
+    for d, names in published.items():
+        for name in names:
+            assert (email / d / name).stat().st_size < 120 * 1024

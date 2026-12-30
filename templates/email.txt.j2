@@ -1,6 +1,7 @@
-{# template-version: 8 #}
+{# template-version: 9 #}
 {#- template-version 8 (04-01): 지난 호 보기 points at the Pages site (D-07); 웹에서 보기 removed (owner, 2026-11-04). -#}
 {#- 04-05 (still v8): 구독 해지 line with the per-recipient link when unsubscribe_url is set (D-11). -#}
+{#- template-version 9 (2026-12-30 redesign): one 기로기 line instead of two; the public issue page link after the rest. -#}
 {%- macro card(it) %}
 ----------------------------------------
 {{ it.rank }}위 ㅣ {{ it.ai_type }} ㅣ {% if it.github_stars is not none %}★ {{ "{:,}".format(it.github_stars) }}{% else %}▲ {{ it.upvotes }}{% endif %}
@@ -70,9 +71,8 @@ AI 기술 쉽게 보기 🔍
 {{ rest_title }}
 {{ basis_note }}
 {% for it in rest %}{{ card(it) }}{% endfor %}
-{%- endif %}
-========================================
-오늘 하루, 그림 한 장으로 남겨 볼까요? AI 그림일기 기로기: {{ promo_url }}
+웹에서 자세히 보기: {{ issue_url }}
+{% endif %}
 ========================================
 이번 주 리포트는 여기까지! 다음 주 월요일에 또 만나요 👋
 

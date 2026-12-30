@@ -1,7 +1,7 @@
 """Render an `Issue` to email HTML (inlined CSS) and plain text.
 
-Layout follows the Figma v2 draft (Phase 1.1, D-01..D-05); see
-.planning/phases/01.1-newsletter-design-v2/01.1-FIGMA-SPEC.md.
+Layout follows the Figma page 뉴스레터_리뉴얼 (owner-approved 2026-12-30): ranks 1-3 as full
+cards, rank 4 on as a short list in the email and as full cards on the public issue page.
 """
 
 import math
@@ -15,7 +15,7 @@ from markupsafe import Markup
 from newsletter.delivery import unsubscribe
 from newsletter.delivery.subscribers import DEFAULT_GREETING
 from newsletter.errors import RenderTooLarge
-from newsletter.schema import UNKNOWN, EvidenceLink, Issue, Item, LicenseInfo
+from newsletter.schema import UNKNOWN, EvidenceLink, Issue, Item, ItemImage, LicenseInfo
 from newsletter.stages.enrich import fmt_params
 from newsletter.stages.highlight import SPACE_PREFIX
 from newsletter.stages.verdicts import EVIDENCE_HOSTS, POC_GATED_LABEL
@@ -42,13 +42,13 @@ WEB_FONT_URL = (
 )
 _INLINER = css_inline.CSSInliner(load_remote_stylesheets=False, keep_link_tags=True)
 # D-09: versioned, never-overwritten public asset directory. v2 (brand 모닥로그 AI 리포트)
-# swaps the top banner; v1 stays published for emails already sent.
-ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v2"
-# Owner 2026-11-16: two banners promoting the owner's app, AI 그림일기 기로기 (Figma 51:1056,
-# 51:1064; 2x JPEGs in docs/assets/email/promo-v2/, the owner's edited version; promo-v1 stays
-# for welcome mails already sent). One under the header, one above the closing. The home page
-# shows the same two banners (under the hero, above the closing CTA).
-PROMO_ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/promo-v2"
+# swaps the top banner; v3 (2026-12-30) turns the three small otters into white-outlined
+# stickers. v1 and v2 stay published for emails already sent.
+ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v3"
+# Owner 2026-12-30: one banner promoting the owner's app, AI 그림일기 기로기, in the email
+# (girogi-mail) and on the home page (girogi-wide, girogi-mobile). promo-v1 and promo-v2 stay
+# published for mails already sent.
+PROMO_ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/promo-v3"
 PROMO_URL = "https://play.google.com/store/apps/details?id=com.modaclog.girogi"
 # D-01, D-02: the GitHub Pages site. Issue pages live at SITE_URL + "issues/<issue_id>/"
 # forever, since sent emails link there. 04-01 Task 1 (owner): 지난 호 보기 opens the
@@ -57,6 +57,8 @@ SITE_URL = "https://silbergirl60.github.io/AI_news_log/"
 ARCHIVE_ANCHOR = "#archive"
 # Max hashtags in the header (research Assumption A9).
 HASHTAG_MAX = 3
+# Every headline ends with this code-written tail (stages/headline.py).
+_HEADLINE_TAIL = " 이번 주 AI 모델 "
 _WEEKDAYS_KO = ("월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일")
 
 _html_env = Environment(
@@ -64,6 +66,8 @@ _html_env = Environment(
     autoescape=select_autoescape(["html", "j2"]),
     undefined=StrictUndefined,
 )
+# The 활용 row sits in a labelled table, so the phrases drop their leading emoji there.
+_html_env.filters["plain"] = lambda phrase: phrase.split(" ", 1)[1]
 _text_env = Environment(
     loader=FileSystemLoader(TEMPLATES_DIR),
     autoescape=False,
@@ -87,6 +91,19 @@ def date_line(issue: Issue) -> str:
     """Send date = the Monday after the KST week (Pitfall 9: never runner time)."""
     d = issue.week_end + timedelta(days=1)
     return f"{d:%Y.%m.%d} {_WEEKDAYS_KO[d.weekday()]}"
+
+
+def headline_lines(headline: str) -> list[str]:
+    """The title breaks before the fixed tail: hook, then 이번 주 AI 모델 N."""
+    hook, tail, n = headline.rpartition(_HEADLINE_TAIL)
+    return [hook, tail.strip() + " " + n] if hook else [headline]
+
+
+def fit_image(image: ItemImage, max_width: int) -> tuple[int, int]:
+    """Display size inside a card: never wider than the card, never enlarged."""
+    if image.width <= max_width:
+        return image.width, image.height
+    return max_width, max(1, round(image.height * max_width / image.width))
 
 
 def _info_rows(it: Item) -> list[tuple[str, str]]:
@@ -307,6 +324,8 @@ def _context(
         "verdict_lines": {it.rank: verdict_line(it) for it in issue.items},
         "license_links": {it.rank: license_link(it) for it in issue.items},
         "demo_label": demo_label,
+        "headline_lines": headline_lines(issue.headline_ko),
+        "fit_image": fit_image,
         # D-05: web only, so the email pays no bytes for the 판정 근거 block.
         "basis_rows": {it.rank: basis_rows(it) for it in issue.items} if web else {},
         "basis_links": {it.rank: basis_links(it) for it in issue.items} if web else {},
