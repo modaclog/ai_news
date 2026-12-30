@@ -3,21 +3,21 @@
 매주 월요일 아침, 지난주 Hugging Face Papers에 올라온 AI 모델 중 주목할 만한 것들을 골라 **쉬운 한국어로 풀어 메일로 보내 주는 뉴스레터**예요.
 논문 수집부터 분석, 메일 작성, 발송, 웹 아카이브 게시까지 GitHub Actions와 Claude로 처리하고, 발행은 운영자가 매주 직접 실행해요.
 
-### 👉 [silbergirl60.github.io/AI_news_log](https://silbergirl60.github.io/AI_news_log/)
+### 👉 [modaclog.github.io/ai_news](https://modaclog.github.io/ai_news/)
 
 ---
 
 ## 🦦 웹사이트 소개
 
-[모닥로그 AI 리포트 사이트](https://silbergirl60.github.io/AI_news_log/)에서 뉴스레터를 구독하고, 지난 호를 모두 볼 수 있어요.
+[모닥로그 AI 리포트 사이트](https://modaclog.github.io/ai_news/)에서 뉴스레터를 구독하고, 지난 호를 모두 볼 수 있어요.
 
 | 메뉴 | 내용 |
 | --- | --- |
 | **구독하기** | 이름과 이메일만 넣으면 무료로 구독돼요. 신청하면 몇 분 안에 최신 호가 환영 메일로 와요. |
 | **매주 이렇게 받아요** | 매주 어떤 코너가 오는지 미리 보여 줘요. |
-| **모델 검색** ([/search](https://silbergirl60.github.io/AI_news_log/search/)) | Hugging Face Papers를 키워드로 찾아보고, 벤치마크 점수가 공개된 모델끼리 나란히 비교할 수 있어요. |
-| **지난 호 아카이브** | 지금까지 보낸 메일을 호별 페이지로 다시 볼 수 있어요. 예: [2026-W45](https://silbergirl60.github.io/AI_news_log/issues/2026-W45/), [2026-W44](https://silbergirl60.github.io/AI_news_log/issues/2026-W44/) |
-| **개인정보 처리방침** ([/privacy](https://silbergirl60.github.io/AI_news_log/privacy/)) | 어떤 정보를 왜 받고 어떻게 다루는지 적어 뒀어요. |
+| **모델 검색** ([/search](https://modaclog.github.io/ai_news/search/)) | Hugging Face Papers를 키워드로 찾아보고, 벤치마크 점수가 공개된 모델끼리 나란히 비교할 수 있어요. |
+| **지난 호 아카이브** | 지금까지 보낸 메일을 호별 페이지로 다시 볼 수 있어요. 예: [2026-W45](https://modaclog.github.io/ai_news/issues/2026-W45/), [2026-W44](https://modaclog.github.io/ai_news/issues/2026-W44/) |
+| **개인정보 처리방침** ([/privacy](https://modaclog.github.io/ai_news/privacy/)) | 어떤 정보를 왜 받고 어떻게 다루는지 적어 뒀어요. |
 
 ### 매주 받는 내용
 
@@ -136,7 +136,7 @@ uv run ruff check .
 - 해지 기록에는 이메일 주소 대신 HMAC 토큰만 남겨요.
 - 실행 로그에는 개수와 상태만 찍고, 주소·이름·오류 본문은 남기지 않아요.
 
-자세한 내용은 [개인정보 처리방침](https://silbergirl60.github.io/AI_news_log/privacy/)을 봐 주세요.
+자세한 내용은 [개인정보 처리방침](https://modaclog.github.io/ai_news/privacy/)을 봐 주세요.
 
 ---
 

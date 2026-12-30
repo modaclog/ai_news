@@ -1199,8 +1199,8 @@ def test_claude_absent_while_claude_gpt_verdicts_unknown(issue_w44):
         assert "Claude" not in part
 
 
-ISSUE_URL = "https://silbergirl60.github.io/AI_news_log/issues/2026-W44/"
-ARCHIVE_URL = "https://silbergirl60.github.io/AI_news_log/#archive"
+ISSUE_URL = "https://modaclog.github.io/ai_news/issues/2026-W44/"
+ARCHIVE_URL = "https://modaclog.github.io/ai_news/#archive"
 
 
 def test_site_urls_are_fixed():
@@ -1234,9 +1234,9 @@ def test_web_issue_drops_reply_line_and_header_link(issue_w44):
     assert "구독자님, 안녕하세요." in out
 
 
-UNSUB_URL = "https://silbergirl60.github.io/AI_news_log/unsubscribe/?t=" + "0123456789abcdef" * 2
+UNSUB_URL = "https://modaclog.github.io/ai_news/unsubscribe/?t=" + "0123456789abcdef" * 2
 # 04-04 Task 1 offered 32 or 64 hex; the size gate uses the longer one.
-UNSUB_URL_MAX = "https://silbergirl60.github.io/AI_news_log/unsubscribe/?t=" + "f" * 64
+UNSUB_URL_MAX = "https://modaclog.github.io/ai_news/unsubscribe/?t=" + "f" * 64
 
 
 def test_email_footer_has_personal_unsubscribe_link(issue_w44):

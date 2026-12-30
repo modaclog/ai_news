@@ -35,7 +35,7 @@
 
 const SHEET = 'unsubscribes';
 const TOKEN_RE = /^[0-9a-f]{32}$/;
-const SITE = 'https://silbergirl60.github.io/AI_news_log/';
+const SITE = 'https://modaclog.github.io/ai_news/';
 const TITLE = '구독 해지 | 모닥로그 AI 리포트';
 const SUBS = 'subscribers';
 const SUBS_COLS = ['id', 'email', 'name', 'status', 'consent_at', 'consent_version', 'source', 'created_at', 'welcomed_at'];

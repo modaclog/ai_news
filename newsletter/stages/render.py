@@ -41,8 +41,13 @@ FONT_STACK = "'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-s
 WEB_FONT_URL = (
     "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"
 )
+# D-01, D-02: the GitHub Pages site. Issue pages live at SITE_URL + "issues/<issue_id>/"
+# forever, since sent emails link there. 04-01 Task 1 (owner): 지난 호 보기 opens the
+# home page's archive section, so id="archive" must stay on the home page. Mails sent
+# before 2026-12-31 use the old address; scripts/build_moved_site.py keeps it working.
+SITE_URL = "https://modaclog.github.io/ai_news/"
 # The web pages use SUIT (OFL), served from this site (docs/assets/web/suit/).
-WEB_FONT_FILE = "https://silbergirl60.github.io/AI_news_log/assets/web/suit/SUIT-Variable.woff2"
+WEB_FONT_FILE = SITE_URL + "assets/web/suit/SUIT-Variable.woff2"
 # 분야: menu label, home-page anchor, in menu order. Every AiType must be here.
 NAV_TYPES = [
     ("에이전트", "agent"),
@@ -58,16 +63,12 @@ _INLINER = css_inline.CSSInliner(load_remote_stylesheets=False, keep_link_tags=T
 # D-09: versioned, never-overwritten public asset directory. v2 (brand 모닥로그 AI 리포트)
 # swaps the top banner; v3 (2026-12-30) turns the three small otters into white-outlined
 # stickers. v1 and v2 stay published for emails already sent.
-ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v5"
+ASSET_BASE_URL = SITE_URL + "assets/email/v5"
 # Owner 2026-12-30: one banner promoting the owner's app, AI 그림일기 기로기, in the email
 # (girogi-mail) and on the home page (girogi-wide, girogi-mobile). promo-v1 to promo-v4 stay
 # published for mails already sent.
-PROMO_ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/promo-v5"
+PROMO_ASSET_BASE_URL = SITE_URL + "assets/email/promo-v5"
 PROMO_URL = "https://play.google.com/store/apps/details?id=com.modaclog.girogi"
-# D-01, D-02: the GitHub Pages site. Issue pages live at SITE_URL + "issues/<issue_id>/"
-# forever, since sent emails link there. 04-01 Task 1 (owner): 지난 호 보기 opens the
-# home page's archive section, so id="archive" must stay on the home page.
-SITE_URL = "https://silbergirl60.github.io/AI_news_log/"
 ARCHIVE_ANCHOR = "#archive"
 # Max hashtags in the header (research Assumption A9).
 HASHTAG_MAX = 3

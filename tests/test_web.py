@@ -856,7 +856,8 @@ def test_search_page_queries_hf_papers_safely(site):
     # Links only for arXiv-style ids, only to HF and arXiv.
     assert "/^\\d{4}\\.\\d{4,5}$/" in script
     hosts = set(re.findall(r'"(https://[a-z.]+)/', script))
-    assert hosts == {"https://huggingface.co", "https://arxiv.org"}
+    site_host = render.SITE_URL.split("/ai_news")[0]  # the footer links after the script
+    assert hosts - {site_host} == {"https://huggingface.co", "https://arxiv.org"}
     assert 'href="../"' in page and 'href="../#archive"' in page
 
 

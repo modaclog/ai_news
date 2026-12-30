@@ -412,7 +412,7 @@ def test_readme_combined_setup():
         "트리거",
         "processWelcomeQueue",
         "1분",
-        "Origin: https://silbergirl60.github.io",
+        "Origin: https://modaclog.github.io",
         "read -rs",
         "확인되지 않은 앱",
         "oauthScopes",

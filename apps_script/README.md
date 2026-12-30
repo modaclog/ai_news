@@ -4,7 +4,7 @@
 
 - 구독 신청: 사이트 폼이 이름, 이메일, 동의 여부를 보내면 시트의 `subscribers` 탭에 한 줄이 생겨요. 같은 주소로 다시 신청해도 줄이 늘지 않아요.
 - 환영 메일: 신청을 받으면 바로 보내지 않고 대기열에 넣어요. 1분마다 도는 트리거(`processWelcomeQueue`)가 몇 분 안에 최신 호를 환영 메일로 보내요. 한 주소에는 24시간에 한 번만 보내고, 하루에 50통을 넘기지 않아요.
-- 구독 해지: 메일 하단의 "구독 해지" 링크는 `https://silbergirl60.github.io/AI_news_log/unsubscribe/?t=<토큰>` 확인 페이지로 가요. 버튼을 누르면 `unsubscribes` 탭에 토큰을 적고, `subscribers` 탭의 그 사람 줄(이름, 이메일)을 지워요.
+- 구독 해지: 메일 하단의 "구독 해지" 링크는 `https://modaclog.github.io/ai_news/unsubscribe/?t=<토큰>` 확인 페이지로 가요. 버튼을 누르면 `unsubscribes` 탭에 토큰을 적고, `subscribers` 탭의 그 사람 줄(이름, 이메일)을 지워요.
 - 주간 발송: GitHub Actions가 매주 발송 전에 키로 목록을 읽어요. 해지한 사람은 빼고 보내요.
 
 `unsubscribes` 탭에는 이메일 주소가 들어가지 않아요. 주소를 소문자로 바꾸고 앞뒤 공백을 지운 뒤 비밀값으로 HMAC-SHA256을 계산한 16진수 앞 32자리(토큰)만 적어요. `Code.gs`는 공개 저장소에 있고 비밀값은 하나도 들어 있지 않아요. 비밀값은 스크립트 속성과 GitHub Actions secrets에만 둬요.
@@ -97,7 +97,7 @@ read -rs SEND_LIST_KEY            # SEND_LIST_KEY를 붙여 넣고 Enter
 4. 사이트 폼이 결과를 읽을 수 있는지(CORS) 확인해요. 숨은 칸(`hp_note`)을 채워 보내는 요청이라 시트에는 아무것도 적히지 않아요.
 
    ```
-   curl -sL -D - -o /dev/null -H "Origin: https://silbergirl60.github.io" -d "action=subscribe&fmt=json&hp_note=x" "$URL" | grep -i "access-control-allow-origin"
+   curl -sL -D - -o /dev/null -H "Origin: https://modaclog.github.io" -d "action=subscribe&fmt=json&hp_note=x" "$URL" | grep -i "access-control-allow-origin"
    ```
 
    `access-control-allow-origin`이 들어간 줄이 하나 나와야 해요. 아무것도 안 나오면 그대로 Claude에게 알려 주세요.
