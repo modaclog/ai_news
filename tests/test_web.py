@@ -202,41 +202,67 @@ def test_card_holds_date_headline_top3_and_image(issue_w44):
     c = web.card(issue_w44)
     assert c["url"] == f"issues/{ISSUE_ID}/"
     assert c["date"] == render.date_line(issue_w44)
-    assert " ".join(c["headline_lines"]) == issue_w44.headline_ko
-    assert c["top3"] == [it.title_ko for it in issue_w44.items[:3]]
-    assert c["image"] == issue_w44.items[0].image
+    assert c["headline"] == issue_w44.headline_ko == " ".join(c["headline_lines"])
+    assert c["count"] == len(issue_w44.items)
+    assert c["first"]["image"] == issue_w44.items[0].image
 
 
-def test_archive_cards_newest_first_with_top3(site, issue_w44):
+def test_archive_covers_newest_first_without_the_lead_issue(site, issue_w44):
     for i in _two_issues(issue_w44):
         web.publish(i)
     web.build_site()
-    archive = _archive(_home(site))
-    assert archive.index('href="issues/2026-W44/"') < archive.index('href="issues/2026-W43/"')
-    assert archive.index(issue_w44.headline_ko) < archive.index("지난주 제목")
-    for it in issue_w44.items[:3]:
-        assert it.title_ko in archive
-    assert render.date_line(issue_w44) in archive
+    home = _home(site)
+    archive = _archive(home)
+    assert issue_w44.headline_ko not in archive  # the latest issue leads the page
+    assert 'href="issues/2026-W43/"' in archive and "지난주 제목" in archive
+    assert "otter-read.png" in archive
 
 
-def test_archive_card_image_only_when_present(site, issue_w44):
+def _feed(home: str) -> list[str]:
+    """The model feed's links, in order."""
+    sec = home[home.index('data-section="models"') : home.index('data-section="archive"')]
+    return re.findall(r'<a class="(item [^"]*)" href="([^"]*)"', sec)
+
+
+def test_feed_shows_the_latest_issue_and_filters_by_type(site, issue_w44):
+    """Newest issue first; the 분야 menu shows older models through CSS :target only."""
+    for i in _two_issues(issue_w44):
+        web.publish(i)
+    web.build_site()
+    home = _home(site)
+    feed = _feed(home)
+    n = len(issue_w44.items)
+    assert len(feed) == 2 * n
+    assert feed[0][1] == f"issues/{ISSUE_ID}/#m1" and feed[n][1] == "issues/2026-W43/#m1"
+    # rank 1 is the lead story above, the next eight show, the rest wait for a filter
+    assert [k for k, (cls, _) in enumerate(feed) if " more" not in cls] == list(range(1, 9))
+    for it, (cls, _) in zip(issue_w44.items, feed, strict=False):
+        assert render.TYPE_SLUGS[it.ai_type] in cls.split()
+    for label, slug in render.NAV_TYPES:
+        assert f'href="#{slug}">{label}<' in home
+        assert home.count(f'id="{slug}"') == 1
+
+
+def test_every_ai_type_has_a_menu_entry():
+    from typing import get_args
+
+    from newsletter.schema import AiType
+
+    assert set(get_args(AiType)) <= set(render.TYPE_SLUGS)
+    assert set(render.TYPE_SLUGS.values()) == {slug for _, slug in render.NAV_TYPES}
+
+
+def test_model_without_image_gets_an_otter(site, issue_w44):
     first = issue_w44.items[0]
     assert first.image is not None
-    no_image = issue_w44.model_copy(
-        update={
-            "issue_id": "2026-W43",
-            "items": [first.model_copy(update={"image": None}), *issue_w44.items[1:]],
-        }
-    )
-    web.publish(issue_w44)
-    web.publish(no_image)
+    items = [first, *(it.model_copy(update={"image": None}) for it in issue_w44.items[1:])]
+    web.publish(issue_w44.model_copy(update={"items": items}))
     web.build_site()
-    archive = _archive(_home(site))
-    w44, w43 = archive.split('href="issues/2026-W43/"', 1)
-    assert w44.count("<img") == 1
-    assert f'src="{first.image.url}"' in w44
-    assert f'alt="{first.title_ko}"' in w44
-    assert "<img" not in w43
+    home = _home(site)
+    sec = home[home.index('data-section="models"') : home.index('data-section="archive"')]
+    assert sec.count("<img") == len(items)
+    assert sec.count(f'src="{first.image.url}"') == 1
+    assert sec.count("/otter-magnifier.png") == len(items) - 1
 
 
 def test_subscribe_hidden_while_url_is_none(site, issue_w44):
@@ -258,9 +284,9 @@ def test_subscribe_forms_appear_once_url_is_set(site, issue_w44, monkeypatch):
     web.publish(issue_w44)
     web.build_site()
     home = _home(site)
-    assert home.count('<form class="form-card"') == 2
-    assert home.count(f'action="{url}"') == 2
-    assert home.count("무료로 구독하기") == 2
+    assert home.count('<form class="form-card"') == 1
+    assert home.count(f'action="{url}"') == 1
+    assert home.count("무료로 구독하기") == 2  # the form and the sticky bar
     assert 'class="nav-cta"' in home
     for form in _forms(home):
         consent = form[form.index('class="consent"') :]
@@ -270,28 +296,38 @@ def test_subscribe_forms_appear_once_url_is_set(site, issue_w44, monkeypatch):
 
 def test_archive_empty_state_line(site):
     web.build_site()
-    assert "아직 발행된 호가 없어요." in _archive(_home(site))
+    home = _home(site)
+    lead = home[home.index('data-section="lead"') : home.index('data-section="archive"')]
+    assert "아직 발행된 호가 없어요." in lead
+    assert 'data-section="models"' not in home
 
 
-# --- Home page, Figma 뉴스레터_리뉴얼 42:3116 (D-04, D-15) ---
+# --- Home page: feed first, like NEWNEEK (owner 2026-12-30; D-04, D-15) ---
 
-SECTIONS = ["nav", "hero", "what-you-get", "archive", "search", "promo", "cta", "footer"]
+SECTIONS = [
+    "nav",
+    "lead",
+    "models",
+    "archive",
+    "search",
+    "what-you-get",
+    "promo",
+    "cta",
+    "footer",
+]
 # Sentences written for the page; each must appear in the home and pass the humanizer.
 HOME_SENTENCES = [
-    (
-        "Hugging Face Papers에 올라온 모델 중 GitHub star를 많이 받은 것만 골라, 무엇을 하는 "
-        "모델인지 이해하기 쉽게 풀어 써요."
-    ),
+    "메일로 보낸 뉴스레터를 모두 모아 뒀어요.",
     "지난주 올라온 모델을 GitHub star 순으로 최대 10개 골라요.",
     "이번 주 모델에 쓰인 기술 하나를 예시와 함께 풀어 설명해요.",
-    "카드마다 한 줄 요약, 쉬운 설명 세 줄, 모델 정보와 활용 아이디어가 들어가요.",
-    "스크롤 몇 번이면 이번 주 Top 10을 다 볼 수 있어요.",
+    "데모가 있거나 내 작업에 바로 쓸 수 있는 모델을 따로 알려 드려요.",
+    "메일 한 통이면 이번 주 AI 흐름이 정리돼요.",
     "첫 메일이 나가면 그 호를 여기에서 바로 읽을 수 있어요.",
 ]
 # Labels and noun phrases (lint kind="name").
 HOME_NAMES = [
-    "한 번 읽으면 이번 주 AI 흐름이 정리돼요",
-    "이런 메일이 매주 도착해요",
+    "이번 주 주목받은 AI 모델",
+    "매주 월요일, 이런 걸 받아요",
     "첫 호를 준비하고 있어요",
     "매주 월요일 오전 8시 발송 · 출처: Hugging Face Papers",
 ]
@@ -302,11 +338,6 @@ FORM_SENTENCES = [
     "스팸함에 들어갈 수 있으니 확인해 주세요.",
     "메일 아래쪽 링크로 언제든 해지할 수 있어요.",
 ]
-# Owner-approved copy taken verbatim from Figma 25:356: exempt from the lint (D-04).
-OWNER_FIGMA_COPY = [
-    "AI 모델, 모닥로그가 골라 드려요",  # hero title, second line
-    "다음 주 월요일, 모닥로그가 기다릴게요 👋",  # bottom CTA, same emoji as the email closing
-]
 
 
 @pytest.fixture
@@ -316,24 +347,24 @@ def home_html(site, issue_w44) -> str:
     return _home(site)
 
 
-def test_home_sections_follow_figma_order(home_html):
+def test_home_sections_in_order(home_html):
     marks = [home_html.index(f'data-section="{s}"') for s in SECTIONS]
     assert marks == sorted(marks)
 
 
-def test_what_you_get_has_exactly_two_cards(home_html):
-    assert home_html.count('data-card="what-you-get"') == 2
-    assert "GitHub star Top 10" in home_html
-    assert "AI 기술<br>쉽게 보기" in home_html
-    assert "바로 써볼 만한 것" not in home_html
+def test_what_you_get_names_the_three_corners(home_html):
+    assert home_html.count('data-card="what-you-get"') == 3
+    for title in ("GitHub star Top 10", "AI 기술 쉽게 보기", "바로 써볼 만한 것"):
+        assert f"<h3>{title}</h3>" in home_html
 
 
-def test_latest_issue_leads_the_archive_once(home_html, issue_w44):
-    archive = _archive(home_html)
-    assert "otter-banner" not in archive
-    assert "최신 호" in archive and issue_w44.headline_ko in archive
-    assert archive.count(f'href="issues/{ISSUE_ID}/"') == 1
-    assert 'class="archive-list"' not in archive  # no older issue yet
+def test_latest_issue_leads_the_page_once(home_html, issue_w44):
+    lead = home_html[
+        home_html.index('data-section="lead"') : home_html.index('data-section="models"')
+    ]
+    assert "최신 호" in lead and issue_w44.headline_ko in lead.replace("<br>", " ")
+    assert lead.count(f'href="issues/{ISSUE_ID}/"') == 1
+    assert 'class="issue"' not in home_html  # no older issue yet
 
 
 def test_logo_is_the_name_only(home_html):
@@ -343,17 +374,18 @@ def test_logo_is_the_name_only(home_html):
 
 
 def test_nav_archive_link_uses_anchor(home_html):
-    nav = home_html[: home_html.index('data-section="hero"')]
+    nav = home_html[: home_html.index('data-section="lead"')]
     assert f'href="{render.ARCHIVE_ANCHOR}">지난 호<' in nav
 
 
 def test_home_static_font_and_responsive(home_html):
     assert "<script" not in home_html.lower()
     assert "@media (max-width: 767px)" in home_html
-    assert f'href="{render.WEB_FONT_URL.replace("&", "&amp;")}"' in home_html
-    assert "IBM+Plex+Sans+KR" in home_html
-    assert render.FONT_STACK in home_html
-    assert home_html.count(f"{render.ASSET_BASE_URL}/otter-banner.jpg") == 1
+    # SUIT comes from this site, so the page asks no font host.
+    assert f'url("{render.WEB_FONT_FILE}")' in home_html
+    assert "fonts.googleapis.com" not in home_html
+    assert (REPO / "docs/assets/web/suit/SUIT-Variable.woff2").stat().st_size > 100_000
+    assert "Open Font License" in (REPO / "docs/assets/web/suit/LICENSE").read_text("utf-8")
     assert '<html lang="ko">' in home_html
     assert "mailto:" not in home_html
 
@@ -380,7 +412,7 @@ def test_no_page_uses_old_brand(home_html):
 
 
 def test_home_copy_is_rendered(home_html, site, issue_w44, monkeypatch):
-    for text in HOME_SENTENCES[:5] + HOME_NAMES[:2] + HOME_NAMES[3:] + OWNER_FIGMA_COPY:
+    for text in HOME_SENTENCES[:5] + HOME_NAMES[:2] + HOME_NAMES[3:]:
         assert text in home_html, text
     # empty-state preview copy
     for p in (site / "data" / "issues").glob("*.json"):
@@ -530,7 +562,7 @@ def _subscribe_home(site, monkeypatch, endpoint: str | None, issue=None) -> str:
 
 
 def _forms(html: str) -> list[str]:
-    """The subscribe forms only; the search form (class find-card) is not one."""
+    """The subscribe form only; the search form has no class."""
     parts = html.split('<form class="form-card"')[1:]
     return ['<form class="form-card"' + p[: p.index("</form>")] for p in parts]
 
@@ -538,9 +570,8 @@ def _forms(html: str) -> list[str]:
 def test_forms_post_every_field_to_the_endpoint(site, issue_w44, monkeypatch):
     home = _subscribe_home(site, monkeypatch, ENDPOINT, issue_w44)
     forms = _forms(home)
-    assert len(forms) == 2
+    assert len(forms) == 1
     assert 'id="subscribe"' in forms[0]
-    assert 'id="subscribe-bottom"' in forms[1]
     for form in forms:
         head = form[: form.index(">")]
         assert 'method="post"' in head
@@ -590,8 +621,8 @@ def test_page_puts_no_address_in_any_url(site, issue_w44, monkeypatch):
 def test_subscribe_endpoint_is_autoescaped(site, monkeypatch):
     home = _subscribe_home(site, monkeypatch, 'https://x.example/"><script>alert(1)</script>')
     assert "<script>alert(1)" not in home
-    assert home.count('action="https://x.example/&#34;&gt;&lt;script&gt;') == 2
-    assert home.count('data-endpoint="https://x.example/&#34;&gt;&lt;script&gt;') == 2
+    assert home.count('action="https://x.example/&#34;&gt;&lt;script&gt;') == 1
+    assert home.count('data-endpoint="https://x.example/&#34;&gt;&lt;script&gt;') == 1
 
 
 def test_endpoint_none_gates_css_and_script(site, issue_w44, monkeypatch):
@@ -735,12 +766,12 @@ def test_privacy_page_carries_no_address_or_token(site, monkeypatch, endpoint):
 
 def test_privacy_nav_climbs_one_level(site, monkeypatch):
     html = _privacy(site, monkeypatch, None)
-    nav = html[: html.index("</header>")]
+    nav = html[: html.index("</nav>")]
     assert 'class="logo" href="../"' in nav
     assert f'href="../{render.ARCHIVE_ANCHOR}">지난 호<' in nav
     assert "구독하기" not in nav
     html = _privacy(site, monkeypatch, ENDPOINT)
-    nav = html[: html.index("</header>")]
+    nav = html[: html.index("</nav>")]
     assert '<a class="nav-cta" href="../#subscribe">구독하기</a>' in nav
 
 
@@ -852,22 +883,21 @@ def test_search_compare_tab_uses_eval_results_only(site):
     assert "innerHTML" not in script
 
 
-def test_home_search_chapter_sits_between_archive_and_promo(site):
+def test_home_search_chapter_follows_the_archive(site):
     web.build_site()
     home = (site / "docs" / "index.html").read_text(encoding="utf-8")
     assert home.index('data-section="archive"') < home.index('data-section="search"')
-    sec = home[home.index('data-section="search"') : home.index('data-section="promo"')]
+    sec = home[home.index('data-section="search"') : home.index('data-section="what-you-get"')]
     assert re.findall(r'href="(search/[^"]*)"', sec) == [
         "search/?q=video+generation",
         "search/?q=robot",
         "search/?q=RAG",
     ]
-    assert '<form class="find-card" action="search/" method="get" role="search">' in sec
+    assert '<form action="search/" method="get" role="search">' in sec
     assert 'name="q"' in sec and "tab=compare" not in sec
     for text in (
-        "검색하면 논문과 성능 비교가 한 번에 나와요.",
-        "Hugging Face Papers에 올라온 논문을 키워드로 찾을 수 있어요.",
-        "평가 점수가 공개된 모델은 벤치마크별로 점수를 나란히 비교해 볼 수 있어요.",
+        "궁금한 모델은 직접 검색해 봐요",
+        "Hugging Face Papers에 올라온 논문을 키워드로 찾고, 공개된 평가 점수도 나란히 비교할 수 있어요.",
     ):
         assert text in sec
         assert humanize.lint(text) == []

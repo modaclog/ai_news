@@ -64,7 +64,7 @@ def test_items_block_has_every_item_and_no_verdicts(items):
 
 def test_prompt_version_line():
     first = (PROMPTS_DIR / "trend.md").read_text(encoding="utf-8").splitlines()[0]
-    assert first == "<!-- prompt-version: 1 -->"
+    assert first == "<!-- prompt-version: 2 -->"
 
 
 def test_api_error_falls_back_to_none(items):

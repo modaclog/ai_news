@@ -80,7 +80,7 @@ def paper_block(entry: HfEntry) -> str:
 
 
 SUMMARY_LIMIT = 80  # ANLY-03, measured in Python len() characters
-LINE_LIMIT = 70  # ANLY-07: does_ko / new_ko / result_ko
+LINE_LIMIT = 130  # ANLY-07: does_ko / new_ko / result_ko, one or two spoken sentences
 KIND_LIMIT = 30  # ANLY-08: kind_ko
 ARCH_LIMIT = 60  # ANLY-08: architecture_ko
 IDEA_LIMIT = 50  # ANLY-10, D-13: use_idea_ko

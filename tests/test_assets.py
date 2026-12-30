@@ -1,4 +1,4 @@
-"""Guards for the published email assets in docs/assets/email/ (v3 in use; v1, v2 kept for sent mail)."""
+"""Guards for the published email assets in docs/assets/email/ (v4 in use; v1-v3 kept for sent mail)."""
 
 from pathlib import Path
 
@@ -12,13 +12,47 @@ V1_DIR = EMAIL_DIR / "v1"
 MAX_BYTES = 200 * 1024
 
 BANNERS = ("otter-banner.jpg", "otter-wave.jpg")
-# White-outlined stickers, more than 2x of the 150-160 px high email slots.
+# White-outlined stickers of v3; v4 is made from them.
 OTTERS = {
     "otter-tool.png": (382, 400),
     "otter-magnifier.png": (361, 400),
     "otter-chalkboard.png": (419, 380),
 }
 ALL_FILES = set(BANNERS) | set(OTTERS)
+
+
+V4_DIR = EMAIL_DIR / "v4"
+POSES = ("tool", "magnifier", "chalkboard", "read", "wave")
+
+
+def test_v4_asset_set_and_sizes():
+    names = {"hero.jpg", *(f"icon-{p}.png" for p in POSES), *(f"otter-{p}.png" for p in POSES)}
+    assert {p.name for p in V4_DIR.iterdir()} == names
+    assert all((V4_DIR / n).stat().st_size <= MAX_BYTES for n in names)
+    with Image.open(V4_DIR / "hero.jpg") as im:
+        assert (im.format, im.size) == ("JPEG", (1280, 560))
+
+
+@pytest.mark.parametrize("pose", POSES)
+def test_v4_icon_is_a_round_purple_tile(pose):
+    """Owner 2026-12-30: the otter without its background on a purple tile."""
+    with Image.open(V4_DIR / f"icon-{pose}.png") as im:
+        assert im.size == (240, 240)
+        rgba = im.convert("RGBA")
+    assert rgba.getpixel((0, 0))[3] == 0  # outside the circle
+    r, g, b, a = rgba.getpixel((12, 120))  # inside it, beside the otter
+    assert a >= 250 and b > r > g
+
+
+@pytest.mark.parametrize("pose", POSES)
+def test_v4_otter_has_no_background_and_a_white_outline(pose):
+    with Image.open(V4_DIR / f"otter-{pose}.png") as im:
+        rgba = im.convert("RGBA")
+    assert rgba.getpixel((0, 0))[3] == 0
+    # The palette stores some opaque pixels as alpha 254.
+    rgba.putalpha(rgba.getchannel("A").point(lambda a: 255 if a >= 250 else a))
+    edge, light = outline_lightness(rgba)
+    assert edge >= 200 and light / edge > 0.95
 
 
 def test_exact_asset_set():

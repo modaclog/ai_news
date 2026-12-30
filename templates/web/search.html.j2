@@ -14,32 +14,32 @@
 
 {% block style %}
 .find { padding: 40px 0 88px; }
-.find h1 { font-size: 40px; font-weight: 700; line-height: 1.32; margin-bottom: 10px; }
+.find h1 { font-size: 34px; font-weight: 800; line-height: 1.32; margin-bottom: 10px; }
 .find .lead { font-size: 17px; color: var(--sub); margin-bottom: 24px; }
 .find .block { margin-top: 32px; }
 .find .block-title { font-size: 18px; font-weight: 700; margin: 0; }
 .find .block-title span { font-size: 13px; font-weight: 500; color: var(--mut); margin-left: 6px; }
-.find form { display: flex; gap: 8px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 6px 6px 22px; }
-.find form:focus-within { outline: 3px solid var(--fire); outline-offset: 2px; }
+.find form { display: flex; gap: 8px; background: #FFFFFF; border: 1px solid #8A8F92; border-radius: 8px; padding: 6px 6px 6px 16px; }
+.find form:focus-within { outline: 3px solid var(--violet); outline-offset: 2px; }
 .find input[type="search"] { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: none; border: 0; outline: 0; }
-.find form button { flex: none; font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: var(--ink); border: 0; border-radius: 999px; padding: 11px 22px; cursor: pointer; }
+.find form button { flex: none; font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: var(--ink); border: 0; border-radius: 6px; padding: 11px 22px; cursor: pointer; }
 .find .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--mut); }
 #compare { margin-top: 4px; }
-.find select { font: inherit; font-size: 13px; padding: 6px 8px; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; background: #FFFFFF; }
+.find select { font: inherit; font-size: 13px; padding: 6px 8px; color: var(--ink); border: 1px solid #8A8F92; border-radius: 8px; background: #FFFFFF; }
 .find .status { font-size: 14px; color: var(--sub); margin: 24px 0; }
 .find .note { font-size: 13px; color: var(--mut); margin: 16px 0 0; }
 .results { list-style: none; padding: 0; margin: 0; }
-.result { background: #FFFFFF; border-radius: 24px; padding: 24px 26px; margin-top: 12px; }
-.result h3 { font-size: 16px; font-weight: 700; line-height: 1.45; margin: 0 0 6px; }
+.result { border-bottom: 1px solid var(--line); padding: 24px 0; }
+.result h3 { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 0 0 6px; }
 .result h3 a { color: var(--ink); text-decoration: none; }
-.result h3 a:hover { color: #C24E00; }
+.result h3 a:hover { color: var(--plum); }
 .result .meta { font-size: 12px; color: var(--mut); margin-bottom: 8px; }
 .result .sum { font-size: 14px; color: var(--sub); line-height: 1.6; }
 .result .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-.result .kw li { font-size: 12px; color: var(--ink); background: var(--gray); border-radius: 999px; padding: 3px 10px; }
+.result .kw li { font-size: 12px; color: var(--ink); background: var(--gray); border-radius: 6px; padding: 3px 8px; }
 .result .links { margin-top: 12px; font-size: 13px; font-weight: 500; }
 .result .links a { font-weight: 600; color: var(--ink); text-decoration: none; margin-right: 16px; }
-.cmp { background: #FFFFFF; border-radius: 24px; padding: 24px 26px; margin-top: 12px; overflow-x: auto; }
+.cmp { background: var(--tint); border-radius: 12px; padding: 24px 26px; margin-top: 12px; overflow-x: auto; }
 .cmp h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
 .cmp .meta { font-size: 12px; color: var(--mut); margin-bottom: 10px; }
 .cmp table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -48,7 +48,7 @@
 .cmp td:first-child, .cmp th:first-child { width: 40px; color: var(--mut); }
 .cmp td:last-child, .cmp th:last-child { text-align: right; white-space: nowrap; font-weight: 700; }
 .cmp td a { color: var(--ink); text-decoration: none; }
-.cmp td a:hover { color: #C24E00; }
+.cmp td a:hover { color: var(--plum); }
 @media (max-width: 767px) {
   .find { padding: 20px 0 56px; }
   .find h1 { font-size: 27px; }

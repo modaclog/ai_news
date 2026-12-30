@@ -55,7 +55,7 @@ def test_system_carries_rules_and_ai_types(hf_pages):
     assert "<paper>" in text
     for word in ("혁신적", "획기적", "게임 체인저", "단순히", "—"):
         assert word in text
-    assert text.splitlines()[0] == "<!-- prompt-version: 6 -->"
+    assert text.splitlines()[0] == "<!-- prompt-version: 7 -->"
 
 
 def test_prompt_claude_gpt_section(hf_pages):

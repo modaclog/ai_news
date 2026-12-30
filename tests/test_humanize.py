@@ -92,9 +92,9 @@ def test_field_order_kinds_and_limits(issue_w44):
     assert first == [
         ("items.0.title_ko", "name", None),
         ("items.0.summary_ko", "sentence", 80),
-        ("items.0.summary_lines_ko.0", "sentence", 70),
-        ("items.0.summary_lines_ko.1", "sentence", 70),
-        ("items.0.summary_lines_ko.2", "sentence", 70),
+        ("items.0.summary_lines_ko.0", "sentence", 130),
+        ("items.0.summary_lines_ko.1", "sentence", 130),
+        ("items.0.summary_lines_ko.2", "sentence", 130),
         ("items.0.use_idea_ko", "sentence", 50),
         ("items.0.model_info.kind_ko", "name", 30),
         ("items.0.model_info.architecture_ko", "name", 60),
@@ -274,7 +274,7 @@ def _humanizer() -> str:
 
 def test_humanizer_port_has_version_marker():
     first = _humanizer().splitlines()[0]
-    assert first.startswith("<!-- humanizer-version: 2")
+    assert first.startswith("<!-- humanizer-version: 3")
     assert "core subset" not in _humanizer()
 
 
@@ -344,7 +344,7 @@ def test_polish_fixes_only_the_flagged_field(issue_w44):
     assert len(fake.calls) == 1
     sent = fake.user_texts()[0]
     assert sent.startswith("<fields>") and sent.count("id: ") == 1
-    assert f"id: {LINE_PATH}\nkind: 문장\nlimit: 70\nproblems: hype\ntext: 혁신적인 " in sent
+    assert f"id: {LINE_PATH}\nkind: 문장\nlimit: 130\nproblems: hype\ntext: 혁신적인 " in sent
     assert out.items[1].summary_lines_ko[1] == line
     assert out == issue_w44
 
@@ -418,7 +418,7 @@ def _run_twice_bad(base: Issue, path: str, bad) -> tuple[Issue, FakeAnthropic]:
 # (case id, original text, rejected fix text, guard code)
 LINE_GUARDS = [
     ("empty", DIRTY, "", "fix_empty"),
-    ("over_limit", DIRTY, "가" * 69 + "해요.", "fix_len"),
+    ("over_limit", DIRTY, "가" * 129 + "해요.", "fix_len"),
     ("not_haeyo", DIRTY, "multi-view 입력을 써서 영상 내내 대상이 바뀌지 않게 한다.", "fix_tone"),
     ("url", DIRTY, "https://x.io 처럼 multi-view 입력을 써서 대상이 안 바뀌어요.", "fix_url"),
     ("emoji", DIRTY, "multi-view 입력 🎉 으로 영상 내내 대상이 바뀌지 않게 해요.", "fix_emoji"),

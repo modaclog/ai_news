@@ -40,11 +40,24 @@ FONT_STACK = "'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-s
 WEB_FONT_URL = (
     "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"
 )
+# The web pages use SUIT (OFL), served from this site (docs/assets/web/suit/).
+WEB_FONT_FILE = "https://silbergirl60.github.io/AI_news_log/assets/web/suit/SUIT-Variable.woff2"
+# 분야: menu label, home-page anchor, in menu order. Every AiType must be here.
+NAV_TYPES = [
+    ("에이전트", "agent"),
+    ("LLM", "llm"),
+    ("이미지·영상", "visual"),
+    ("비전", "vision"),
+    ("음성", "audio"),
+    ("멀티모달", "multimodal"),
+    ("기타", "etc"),
+]
+TYPE_SLUGS = {**dict(NAV_TYPES), "이미지/비디오 생성": "visual"}
 _INLINER = css_inline.CSSInliner(load_remote_stylesheets=False, keep_link_tags=True)
 # D-09: versioned, never-overwritten public asset directory. v2 (brand 모닥로그 AI 리포트)
 # swaps the top banner; v3 (2026-12-30) turns the three small otters into white-outlined
 # stickers. v1 and v2 stay published for emails already sent.
-ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v3"
+ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v4"
 # Owner 2026-12-30: one banner promoting the owner's app, AI 그림일기 기로기, in the email
 # (girogi-mail) and on the home page (girogi-wide, girogi-mobile). promo-v1 and promo-v2 stay
 # published for mails already sent.
@@ -257,12 +270,12 @@ def demo_label(url: str) -> str:
 
 
 def rest_title(n: int) -> str | None:
-    """D-04, D-21: the rest section names the real last rank; none when N <= 3."""
+    """D-04, D-21: the rest section names how many follow the Top 3; none when N <= 3."""
     if n <= 3:
         return None
     if n == 4:
-        return "놓치기 아까운 4위 👀"
-    return f"놓치기 아까운 4위부터 {n}위까지 👀"
+        return "놓치면 아쉬운 모델 하나 더 ⚡️"
+    return f"놓치면 아쉬운 모델 {n - 3} ⚡️"
 
 
 def basis_note(issue: Issue) -> str:
@@ -299,11 +312,15 @@ def _context(
         "unsubscribe_url": None if web else unsubscribe_url,
         # D-09: the email footer 구독하기 link for forwarded mail, only once the Apps Script
         # endpoint is live. Read at call time, so setting the endpoint turns it on.
+        # The issue page uses it only to show 구독하기 in the site menu.
         "subscribe_url": (
-            SITE_URL + "#subscribe"
-            if unsubscribe.UNSUBSCRIBE_ENDPOINT is not None and not web
-            else None
+            SITE_URL + "#subscribe" if unsubscribe.UNSUBSCRIBE_ENDPOINT is not None else None
         ),
+        # The site menu (web/_nav.html.j2) on the issue page.
+        "home_href": SITE_URL,
+        "archive_href": archive_url(),
+        "nav_types": NAV_TYPES,
+        "web_font_file": WEB_FONT_FILE,
         "greeting": greeting,
         "brand": BRAND,
         "font": Markup(FONT_STACK),  # trusted constant; keeps quotes unescaped in style=

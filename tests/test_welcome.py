@@ -30,9 +30,10 @@ WEEKLY_PIN_URL = render.SITE_URL + "unsubscribe/?t=" + "0" * 32
 # the previous output is exactly the two promo rows and the two promo text lines. HTML re-pinned
 # again the same day: the banner images moved from promo-v1 to promo-v2 (owner's edited art).
 # Re-pinned 2026-12-30 for the move to the silbergirl60 account; only the site host changed.
-# Re-pinned the same day for the redesign (html template-version 11, text 9).
-WEEKLY_HTML_SHA256 = "839d737138db8d5d10d5573091ea39ced5a1a46fbd478b2d2af65d41b42c8f58"
-WEEKLY_TEXT_SHA256 = "db378c9c6ed3793ce7b37ae077f9dab182ba53d7218756fd987167cdcb682a9d"
+# Re-pinned the same day for the redesign (html template-version 11, text 9),
+# then for the letter layout in purple (html 12, text 10).
+WEEKLY_HTML_SHA256 = "1db6c538cd4d478f10882c769de842b8e93976e9085e612f71da98fbc65945cc"
+WEEKLY_TEXT_SHA256 = "a6b70ec72f2072e6e06d5f6bc3a5a7f85e76da5f6d445d7671040c798bc003cc"
 
 
 @pytest.fixture
@@ -163,11 +164,13 @@ def test_footer_subscribe_link_only_with_endpoint(issue_w44, monkeypatch):
     assert h.index("구독하기") < h.index(">구독 해지<")
 
 
-def test_web_issue_never_shows_subscribe_link(issue_w44, monkeypatch):
+def test_web_issue_shows_subscribe_link_in_the_site_menu_only(issue_w44, monkeypatch):
+    """Owner 2026-12-30: issue pages carry the site menu, which has 구독하기."""
     monkeypatch.setattr(unsubscribe, "UNSUBSCRIBE_ENDPOINT", ENDPOINT)
-    page = render.render_web_issue(issue_w44)
-    assert SUBSCRIBE_HREF not in page
-    assert "구독하기" not in page
+    menu, letter = render.render_web_issue(issue_w44).split("</nav>", 1)
+    assert f'<a class="nav-cta" href="{SUBSCRIBE_HREF}">구독하기</a>' in menu
+    assert SUBSCRIBE_HREF not in letter
+    assert "구독하기" not in letter
 
 
 def test_welcome_worst_case_under_limit(issue_w44):

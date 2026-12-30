@@ -217,10 +217,10 @@ def test_run_build_writes_archive(hf_pages, archive_tmp, monkeypatch):
     )
     assert greeting < trend_pos < top3
     assert greeting < html.index(DEFAULT_TREND) < top3
-    # D-01, HILT-02: the highlight section sits below the trend and above the top 3.
+    # D-01, HILT-02: the highlight section sits below the top 3 (letter order, 2026-12-30).
     hl = html.index('data-section="highlight"')
-    assert trend_pos < hl < top3
-    hl_html = html[hl:top3]
+    assert top3 < hl
+    hl_html = html[hl : html.index('data-section="explainer"')]
     for h in stored.highlights:
         assert stored.items[h.rank - 1].title_ko in hl_html
     assert hl_html.count(DEFAULT_HIGHLIGHT_WHY) == 3

@@ -320,7 +320,7 @@ def test_system_prompt_is_explainer_plus_humanizer():
 
 def test_prompt_names_structure_past_topics_and_fallback():
     text = (PROMPTS_DIR / "explainer.md").read_text(encoding="utf-8")
-    for needle in ("오늘의 포인트", "예를 들어", "<past_topics>", "<items>", "해요체"):
+    for needle in ("오늘의 포인트", "예를 들면?", "<past_topics>", "<items>", "해요체"):
         assert needle in text, needle
     assert "<target_rank>" in text and "다음 순위로 넘길지는 코드가 정합니다" in text
     assert "<previous_output_problems>" in text

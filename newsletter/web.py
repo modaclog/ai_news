@@ -14,12 +14,11 @@ import os
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
-from markupsafe import Markup
 
 from newsletter import store
 from newsletter.delivery import unsubscribe
 from newsletter.errors import RenderTooLarge
-from newsletter.schema import Issue
+from newsletter.schema import Issue, Item
 from newsletter.stages import render
 
 log = logging.getLogger(__name__)
@@ -70,16 +69,32 @@ def load_issues() -> list[Issue]:
     return sorted(issues, key=lambda i: i.issue_id, reverse=True)
 
 
+def _model(issue: Issue, item: Item, *, latest: bool) -> dict:
+    """One model in the home feed. The link lands on its card in the issue page."""
+    return {
+        "url": f"issues/{issue.issue_id}/#m{item.rank}",
+        "title": item.title_ko,
+        "type": item.ai_type,
+        "slug": render.TYPE_SLUGS[item.ai_type],
+        "stars": item.github_stars,
+        "upvotes": item.upvotes,
+        "image": item.image,  # ItemImage | None; hotlinked like the email
+        "latest": latest,
+    }
+
+
 def card(issue: Issue) -> dict:
-    """D-08: one 지난 호 card. Relative url so the home page works under any Pages base."""
-    first = issue.items[0]
+    """D-08: one issue. Relative url so the home page works under any Pages base."""
+    date = render.date_line(issue)
     return {
         "url": f"issues/{issue.issue_id}/",
-        "date": render.date_line(issue),
+        "date": date,
+        "day": date.split(" ")[0][5:],  # 11.30
+        "headline": issue.headline_ko,
         "headline_lines": render.headline_lines(issue.headline_ko),
-        "top3": [it.title_ko for it in issue.items[:3]],
-        "image": first.image,  # ItemImage | None; hotlinked like the email
-        "image_alt": first.title_ko,
+        "trend": issue.trend_ko or issue.items[0].summary_ko,
+        "count": len(issue.items),
+        "first": _model(issue, issue.items[0], latest=True),
     }
 
 
@@ -89,6 +104,8 @@ def _home_context(issues: list[Issue]) -> dict:
         "brand": render.BRAND,
         "cards": cards,
         "latest": cards[0] if cards else None,
+        "feed": [_model(i, it, latest=i is issues[0]) for i in issues for it in i.items],
+        "nav_types": render.NAV_TYPES,
         "subscribe_url": unsubscribe.UNSUBSCRIBE_ENDPOINT,  # read at call time (one switch)
         "consent_version": CONSENT_VERSION,
         "privacy_url": PRIVACY_URL,
@@ -97,8 +114,7 @@ def _home_context(issues: list[Issue]) -> dict:
         "asset": render.ASSET_BASE_URL,
         "promo_asset": render.PROMO_ASSET_BASE_URL,
         "promo_url": render.PROMO_URL,
-        "web_font_url": render.WEB_FONT_URL,
-        "font": Markup(render.FONT_STACK),  # trusted constant; keeps quotes unescaped
+        "web_font_file": render.WEB_FONT_FILE,
     }
 
 
@@ -121,7 +137,6 @@ def _privacy_context() -> dict:
         **_home_context([]),
         "home_href": "../",
         "archive_href": "../" + render.ARCHIVE_ANCHOR,
-        "subscribe_href": "../#subscribe",
     }
 
 
@@ -139,7 +154,6 @@ def _search_context() -> dict:
         **_home_context([]),
         "home_href": "../",
         "archive_href": "../" + render.ARCHIVE_ANCHOR,
-        "subscribe_href": "../#subscribe",
         "search_api": SEARCH_API,
         "search_limit": SEARCH_LIMIT,
         "models_api": MODELS_API,

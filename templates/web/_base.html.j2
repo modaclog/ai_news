@@ -1,79 +1,53 @@
 <!DOCTYPE html>
-{#- Shared shell for the web pages (04-03): head, nav, footer. The brand name always comes
-    from the context (render.BRAND); never write it here. No JavaScript here: the home page
-    adds the subscribe script only when the endpoint is set, and the /unsubscribe/ page adds
-    its own small script. No contact address (D-15). Subscribe and privacy slots render only
-    when their URLs are set (D-09). The logo is the name only (owner 2026-12-30). home_href defaults to "./" and subscribe_href to
-    "#subscribe"; pages one level down pass "../", a matching archive_href and, when they
-    show the nav 구독하기, subscribe_href "../#subscribe". #}
+{#- Shared shell for the web pages (04-03): head, nav, footer. White page, 8px corners, heavy
+    SUIT type, one purple (owner 2026-12-30, NEWNEEK as the reference).
+    The brand name always comes from the context (render.BRAND); never write it here. No
+    JavaScript here: the home page adds the subscribe script only when the endpoint is set, and
+    /unsubscribe/ and /search/ add their own. No contact address (D-15). Subscribe and privacy
+    slots render only when their URLs are set (D-09). #}
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ brand }}{% endblock %}</title>
 {%- block head %}{% endblock %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="{{ web_font_url }}">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-/* 뉴스레터_리뉴얼 (Figma 42:3116 desktop, 42:3330 mobile): cream page, rounded cards,
-   ink buttons, campfire orange with ink text on it. */
-:root { --ink: #111111; --sub: #555555; --mut: #6F6F75; --gray: #F4F4F6; --line: #EBEBEB; --cream: #F6F4EE; --fire: #FF6B00; --tint: #FFEBDC; --sky: #DFECFF; --navy: #303A83; }
+{% include "_nav.css.j2" %}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { margin: 0; overflow-wrap: break-word; word-break: keep-all; font-family: {{ font }}; color: var(--ink); background: var(--cream); line-height: 1.6; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-wrap: break-word; word-break: keep-all; font-family: var(--font); color: var(--ink); background: #FFFFFF; line-height: 1.6; letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3, p, ol, ul { margin: 0; }
-h1, h2, h3 { text-wrap: balance; }
-:focus-visible { outline: 3px solid var(--fire); outline-offset: 2px; }
-.wrap { max-width: 1168px; margin: 0 auto; padding: 0 24px; }
-.btn { display: inline-block; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; color: #FFFFFF; background: var(--ink); border: 0; border-radius: 999px; padding: 12px 22px; text-decoration: none; cursor: pointer; }
-.btn:hover, .nav-links a.nav-cta:hover { background: #333333; }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 14px; }
-.logo { padding-left: 8px; font-size: 19px; font-weight: 700; text-decoration: none; }
-.nav-links { display: flex; align-items: center; gap: 26px; font-size: 16px; font-weight: 600; }
-.nav-links a { text-decoration: none; }
-.nav-links a.nav-cta { font-size: 15px; color: #FFFFFF; background: var(--ink); padding: 11px 22px; border-radius: 999px; }
-.form-card { position: relative; background: #FFFFFF; color: var(--ink); border-radius: 24px; padding: 28px 26px 26px; }
-.form-card h2 { font-size: 21px; font-weight: 700; line-height: 1.4; margin-bottom: 14px; }
-.form-card label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
-.form-card input[type="text"], .form-card input[type="email"] { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #FFFFFF; padding: 12px 16px; border: 1.5px solid var(--ink); border-radius: 14px; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.wrap { max-width: 1248px; margin: 0 auto; padding: 0 24px; }
+.btn { display: inline-block; font: inherit; font-size: 16px; font-weight: 700; line-height: 24px; color: #FFFFFF; background: var(--ink); border: 0; border-radius: 8px; padding: 12px 18px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #34383B; }
+.form-card { position: relative; background: #FFFFFF; color: var(--ink); border-radius: 12px; padding: 32px; }
+.form-card h2 { font-size: 22px; font-weight: 800; line-height: 1.4; margin-bottom: 14px; }
+.form-card label { display: block; font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+.form-card input[type="text"], .form-card input[type="email"] { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #FFFFFF; padding: 12px 14px; border: 1px solid #8A8F92; border-radius: 8px; }
 .form-card input::placeholder { color: var(--mut); opacity: 1; }
-.form-card .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 400; line-height: 1.55; color: var(--sub); margin: 14px 0 0; }
-.form-card .consent input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--fire); }
-.form-card button { width: 100%; margin-top: 14px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: var(--fire); border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; }
-.form-card button:hover { background: #FF8126; }
+.form-card .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; font-weight: 400; line-height: 1.55; color: var(--sub); margin: 16px 0 0; }
+.form-card .consent input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--violet); }
+.form-card button { width: 100%; margin-top: 16px; font: inherit; font-size: 16px; font-weight: 700; color: #FFFFFF; background: var(--violet); border: 0; border-radius: 8px; padding: 13px 20px; cursor: pointer; }
+.form-card button:hover { background: var(--plum); }
 .form-card .note { font-size: 12px; color: var(--mut); margin-top: 14px; }
-.footer { padding: 0 0 56px; font-size: 14px; color: var(--mut); }
-.footer .wrap > * { margin-left: 8px; }
-.footer strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
-.footer a { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.footer { background: #EEEEEE; padding: 44px 0 64px; font-size: 14px; color: var(--sub); }
+.footer strong { display: block; font-size: 22px; font-weight: 900; letter-spacing: -0.04em; color: var(--ink); margin-bottom: 8px; }
+.footer a { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--sub); text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
 {% block style %}{% endblock %}
 @media (max-width: 767px) {
   .wrap { padding: 0 16px; }
-  .nav .wrap { padding-top: 12px; padding-bottom: 10px; }
-  .logo { padding-left: 4px; font-size: 15px; }
-  .nav-links { gap: 12px; font-size: 14px; }
-  .nav-links a.nav-cta { font-size: 14px; padding: 8px 14px; }
-  .footer { padding-bottom: 36px; font-size: 12px; }
-  .footer .wrap > * { margin-left: 6px; }
-  .footer strong { font-size: 14px; }
+  .form-card { padding: 24px 20px; }
+  .footer { padding: 32px 0 40px; font-size: 13px; }
 }
 </style>
 </head>
 <body>
-<header class="nav" data-section="nav">
-<div class="wrap">
-<a class="logo" href="{{ home_href | default("./") }}">{{ brand }}</a>
-<nav class="nav-links">
-<a href="{{ archive_href }}">지난 호</a>
-{%- if subscribe_url %}
-<a class="nav-cta" href="{{ subscribe_href | default("#subscribe") }}">구독하기</a>
-{%- endif %}
-</nav>
-</div>
-</header>
+{% include "_nav.html.j2" %}
 {% block content %}{% endblock %}
 <footer class="footer" data-section="footer">
 <div class="wrap">

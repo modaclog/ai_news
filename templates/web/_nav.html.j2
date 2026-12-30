@@ -1,0 +1,24 @@
+{#- Top of every web page. The logo is the name only (owner 2026-12-30). 분야 links open the
+    home page's model feed filtered by CSS :target, so they need no script. home_href defaults
+    to the page itself; pages one level down pass "../", issue pages the site URL. -#}
+{%- set base = home_href | default("") -%}
+<div class="util"><div class="nav-in">
+<span>{% if subscribe_url %}<a href="{{ base }}#subscribe">뉴스레터 무료 구독하기</a>{% endif %}<a href="{{ archive_href }}">지난 호 보기</a></span>
+<a href="{{ base }}search/"><strong>🔍 다른 모델 찾아보기</strong></a>
+</div></div>
+<header class="mast" data-section="nav"><div class="nav-in">
+<a class="logo" href="{{ base or "./" }}">{{ brand }}</a>
+<div class="nav-links">
+<a class="ico" href="{{ base }}search/" aria-label="모델 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.8 4.8"/></svg></a>
+{%- if subscribe_url %}
+<a class="nav-cta" href="{{ base }}#subscribe">구독하기</a>
+{%- endif %}
+</div>
+</div></header>
+<nav class="gnb" aria-label="분야"><div class="nav-in">
+<a href="{{ base }}#models">이번 주</a>
+{%- for label, slug in nav_types %}
+<a href="{{ base }}#{{ slug }}">{{ label }}</a>
+{%- endfor %}
+<a href="{{ archive_href }}">지난 호</a>
+</div></nav>
