@@ -26,7 +26,7 @@ BRAND = "모닥로그 AI 리포트"
 # Gmail clips messages near 102 KB; stay well under it (DSGN-04). Bytes, not characters.
 MAX_EMAIL_BYTES = 90 * 1024
 # D-03, D-04 (04.1): the welcome mail is rendered once here and published as
-# docs/welcome/latest.json; Apps Script fills these two slots per reader. Only A-Z and
+# docs/welcome/latest.json (the weekly mail as weekly.json); Apps Script fills these two slots per reader. Only A-Z and
 # underscore, so Jinja autoescape and css_inline leave them alone (research Pitfall 5).
 GREETING_SLOT = "__MODAK_GREETING__"
 UNSUB_SLOT = "__MODAK_UNSUB_URL__"
@@ -405,17 +405,19 @@ def render_text(
     )
 
 
-def render_welcome(issue: Issue) -> dict:
-    """D-03, D-04: the welcome mail with the greeting and unsubscribe link left as slots.
+def render_slots(issue: Issue, mode: Literal["send", "welcome"]) -> dict:
+    """D-03, D-04: the weekly or the welcome mail with the greeting and unsubscribe link
+    left as slots, for Apps Script to fill per reader.
     Raises RenderTooLarge (size only) when the html leaves no room for the fill."""
-    html = render_html(issue, GREETING_SLOT, unsubscribe_url=UNSUB_SLOT, welcome=True)
+    welcome = mode == "welcome"
+    html = render_html(issue, GREETING_SLOT, unsubscribe_url=UNSUB_SLOT, welcome=welcome)
     n = len(html.encode("utf-8"))
     if n >= WELCOME_MAX_BYTES:
         raise RenderTooLarge(f"bytes={n}")
     return {
-        "subject": build_subject(issue, "welcome"),
+        "subject": build_subject(issue, mode),
         "html": html,
-        "text": render_text(issue, GREETING_SLOT, unsubscribe_url=UNSUB_SLOT, welcome=True),
+        "text": render_text(issue, GREETING_SLOT, unsubscribe_url=UNSUB_SLOT, welcome=welcome),
     }
 
 

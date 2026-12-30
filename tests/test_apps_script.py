@@ -1,7 +1,7 @@
 """Static checks on the Phase 4.1 Apps Script (subscribe, members, import, welcome).
 
-node and clasp are not installed, so these read apps_script/Code.gs as text. The
-owner's selfTest run in the Apps Script editor is the runtime check.
+These read apps_script/Code.gs as text. tests/test_apps_script_send.py runs the send
+code under node; the owner's selfTest run in the Apps Script editor is the runtime check.
 """
 
 import re
@@ -124,7 +124,9 @@ def test_formula_prefix_stripped():
 
 def test_no_new_logging_or_pii_in_replies():
     src = _src()
-    assert src.count("Logger.log") == 1
+    # selfTest's result, and say_ for the sendTest and sendIssue counts.
+    assert src.count("Logger.log") == 2
+    assert "Logger.log(m)" in src
     assert "console." not in src
     for fn in ("members_", "import_"):
         body = _body(fn)
@@ -252,6 +254,8 @@ PUBLIC_FUNCTIONS = {
     "selfTest",
     "processWelcomeQueue",
     "requeueUnwelcomed",
+    "sendTest",
+    "sendIssue",
 }
 
 
@@ -265,7 +269,7 @@ def test_public_functions_are_the_known_set():
         assert name in header, name
     # setup, selfTest and processWelcomeQueue hand nothing back to a caller
     # (only their own top-level returns count; inner callbacks are indented deeper).
-    for name in ("setup", "selfTest", "processWelcomeQueue", "requeueUnwelcomed"):
+    for name in PUBLIC_FUNCTIONS - {"doGet", "doPost", "unsubscribe"}:
         assert re.search(r"^  return [^;]", _body(name), re.MULTILINE) is None, name
     assert set(re.findall(r"return ([^;]+);", _body("unsubscribe"))) == {"false", "true"}
 
@@ -275,11 +279,11 @@ def test_welcome_uses_gmail_advanced_service():
     assert src.count("Gmail.Users.Messages.send(") == 1
     assert "Utilities.base64EncodeWebSafe(mime, Utilities.Charset.UTF_8)" in src
     assert "GmailApp" not in src and "MailApp" not in src
-    assert "Gmail.Users.Messages.send" in _body("sendWelcome_")
+    assert "Gmail.Users.Messages.send" in _body("mail_")
 
 
 def test_welcome_headers_mirror_python():
-    body = _body("sendWelcome_")
+    body = _body("mail_")
     for s in (
         "'List-Unsubscribe: <mailto:' + me + '?subject=unsubscribe>, <' + d.endpoint + '?t=' + t + '>'",
         "'List-Unsubscribe-Post: List-Unsubscribe=One-Click'",
@@ -287,7 +291,8 @@ def test_welcome_headers_mirror_python():
         "'Content-Transfer-Encoding: base64'",
         "'To: ' + email,",
         "'MIME-Version: 1.0'",
-        "word_(String(d.subject).replace(/[\\r\\n]/g, ' '))",
+        "prefix + String(d.subject).replace(/[\\r\\n]/g, ' ')",
+        "word_(subject)",
         "join('\\r\\n')",
         "Utilities.getUuid()",
     ):
@@ -320,7 +325,7 @@ def test_fill_uses_split_join_and_checks_shape():
     src = _src()
     assert "WELCOME_MAX_BYTES = 92160" in src
     assert "const LATEST_URL = SITE + 'welcome/latest.json';" in src
-    send = _body("sendWelcome_")
+    send = _body("sendWelcome_") + _body("mail_")
     assert "fill_(d.html, d.slots, escapeHtml_(g), link)" in send
     assert "fill_(d.text, d.slots, g, link)" in send
     assert "utf8Len_(html) >= WELCOME_MAX_BYTES" in send
@@ -341,7 +346,14 @@ def test_queue_worker_never_frees_w():
     assert "res === 'sent'" in body and "markWelcomed_(" in body
     assert "(res === 'fetch' || res === 'error') && j.n + 1 < WELCOME_MAX_ATTEMPTS" in body
     assert "requeue_(j.t, j.n + 1)" in body
-    for fn in ("processWelcomeQueue", "requeue_", "markWelcomed_", "sendWelcome_", "member_"):
+    for fn in (
+        "processWelcomeQueue",
+        "requeue_",
+        "markWelcomed_",
+        "sendWelcome_",
+        "mail_",
+        "member_",
+    ):
         assert "'w_'" not in _body(fn), fn
     assert "LockService" in _body("requeue_") and "'q_' + t" in _body("requeue_")
     assert "'active'" in _body("member_") and "normEmail_(" in _body("member_")
@@ -366,7 +378,17 @@ def test_selftest_checks_and_logs_names_only():
     body = _body("selfTest")
     assert body.count("Logger.log") == 1
     assert "Logger.log(fails.length ? 'FAIL ' + fails.join(' ') : 'PASS');" in body
-    for name in ("token", "greeting", "escape", "gmail", "user", "latest", "tabs", "trigger"):
+    for name in (
+        "token",
+        "greeting",
+        "escape",
+        "gmail",
+        "user",
+        "latest",
+        "weekly",
+        "tabs",
+        "trigger",
+    ):
         assert f"'{name}'" in body, name
     assert "typeof Gmail !== 'undefined'" in body
     assert "LATEST_URL" in body and "processWelcomeQueue" in body
@@ -447,7 +469,7 @@ def test_requeue_unwelcomed_is_owner_only_and_never_rewelcomes():
 
 def test_welcome_prefers_resend_with_the_weekly_from_and_headers():
     # Phase 4.2: same From domain as send.py; Gmail advanced service is only the fallback.
-    body = _body("sendWelcome_")
+    body = _body("mail_")
     send = (ROOT / "newsletter" / "delivery" / "send.py").read_text(encoding="utf-8")
     assert "const MAIL_FROM = 'newsletter@modaklog.characterplanner.co.kr';" in _src()
     assert 'MAIL_DOMAIN = "modaklog.characterplanner.co.kr"' in send

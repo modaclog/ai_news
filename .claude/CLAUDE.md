@@ -1,7 +1,7 @@
 # AI 주간 모델 뉴스레터 — Project Guide
 
 <!-- GSD:project-start -->
-Weekly Monday 08:00 KST newsletter: HF Papers Top 10 → evidence enrichment → Claude analysis → 640px table HTML email → Gmail SMTP to `SUBSCRIBERS_CSV`, run by GitHub Actions. Public repo `modaclog/ai_news` (site https://modaclog.github.io/ai_news/).
+Weekly newsletter: HF Papers Top 10 → evidence enrichment → Claude analysis → 640px table HTML email and web page. Published by hand (owner, 2026-12-30): the issue goes to the site first, then the owner runs `sendTest` and `sendIssue` in Apps Script. The GitHub Actions send still exists but needs its secrets again. Public repo `modaclog/ai_news` (site https://modaclog.github.io/ai_news/).
 
 Planning docs: `.planning/PROJECT.md`, `.planning/REQUIREMENTS.md`, `.planning/ROADMAP.md`, `.planning/STATE.md`, `.planning/research/`.
 <!-- GSD:project-end -->

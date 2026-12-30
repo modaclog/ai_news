@@ -1,4 +1,4 @@
-"""Welcome mail payload (04.1-01): render_welcome, docs/welcome/latest.json, the fill."""
+"""Welcome mail payload (04.1-01): render_slots, docs/welcome/latest.json, the fill."""
 
 import hashlib
 import html
@@ -95,7 +95,7 @@ def test_tracer_latest_json_fills_like_apps_script(site, issue_w44):
 
 
 def test_welcome_row_comes_before_hero(issue_w44):
-    out = render.render_welcome(issue_w44)
+    out = render.render_slots(issue_w44, "welcome")
     h = out["html"]
     assert h.count('data-section="welcome"') == 1
     assert h.index('data-section="welcome"') < h.index('data-section="hero"')
@@ -125,10 +125,10 @@ def test_oversized_welcome_writes_null_payload(site, issue_w44, monkeypatch, cap
     assert (site / "docs" / "issues" / ISSUE_ID / "index.html").is_file()
 
 
-def test_render_welcome_refuses_at_limit(issue_w44, monkeypatch):
+def test_render_slots_refuses_at_limit(issue_w44, monkeypatch):
     monkeypatch.setattr(render, "WELCOME_MAX_BYTES", 1)
     with pytest.raises(render.RenderTooLarge, match=r"^bytes=\d+$"):
-        render.render_welcome(issue_w44)
+        render.render_slots(issue_w44, "welcome")
 
 
 # --- Task 2: D-09 footer 구독하기, weekly-bytes pin, worst case, leaks, determinism ---
@@ -175,7 +175,7 @@ def test_web_issue_shows_subscribe_link_in_the_site_menu_only(issue_w44, monkeyp
 
 
 def test_welcome_worst_case_under_limit(issue_w44):
-    out = render.render_welcome(_worst_case(issue_w44))
+    out = render.render_slots(_worst_case(issue_w44), "welcome")
     assert len(out["html"].encode("utf-8")) < render.WELCOME_MAX_BYTES
     payload = {
         "html": out["html"],
@@ -206,6 +206,20 @@ def test_latest_json_is_deterministic(site, issue_w44):
     first = path.read_bytes()
     web.build_site()
     assert path.read_bytes() == first
+
+
+def test_weekly_json_fills_to_the_weekly_mail(site, issue_w44):
+    # Apps Script sendIssue sends this file: the same mail as deliver --mode send.
+    web.publish(issue_w44)
+    web.build_site()
+    text = (site / "docs" / "welcome" / "weekly.json").read_text(encoding="utf-8")
+    payload = json.loads(text)
+    assert payload["issue_id"] == ISSUE_ID
+    assert payload["subject"] == render.build_subject(issue_w44, "send")
+    assert not _EMAIL_RE.search(text) and not TOKEN_RE.search(text)
+    filled_html, filled_text = _fill(payload, GREETING, WEEKLY_PIN_URL)
+    assert filled_html == render.render_html(issue_w44, GREETING, unsubscribe_url=WEEKLY_PIN_URL)
+    assert filled_text == render.render_text(issue_w44, GREETING, unsubscribe_url=WEEKLY_PIN_URL)
 
 
 def test_welcome_copy_passes_humanizer():

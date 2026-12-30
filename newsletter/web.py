@@ -3,8 +3,9 @@
 data/issues/<issue_id>.json is the source of truth (first send wins, like
 topics.record). docs/issues/<issue_id>/index.html and docs/index.html are always
 regenerated from it, as are docs/unsubscribe/index.html (the D-12 confirm page),
-docs/privacy/index.html (the 04.1 D-05 개인정보 처리방침) and docs/welcome/latest.json (the 04.1 welcome mail payload), with no timestamps, so a
-re-run changes no byte. Nothing here
+docs/privacy/index.html (the 04.1 D-05 개인정보 처리방침), docs/welcome/latest.json (the
+04.1 welcome mail payload) and docs/welcome/weekly.json (the weekly mail the owner sends
+from Apps Script), with no timestamps, so a re-run changes no byte. Nothing here
 writes under docs/assets/ or touches the network.
 """
 
@@ -12,6 +13,7 @@ import json
 import logging
 import os
 from pathlib import Path
+from typing import Literal
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
@@ -165,21 +167,22 @@ def _search_context() -> dict:
     }
 
 
-def welcome_payload(issues: list[Issue]) -> dict:
-    """D-03, D-04: what Apps Script fills and sends to a new reader (04.1-02 contract).
+def mail_payload(issues: list[Issue], mode: Literal["send", "welcome"]) -> dict:
+    """D-03, D-04: what Apps Script fills and sends (04.1-02 contract): "welcome" to a new
+    reader, "send" to the whole list when the owner runs sendIssue.
 
     Built only from the newest published issue plus constants, never recipient data.
-    With no issue, or when the welcome variant is too large, Apps Script gets
-    issue_id null: it registers the reader and sends no welcome mail."""
+    With no issue, or when the mail is too large, Apps Script gets issue_id null
+    and sends nothing."""
     null = {"version": 1, "issue_id": None}
     if not issues:
         return null
     issue = issues[0]
     try:
-        mail = render.render_welcome(issue)
+        mail = render.render_slots(issue, mode)
     except RenderTooLarge as e:
         # The message is "bytes=<n>" and holds only the size.
-        log.info("welcome=too_large bytes=%s", str(e).removeprefix("bytes="))
+        log.info("%s=too_large bytes=%s", mode, str(e).removeprefix("bytes="))
         return null
     return {
         "version": 1,
@@ -196,7 +199,7 @@ def welcome_payload(issues: list[Issue]) -> dict:
 
 def build_site() -> list[Path]:
     """Regenerate every issue page, the home page, the unsubscribe confirm page, the
-    privacy page, the search page and the welcome payload. Returns the written paths."""
+    privacy page, the search page and the two mail payloads. Returns the written paths."""
     issues = load_issues()
     docs = docs_dir()
     written: list[Path] = []
@@ -220,8 +223,9 @@ def build_site() -> list[Path]:
     path = docs / "search" / "index.html"
     store.write_text(path, page)
     written.append(path)
-    payload = welcome_payload(issues)
-    path = docs / "welcome" / "latest.json"
-    store.write_text(path, json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n")
-    written.append(path)
+    for mode, name in (("welcome", "latest.json"), ("send", "weekly.json")):
+        payload = mail_payload(issues, mode)
+        path = docs / "welcome" / name
+        store.write_text(path, json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n")
+        written.append(path)
     return written

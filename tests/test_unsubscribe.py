@@ -151,9 +151,9 @@ def test_code_gs_carries_the_same_vector_and_scheme():
     assert f"/^[0-9a-f]{{{TOKEN_LEN}}}$/" in src
 
 
-def test_code_gs_logs_only_the_selftest_line():
+def test_code_gs_logs_only_results_and_counts():
     src = CODE_GS.read_text(encoding="utf-8")
-    assert src.count("Logger.log") == 1
+    assert src.count("Logger.log") == 2  # selfTest, and say_ (issue id and counts)
     assert "console." not in src
 
 

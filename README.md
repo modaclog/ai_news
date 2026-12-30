@@ -65,12 +65,15 @@ Hugging Face Papers ─▶ build (Claude 분석) ─▶ deliver (메일 발송) 
 
 ### 매주 발행하기 (직접 실행)
 
-자동 발송은 꺼져 있어요. 월요일(KST)에 GitHub의 **Actions → newsletter → Run workflow**에서 직접 실행해요.
+자동 발송은 꺼져 있어요. 호를 만들어 사이트에 올린 다음, Apps Script에서 직접 보내요.
 
-1. `mode`를 `test`로 실행해요. 지난주 호를 만들어 운영자 메일함으로만 보내요.
-2. 메일을 확인한 뒤 `mode`를 `send`로 실행해요. 구독자에게 보내고 사이트에 그 호를 올려요.
+1. 새 호를 `data/issues/`에 저장하고 `python -m newsletter site`로 `docs/`를 만들어 `main`에 올려요. 메일 본문은 `docs/welcome/weekly.json`에 들어가요.
+2. Apps Script에서 `sendTest`를 실행해 내 메일함으로 먼저 받아 봐요.
+3. 확인한 뒤 `sendIssue`를 실행해 구독자에게 보내요.
 
-`preview`는 메일을 보내지 않고 결과 파일만 만들어요. 월요일이 지나면 `send`가 막히고, 늦게라도 보내려면 `allow_stale`을 켜야 해요. 실행 결과는 운영자에게 리포트 메일로 와요.
+자세한 순서는 [`apps_script/README.md`](apps_script/README.md)의 "최신 호를 구독자에게 보내기"에 있어요.
+
+GitHub의 **Actions → newsletter → Run workflow**로도 만들고 보낼 수 있어요. 그때는 아래 비밀값이 필요해요. 두 방법은 발송 기록이 따로라서, 한 호는 한 곳에서만 보내요.
 
 ---
 
@@ -118,6 +121,8 @@ uv run ruff check .
 ```
 
 ### GitHub Actions 비밀값
+
+GitHub Actions로 호를 만들거나 보낼 때만 필요해요. Apps Script로 보낼 때는 없어도 돼요.
 
 | 이름 | 용도 |
 | --- | --- |

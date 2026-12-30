@@ -15,7 +15,9 @@
 // The unsubscribes tab stores only the 32-hex id, the time and how it came in.
 // The subscribers tab holds name and address until the reader unsubscribes;
 // then the row is deleted and only the id stays in unsubscribes. Nothing here
-// logs ids, keys, names or addresses; the only log line is the selfTest result.
+// logs ids, keys, names or addresses: selfTest logs its result, and sendTest and
+// sendIssue log the issue id and counts. The sends tab holds the last issue each id
+// got, so no issue goes to the same reader twice; 구독 해지 deletes that row too.
 //
 // GET never writes (mail scanners prefetch links). Only doPost or a button
 // press through google.script.run records an id.
@@ -23,9 +25,10 @@
 // google.script.run lets any visitor of the doGet page call any top-level
 // function whose name has no trailing underscore, and it runs as the owner.
 // Those public functions are doGet, doPost, unsubscribe, setup, selfTest,
-// processWelcomeQueue and requeueUnwelcomed. Each is safe to call that way:
-// idempotent, and none returns a key, member data or an address.
-// requeueUnwelcomed also does nothing unless the owner runs it in the editor.
+// processWelcomeQueue, requeueUnwelcomed, sendTest and sendIssue. Each is safe to
+// call that way: idempotent, and none returns a key, member data or an address.
+// requeueUnwelcomed, sendTest and sendIssue also do nothing unless the owner
+// runs them in the editor.
 // Every other function ends in "_".
 // tests/test_apps_script.py pins this list, so add a public one only on purpose.
 //
@@ -52,6 +55,12 @@ const WELCOME_MAX_ATTEMPTS = 3;         // trigger runs that may try one welcome
 const WELCOME_BATCH = 20;               // welcomes claimed per trigger run
 const WELCOME_MAX_BYTES = 92160;        // the filled html must stay below this (D-04)
 const LATEST_URL = SITE + 'welcome/latest.json';
+const WEEKLY_URL = SITE + 'welcome/weekly.json';
+const SENDS = 'sends';                  // who got which issue: ids only
+const SENDS_COLS = ['id', 'issue_id', 'at', 'via'];
+const SEND_BUDGET_MS = 270000;          // stop before the 6-minute run limit; run again to go on
+const SEND_PAUSE_MS = 600;              // Resend allows about 2 requests a second
+const SEND_MAX_REFUSED = 5;             // that many refused addresses in one run: stop and look
 const MAIL_FROM = 'newsletter@modaklog.characterplanner.co.kr';   // Phase 4.2, verified in Resend
 const RESEND_URL = 'https://api.resend.com/emails';
 const BRAND = '모닥로그 AI 리포트';
@@ -136,6 +145,9 @@ function record_(t, via) {
         row = find_(subs, t);
       }
     }
+    const sends = SpreadsheetApp.openById(prop_('SHEET_ID')).getSheetByName(SENDS);
+    const got = sends && find_(sends, t);  // and which issue they last got
+    if (got) sends.deleteRow(got.getRow());
   } finally {
     lock.releaseLock();
   }
@@ -476,10 +488,9 @@ function member_(t) {
   return { email: email, name: String(r[2]) };
 }
 
-// D-03, D-04: fills the render.py welcome from latest.json and sends it through
-// the Gmail advanced service, the only path that keeps List-Unsubscribe. The
-// headers mirror newsletter/delivery/send.py. Returns sent, fetch, no_issue or
-// shape; a Gmail error throws.
+// D-03, D-04: fills the render.py welcome from latest.json and sends it with
+// mail_, whose headers mirror newsletter/delivery/send.py. Returns sent, fetch,
+// no_issue or shape; a Resend or Gmail error throws.
 function sendWelcome_(email, name, t) {
   let r;
   try {
@@ -491,8 +502,21 @@ function sendWelcome_(email, name, t) {
   let d;
   try { d = JSON.parse(r.getContentText('UTF-8')); } catch (err) { return 'shape'; }
   if (!d || d.version !== 1 || !d.issue_id) return 'no_issue';
+  const res = mail_(d, email, name, t, '', '');
+  if (res === 'sent') {
+    // The mail is out, so a Sheet error here must not lead to a second one.
+    try { markSent_(sendsSheet_(), t, d.issue_id, 'welcome'); } catch (err) { /* keep 'sent' */ }
+  }
+  return res;
+}
+
+// Fills one mail payload (latest.json or weekly.json) for one reader and sends it.
+// Returns sent or shape; a Resend or Gmail error throws. idem, when given, is the
+// Resend idempotency key: a repeat within 24 h is not delivered again.
+function mail_(d, email, name, t, prefix, idem) {
   if (!/^https:\/\//.test(String(d.endpoint || ''))) return 'shape';
   if (!/^https:\/\//.test(String(d.unsubscribe_page || ''))) return 'shape';
+  const subject = prefix + String(d.subject).replace(/[\r\n]/g, ' ');
   const g = greetingFor_(name);
   const link = d.unsubscribe_page + t;
   const html = fill_(d.html, d.slots, escapeHtml_(g), link);
@@ -501,22 +525,24 @@ function sendWelcome_(email, name, t) {
   const me = Session.getEffectiveUser().getEmail();
   if (!me) return 'shape';
   const unsub = '<mailto:' + me + '?subject=unsubscribe>, <' + d.endpoint + '?t=' + t + '>';
-  // Phase 4.2: with a RESEND_API_KEY script property the welcome goes out from the
+  // Phase 4.2: with a RESEND_API_KEY script property the mail goes out from the
   // owner's domain through the Resend API (same From and headers as the weekly
   // send.py mail; the owner's Gmail is the Reply-To). Without it, the Gmail
   // advanced service below is the fallback.
   const resendKey = prop_('RESEND_API_KEY');
   if (resendKey) {
+    const auth = { Authorization: 'Bearer ' + resendKey };
+    if (idem) auth['Idempotency-Key'] = idem;
     const r2 = UrlFetchApp.fetch(RESEND_URL, {
       method: 'post',
       contentType: 'application/json',
-      headers: { Authorization: 'Bearer ' + resendKey },
+      headers: auth,
       muteHttpExceptions: true,
       payload: JSON.stringify({
         from: String(d.from_name || BRAND) + ' <' + MAIL_FROM + '>',
         to: [email],                    // the address only; the name never goes in a header
         reply_to: me,
-        subject: String(d.subject).replace(/[\r\n]/g, ' '),
+        subject: subject,
         html: html,
         text: text,
         headers: { 'List-Unsubscribe': unsub, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
@@ -530,7 +556,7 @@ function sendWelcome_(email, name, t) {
   const mime = [
     'From: ' + word_(String(d.from_name || BRAND)) + ' <' + me + '>',
     'To: ' + email,                     // the address only; the name never goes in a header
-    'Subject: ' + word_(String(d.subject).replace(/[\r\n]/g, ' ')),
+    'Subject: ' + word_(subject),
     'MIME-Version: 1.0',
     'List-Unsubscribe: <mailto:' + me + '?subject=unsubscribe>, <' + d.endpoint + '?t=' + t + '>',
     'List-Unsubscribe-Post: List-Unsubscribe=One-Click',
@@ -551,6 +577,152 @@ function sendWelcome_(email, name, t) {
   ].join('\r\n');
   Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(mime, Utilities.Charset.UTF_8) }, 'me');
   return 'sent';
+}
+
+// ---- The weekly issue, sent by the owner from the editor (2026-12-30) ----
+//
+// The issue must be on the site first. Then the owner runs sendTest, reads the
+// mail, and runs sendIssue. Both work on weekly.json, the newest issue.
+
+function owner_() {                      // the address when the owner runs it, else ''
+  const me = Session.getActiveUser().getEmail();
+  return me && me === Session.getEffectiveUser().getEmail() ? me : '';
+}
+
+function say_(m) { Logger.log(m); }      // 실행 로그: issue ids and counts only
+
+function sendsSheet_() {
+  const ss = SpreadsheetApp.openById(prop_('SHEET_ID'));
+  let sh = ss.getSheetByName(SENDS);
+  if (!sh) {
+    sh = ss.insertSheet(SENDS);
+    sh.getRange('A:D').setNumberFormat('@');
+  }
+  if (sh.getLastRow() === 0) sh.appendRow(SENDS_COLS);
+  return sh;
+}
+
+// One row per reader, holding the last issue they got; 구독 해지 deletes it.
+function markSent_(sh, t, issueId, via) {
+  const row = [t, String(issueId), new Date().toISOString(), via];
+  const hit = find_(sh, t);
+  if (hit) sh.getRange(hit.getRow(), 1, 1, SENDS_COLS.length).setValues([row]);
+  else sh.appendRow(row);
+  SpreadsheetApp.flush();               // on the Sheet before the next mail goes out
+}
+
+// {id: true} for every reader who already got this issue, weekly or welcome.
+function sentIds_(sh, issueId) {
+  const done = {};
+  const last = sh.getLastRow();
+  if (last < 2) return done;
+  sh.getRange(2, 1, last - 1, 2).getValues().forEach(function (r) {
+    if (String(r[1]) === String(issueId)) done[String(r[0])] = true;
+  });
+  return done;
+}
+
+// weekly.json, or null. The query keeps a cached older issue out.
+function weekly_() {
+  try {
+    const r = UrlFetchApp.fetch(WEEKLY_URL + '?v=' + Date.now(),
+        { muteHttpExceptions: true, followRedirects: true });
+    if (r.getResponseCode() !== 200) return null;
+    const d = JSON.parse(r.getContentText('UTF-8'));
+    return d && d.version === 1 && d.issue_id ? d : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+// What sendTest showed the owner: the issue id plus a digest of the whole mail.
+function mailMark_(d) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
+      JSON.stringify([d.subject, d.html, d.text]), Utilities.Charset.UTF_8);
+  return d.issue_id + ' ' + Utilities.base64Encode(bytes);
+}
+
+// Owner-only: the newest issue to the owner's own address, subject [테스트].
+function sendTest() {
+  const me = owner_();
+  if (!me) return;
+  const d = weekly_();
+  if (!d) { say_('사이트에서 최신 호를 읽지 못했어요. 잠시 후 다시 실행해 주세요.'); return; }
+  let res;
+  try {
+    res = mail_(d, me, '', tokenFor_(me, prop_('TOKEN_SECRET')), '[테스트] ', '');
+  } catch (err) {
+    res = 'error';
+  }
+  if (res !== 'sent') { say_(d.issue_id + ' 테스트 메일을 보내지 못했어요. (' + res + ')'); return; }
+  PropertiesService.getScriptProperties().setProperty('TESTED_MAIL', mailMark_(d));
+  say_(d.issue_id + ' 테스트 메일을 내 메일함으로 보냈어요. 발송 방법: '
+      + (prop_('RESEND_API_KEY') ? 'Resend' : 'Gmail') + '. 확인한 뒤 sendIssue를 실행해 주세요.');
+}
+
+// Owner-only: the newest issue to every active reader who has not got it yet.
+// It refuses a mail that sendTest has not shown. Each reader is written to the
+// sends tab right after the mail, so a run that stops (time, quota, an error)
+// goes on where it ended when it is run again. The script lock stays free, so
+// sign-ups and 구독 해지 work during a send; the user lock stops a second run.
+function sendIssue() {
+  if (!owner_()) return;
+  const lock = LockService.getUserLock();
+  if (!lock.tryLock(1000)) { say_('이미 보내는 중이에요. 끝난 뒤 다시 실행해 주세요.'); return; }
+  try {
+    const d = weekly_();
+    if (!d) { say_('사이트에서 최신 호를 읽지 못했어요. 잠시 후 다시 실행해 주세요.'); return; }
+    if (prop_('TESTED_MAIL') !== mailMark_(d)) {
+      say_(d.issue_id + ' 호는 아직 테스트하지 않았어요. sendTest를 먼저 실행해 주세요.');
+      return;
+    }
+    sendAll_(d);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function sendAll_(d) {
+  const start = Date.now();
+  const props = PropertiesService.getScriptProperties();
+  const sends = sendsSheet_();
+  const done = sentIds_(sends, d.issue_id);
+  const all = ids_(subsSheet_());
+  const todo = all.filter(function (t) { return !done[t]; });
+  let sent = 0;
+  let refused = 0;
+  let skipped = 0;
+  let stop = '';
+  for (let i = 0; i < todo.length && !stop; i++) {
+    const t = todo[i];
+    if (Date.now() - start > SEND_BUDGET_MS) { stop = '실행 시간 제한'; break; }
+    // Read again right before each mail: the reader may have left a moment ago.
+    // A queued welcome brings the same issue, so that reader is left to it.
+    const m = done[t] || find_(sheet_(), t) || props.getProperty('q_' + t) !== null
+        ? null : member_(t);
+    if (!m) { skipped++; continue; }
+    try {
+      if (mail_(d, m.email, m.name, t, '', d.issue_id + '/' + t) !== 'sent') {
+        stop = '메일 내용 오류';
+        break;
+      }
+    } catch (err) {
+      // 400, 409 and 422: Resend refuses this one mail. Anything else (key, daily
+      // limit, network) would fail for everyone, so stop there.
+      if (!/^resend (400|409|422)$/.test(String(err && err.message))) { stop = '발송 서비스 오류나 하루 한도'; break; }
+      refused++;
+      if (refused >= SEND_MAX_REFUSED) stop = '주소 오류가 너무 많음';
+      continue;
+    }
+    sent++;
+    done[t] = true;
+    markSent_(sends, t, d.issue_id, 'weekly');
+    Utilities.sleep(SEND_PAUSE_MS);
+  }
+  const left = todo.length - sent - refused - skipped;
+  say_(d.issue_id + ' 보냄 ' + sent + '명, 이미 받음 ' + (all.length - todo.length)
+      + '명, 건너뜀 ' + skipped + '명, 주소 오류 ' + refused + '명, 남음 ' + left + '명.'
+      + (stop ? ' 중간에 멈췄어요: ' + stop + '. sendIssue를 다시 실행하면 이어서 보내요.' : ' 발송이 끝났어요.'));
 }
 
 // Port of newsletter/delivery/subscribers.py display_name: str.isprintable()
@@ -686,6 +858,10 @@ function selfTest() {                    // owner runs once; must log PASS
     if (!d || d.version !== 1) return false;
     return !d.issue_id || (fill_(d.html, d.slots, 'x', 'y') !== null
         && fill_(d.text, d.slots, 'x', 'y') !== null);
+  });
+  check('weekly', function () {
+    const d = weekly_();
+    return !!d && fill_(d.html, d.slots, 'x', 'y') !== null && fill_(d.text, d.slots, 'x', 'y') !== null;
   });
   check('tabs', function () {
     const ss = SpreadsheetApp.openById(prop_('SHEET_ID'));
