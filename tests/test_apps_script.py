@@ -464,3 +464,11 @@ def test_welcome_prefers_resend_with_the_weekly_from_and_headers():
         assert s in body, s
     # The key and the reply never reach a log line.
     assert "Logger.log" not in body and "console." not in body
+
+
+def test_visit_keeps_one_number_only():
+    assert "if (p.action === 'visit') return visit_();" in _body("doPost")
+    body = _body("visit_")
+    assert "setProperty('VISITS', String(n))" in body
+    assert "VISIT_HOURLY_LIMIT" in body and "tryLock(" in body and "releaseLock()" in body
+    assert "Sheet" not in body and "Logger" not in body

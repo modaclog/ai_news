@@ -108,6 +108,7 @@ def _home_context(issues: list[Issue]) -> dict:
         "feed": [_model(i, it, latest=i is issues[0]) for i in issues for it in i.items],
         "nav_types": render.NAV_TYPES,
         "subscribe_url": unsubscribe.UNSUBSCRIBE_ENDPOINT,  # read at call time (one switch)
+        "visit_endpoint": unsubscribe.UNSUBSCRIBE_ENDPOINT,  # 누적 방문자 in the top line
         "consent_version": CONSENT_VERSION,
         "privacy_url": PRIVACY_URL,
         "archive_id": render.ARCHIVE_ANCHOR.removeprefix("#"),
@@ -124,6 +125,7 @@ def _unsubscribe_context() -> dict:
     return {
         **_home_context([]),
         "subscribe_url": None,  # no subscribe CTA on the way out
+        "visit_endpoint": None,  # the link carries a token: load nothing extra here
         "home_href": "../",
         "archive_href": "../" + render.ARCHIVE_ANCHOR,
         "endpoint": unsubscribe.UNSUBSCRIBE_ENDPOINT,
@@ -136,6 +138,7 @@ def _privacy_context() -> dict:
     set) goes back to the home form."""
     return {
         **_home_context([]),
+        "visit_endpoint": None,  # this page stays free of scripts
         "home_href": "../",
         "archive_href": "../" + render.ARCHIVE_ANCHOR,
     }

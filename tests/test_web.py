@@ -378,10 +378,9 @@ def test_latest_issue_leads_the_page_once(home_html, issue_w44):
 
 
 def test_logo_is_the_name_only(home_html):
-    """Owner 2026-12-30: no otter in the logo, and the English name."""
+    """Owner 2026-12-30: no otter in the logo."""
     logo = home_html[home_html.index('<a class="logo"') :]
     assert "<img" not in logo[: logo.index("</a>")]
-    assert logo[: logo.index("</a>")].endswith(">MODACLOG AI")
 
 
 def test_nav_archive_link_uses_anchor(home_html):
@@ -417,7 +416,7 @@ def test_templates_hold_no_literal_brand():
 
 def test_no_page_uses_old_brand(home_html):
     assert render.BRAND in home_html
-    assert home_html.count(render.BRAND) >= 2  # title, footer (the logo is MODACLOG AI)
+    assert home_html.count(render.BRAND) >= 3  # title, nav, footer
     for p in (REPO / "docs").rglob("*.html"):
         assert OLD_BRAND not in p.read_text(encoding="utf-8"), p
 
@@ -729,6 +728,14 @@ PRIVACY_SECTIONS = [
         ),
     ),
     (
+        "방문자 수",
+        (
+            "방문자 수는 숫자만 더해서 세고, 누가 왔는지는 저장하지 않아요. 숫자는 Google Apps "
+            "Script에 보관해요. 같은 날 두 번 세지 않으려고 방문한 날짜와 방문자 수를 지금 쓰는 "
+            "브라우저에만 남겨요."
+        ),
+    ),
+    (
         "문의",
         (
             "개인정보에 관한 문의는 받은 뉴스레터 메일에 회신으로 보내 주세요. 이 사이트에는 연락용 "
@@ -941,3 +948,25 @@ def test_search_is_the_last_menu_item():
     assert "search/" not in util and "다른 모델" not in util
     links = re.findall(r'<a href="([^"]*)">([^<]*)</a>', menu)
     assert links[-1] == ("{{ base }}search/", "다른 모델 찾기")
+
+
+def test_visit_count_in_top_line(site, issue_w44, monkeypatch):
+    """Owner 2026-12-30: 누적 방문자 at the very top; hidden until the backend gives a number."""
+    home = _subscribe_home(site, monkeypatch, ENDPOINT, issue_w44)
+    docs = site / "docs"
+    issue = next((docs / "issues").glob("*/index.html")).read_text(encoding="utf-8")
+    search = (docs / "search" / "index.html").read_text(encoding="utf-8")
+    for html, base in ((home, ""), (search, "../"), (issue, render.SITE_URL)):
+        assert f'data-visit="{ENDPOINT}" hidden>누적 방문자 <b></b>명</span>' in html
+        assert f'<script defer src="{base}assets/web/visit-v1.js"></script>' in html
+    for name in ("unsubscribe", "privacy"):
+        assert "data-visit" not in (docs / name / "index.html").read_text(encoding="utf-8")
+    assert "data-visit" not in _subscribe_home(site, monkeypatch, None)
+
+
+def test_visit_script_sends_only_the_action():
+    js = (REPO / "docs" / "assets" / "web" / "visit-v1.js").read_text(encoding="utf-8")
+    assert 'new URLSearchParams({ action: "visit" })' in js
+    assert "textContent" in js and "innerHTML" not in js
+    for banned in ("cookie", "referrer", "userAgent", "location"):
+        assert banned not in js, banned

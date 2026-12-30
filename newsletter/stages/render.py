@@ -340,6 +340,7 @@ def _context(
             SITE_URL + "#subscribe" if unsubscribe.UNSUBSCRIBE_ENDPOINT is not None else None
         ),
         # The site menu (web/_nav.html.j2) on the issue page.
+        "visit_endpoint": unsubscribe.UNSUBSCRIBE_ENDPOINT if web else None,
         "home_href": SITE_URL,
         "archive_href": archive_url(),
         "nav_types": NAV_TYPES,

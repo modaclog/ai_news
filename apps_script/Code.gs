@@ -45,6 +45,7 @@ const EMAIL_MAX = 254;
 const IMPORT_MAX = 25;
 const PER_ID_LIMIT = 3;                 // form posts per address per 6 h; more are ignored
 const GLOBAL_HOURLY_LIMIT = 30;         // form posts per hour overall; more get busy
+const VISIT_HOURLY_LIMIT = 1000;        // visits counted per hour overall; more are not added
 const WELCOME_DAILY_CAP = 50;           // welcomes queued per KST day
 const WELCOME_GAP_MS = 24 * 3600 * 1000; // at most one welcome per address per 24 h
 const WELCOME_MAX_ATTEMPTS = 3;         // trigger runs that may try one welcome
@@ -84,6 +85,7 @@ function doPost(e) {
   if (p.action === 'members') return members_(String(p.key || ''));
   if (p.action === 'import') return import_(String(p.key || ''), String(p.rows || ''));
   if (p.action === 'subscribe') return subscribe_(p);
+  if (p.action === 'visit') return visit_();
   const t = String(p.t || '').toLowerCase();
   if (!TOKEN_RE.test(t)) return done_('링크가 올바르지 않아요.');
   record_(t, p['List-Unsubscribe'] === 'One-Click' ? 'one-click' : 'button');
@@ -252,6 +254,26 @@ function subscribe_(p) {
     lock.releaseLock();
   }
   return reply_(p.fmt, 'ok');
+}
+
+// 누적 방문자 on the site: one number in the script property VISITS, nothing about
+// who came. The page asks at most once a day per browser. visits 0 means "not
+// counted, ask again later" and the page shows nothing.
+function visit_() {
+  const hour = Math.floor(Date.now() / 3600000);
+  if (bump_(CacheService.getScriptCache(), 'rl:visit:' + hour, 3600) > VISIT_HOURLY_LIMIT) {
+    return json_({ visits: Number(prop_('VISITS')) || 0 });
+  }
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return json_({ visits: 0 });
+  let n = 0;
+  try {
+    n = (Number(prop_('VISITS')) || 0) + 1;
+    PropertiesService.getScriptProperties().setProperty('VISITS', String(n));
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ visits: n });
 }
 
 // Fixed-window counter in CacheService; returns the count after this post.
