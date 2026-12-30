@@ -29,6 +29,7 @@ _web_env = Environment(
     undefined=StrictUndefined,
     keep_trailing_newline=True,
 )
+_web_env.filters["title_lines"] = render.title_html
 
 # D-09, D-10: unsubscribe.UNSUBSCRIBE_ENDPOINT is the one switch. The subscribe forms and
 # the nav 구독하기 button post to that same Apps Script /exec URL and render only once it

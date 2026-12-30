@@ -68,7 +68,7 @@ main section { scroll-margin-top: 48px; }
 .feed { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; margin-top: 20px; }
 .item, .issue { text-decoration: none; }
 .item.more { display: none; }
-.item h3 { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 14px 0 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.item h3 { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 14px 0 6px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .item:hover h3, .issue:hover h3, .lead a:hover h1 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 {%- for label, slug in nav_types %}
 #{{ slug }}:target ~ .feed .item { display: none; }
@@ -210,7 +210,7 @@ body:has(#{{ slug }}:target) .gnb a[href="#{{ slug }}"] { border-bottom-color: v
 {%- for m in feed %}
 <a class="item {{ m.slug }}{% if loop.first or loop.index > 9 or not m.latest %} more{% endif %}" href="{{ m.url }}">
 {{- thumb(m) }}
-<h3>{{ m.title }}</h3>
+<h3>{{ m.title|title_lines }}</h3>
 <p class="meta">{{ m.type }} · {% if m.stars is not none %}★ {{ "{:,}".format(m.stars) }}{% else %}▲ {{ m.upvotes }}{% endif %}</p>
 </a>
 {%- endfor %}
@@ -229,7 +229,7 @@ body:has(#{{ slug }}:target) .gnb a[href="#{{ slug }}"] { border-bottom-color: v
 {%- for c in cards[1:] %}
 <a class="issue" href="{{ c.url }}">
 <span class="cover" aria-hidden="true"><b>{{ c.day }}</b><img src="{{ asset }}/otter-{{ covers[loop.index0 % covers|length] }}.png" alt="" loading="lazy"></span>
-<h3>{{ c.headline }}</h3>
+<h3>{{ c.headline_lines|join(" <br>"|safe) }}</h3>
 <p class="meta">{{ c.date }} · 모델 {{ c.count }}개</p>
 </a>
 {%- endfor %}

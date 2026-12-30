@@ -5,6 +5,7 @@ cards, rank 4 on as a short list in the email and as full cards on the public is
 """
 
 import math
+import unicodedata
 from datetime import timedelta
 from typing import Literal
 
@@ -72,6 +73,10 @@ ARCHIVE_ANCHOR = "#archive"
 HASHTAG_MAX = 3
 # Every headline ends with this code-written tail (stages/headline.py).
 _HEADLINE_TAIL = " 이번 주 AI 모델 "
+# "이름: 설명" titles wider than this many Hangul characters break after the colon. 18 is about
+# one line of a card on a phone; the English title is set smaller, so it gets one full mail line.
+TITLE_LINE_MAX = 18
+TITLE_EN_LINE_MAX = 44
 _WEEKDAYS_KO = ("월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일")
 
 _html_env = Environment(
@@ -110,6 +115,24 @@ def headline_lines(headline: str) -> list[str]:
     """The title breaks before the fixed tail: hook, then 이번 주 AI 모델 N."""
     hook, tail, n = headline.rpartition(_HEADLINE_TAIL)
     return [hook, tail.strip() + " " + n] if hook else [headline]
+
+
+def title_lines(title: str, limit: int = TITLE_LINE_MAX) -> list[str]:
+    """A long "이름: 설명" title breaks after its first colon; any other title stays whole."""
+    name, sep, rest = title.partition(": ")
+    # A Latin letter, digit or space is a little over half as wide as a Hangul character.
+    width = sum(1 if unicodedata.east_asian_width(c) in "WF" else 0.55 for c in title)
+    if not (sep and name.strip() and rest.strip()) or width <= limit:
+        return [title]
+    return [name + ":", rest.strip()]
+
+
+def title_html(title: str, limit: int = TITLE_LINE_MAX) -> Markup:
+    # The space before <br> keeps the words apart when the title is copied or read aloud.
+    return Markup(" <br>").join(title_lines(title, limit))
+
+
+_html_env.filters["title_lines"] = title_html
 
 
 def fit_image(image: ItemImage, max_width: int) -> tuple[int, int]:
@@ -342,6 +365,7 @@ def _context(
         "license_links": {it.rank: license_link(it) for it in issue.items},
         "demo_label": demo_label,
         "headline_lines": headline_lines(issue.headline_ko),
+        "title_en_max": TITLE_EN_LINE_MAX,
         "fit_image": fit_image,
         # D-05: web only, so the email pays no bytes for the 판정 근거 block.
         "basis_rows": {it.rank: basis_rows(it) for it in issue.items} if web else {},

@@ -24,7 +24,7 @@ from newsletter.schema import UNKNOWN, HfEntry, Issue, TrendLLM
 from newsletter.stages import highlight, notes
 from newsletter.stages.analyze import strip_urls
 from newsletter.stages.headline import fallback_headline
-from newsletter.stages.render import build_subject
+from newsletter.stages.render import build_subject, title_lines
 from newsletter.stages.select import select_top
 
 ISSUE_ID = "2026-W44"
@@ -222,13 +222,13 @@ def test_run_build_writes_archive(hf_pages, archive_tmp, monkeypatch):
     assert top3 < hl
     hl_html = html[hl : html.index('data-section="explainer"')]
     for h in stored.highlights:
-        assert stored.items[h.rank - 1].title_ko in hl_html
+        assert " <br>".join(title_lines(stored.items[h.rank - 1].title_ko)) in hl_html
     assert hl_html.count(DEFAULT_HIGHLIGHT_WHY) == 3
     assert "이번 주는 해당 항목 없음" not in html
     # D-04: the explainer sits between the top 3 and the rest.
     ex_pos = html.index('data-section="explainer"')
     assert top3 < ex_pos < html.index('data-section="rest"')
-    assert DEFAULT_EXPLAINER_TOPIC in html[ex_pos:]
+    assert " <br>".join(title_lines(DEFAULT_EXPLAINER_TOPIC)) in html[ex_pos:]
     assert "IBM Plex Sans KR" in html
     cards = html.split("data-card=")[1:]
     assert len(cards) == 10

@@ -1,4 +1,4 @@
-{# template-version: 12 #}
+{# template-version: 13 #}
 {#- Letter layout (owner 2026-12-30: like a NEWNEEK letter, in purple). White page, 640px,
     text first: centered corner titles, one spoken question per paragraph, purple links.
     Tables + inline CSS only. One <tr data-section="..."> per section. The trend and explainer
@@ -64,8 +64,8 @@
 <tr><td style="padding: 0 0 48px 0;">
 <table {{ t100 }}{% if web %} id="m{{ it.rank }}"{% endif %} data-card="{{ it.rank }}" style="{{ ff }}">
 <tr><td align="center" style="text-align: center; font-size: 14px; font-weight: bold; line-height: 150%; color: #5230DB;">{{ it.rank }}위ㅣ{{ it.ai_type }}ㅣ{{ stars(it) }}</td></tr>
-<tr><td align="center"{{ cls("t") }} style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">{{ it.title_ko }}</td></tr>
-<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">{{ it.title_en }}</td></tr>
+<tr><td align="center"{{ cls("t") }} style="padding: 6px 0 0 0; text-align: center; font-size: 22px; font-weight: bold; line-height: 145%; color: #111213;">{{ it.title_ko|title_lines }}</td></tr>
+<tr><td align="center" style="padding: 4px 0 0 0; text-align: center; font-size: 13px; line-height: 150%; color: #6C7173;">{{ it.title_en|title_lines(title_en_max) }}</td></tr>
 {%- if it.image %}
 {%- set w, h = fit_image(it.image, 584) %}
 <tr><td align="center" style="padding: 18px 0 0 0;"><img src="{{ it.image.url }}" width="{{ w }}" height="{{ h }}" alt="{{ it.title_ko }} 대표 그림" style="{{ img_style }} margin: 0 auto; border-radius: 8px;"></td></tr>
@@ -100,7 +100,7 @@
 
 {#- Email only: rank 4 on, as a news list. The rest of the card is on the public issue page. #}
 {%- macro list_row(it) -%}
-<tr data-card="{{ it.rank }}"><td style="padding: 24px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="color: #111213;">{{ it.ai_type }}ㅣ{{ it.title_ko }}</b><br>{{ it.summary_ko }} 🔗&nbsp;{{ link(it.hf_url, "논문 보기") }}{% if it.github_url %} · {{ link(it.github_url, "코드") }}{% endif %}{% if it.project_url %} · {{ link(it.project_url, "프로젝트") }}{% endif %}</td></tr>
+<tr data-card="{{ it.rank }}"><td style="padding: 24px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="color: #111213;">{{ it.ai_type }}ㅣ{{ it.title_ko|title_lines }}</b><br>{{ it.summary_ko }} 🔗&nbsp;{{ link(it.hf_url, "논문 보기") }}{% if it.github_url %} · {{ link(it.github_url, "코드") }}{% endif %}{% if it.project_url %} · {{ link(it.project_url, "프로젝트") }}{% endif %}</td></tr>
 {%- endmacro -%}
 
 <!doctype html>
@@ -177,7 +177,7 @@ body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
 <tr><td align="center" style="padding: 16px 0 0 0; text-align: center; font-size: 16px; line-height: 180%; color: #333638;">이번 주는 해당 항목 없음</td></tr>
 {%- endif %}
 {%- for h in issue.highlights %}
-<tr><td style="padding: 22px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="color: #111213;"><span style="color: #5230DB;">{{ h.tag }}ㅣ</span>{{ issue.items[h.rank - 1].title_ko }}</b><br>{{ h.why_ko }} {{ h.how_ko }}{% if h.demo_url %} 👉&nbsp;{{ link(h.demo_url, demo_label(h.demo_url)) }}{% endif %}</td></tr>
+<tr><td style="padding: 22px 0 0 0; font-size: 16px; line-height: 180%; color: #333638;"><b style="color: #111213;"><span style="color: #5230DB;">{{ h.tag }}ㅣ</span>{{ issue.items[h.rank - 1].title_ko|title_lines }}</b><br>{{ h.why_ko }} {{ h.how_ko }}{% if h.demo_url %} 👉&nbsp;{{ link(h.demo_url, demo_label(h.demo_url)) }}{% endif %}</td></tr>
 {%- endfor %}
 </table>
 </td></tr></table>
@@ -188,7 +188,7 @@ body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
 <tr data-section="explainer"><td{{ cls("in") }} style="padding: 56px 24px 0 24px;">
 {{ corner("chalkboard", "칠판 앞의 해달", "이게 뭐냐면 📚", "AI 기술 쉽게 보기") }}
 <table {{ t100 }} style="{{ ff }}">
-<tr><td align="center" style="padding: 6px 0 0 0; text-align: center; font-size: 18px; font-weight: bold; line-height: 150%; color: #5230DB;">{{ ex.topic }}</td></tr>
+<tr><td align="center" style="padding: 6px 0 0 0; text-align: center; font-size: 18px; font-weight: bold; line-height: 150%; color: #5230DB;">{{ ex.topic|title_lines }}</td></tr>
 {%- if ex.point_ko %}
 <tr><td style="padding: 18px 0 0 0;"><table {{ t100 }} style="{{ ff }}"><tr><td style="background-color: #F3EFFF; border-radius: 8px; padding: 16px 18px; font-size: 16px; line-height: 170%; color: #111213;"><b style="font-size: 14px; color: #5230DB;">오늘의 포인트ㅣ</b>{{ ex.point_ko }}</td></tr></table></td></tr>
 {%- endif %}

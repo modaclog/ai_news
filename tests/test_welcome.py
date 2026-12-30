@@ -31,8 +31,8 @@ WEEKLY_PIN_URL = render.SITE_URL + "unsubscribe/?t=" + "0" * 32
 # again the same day: the banner images moved from promo-v1 to promo-v2 (owner's edited art).
 # Re-pinned 2026-12-30 for the move to the silbergirl60 account; only the site host changed.
 # Re-pinned the same day for the redesign (html template-version 11, text 9),
-# then for the letter layout in purple (html 12, text 10).
-WEEKLY_HTML_SHA256 = "1db6c538cd4d478f10882c769de842b8e93976e9085e612f71da98fbc65945cc"
+# then for the letter layout in purple (html 12, text 10), then for title line breaks (html 13).
+WEEKLY_HTML_SHA256 = "945349ff72b3e41be28b0a8ab2ef011ea19b16f4b2a03b219ded9cb4500437fa"
 WEEKLY_TEXT_SHA256 = "a6b70ec72f2072e6e06d5f6bc3a5a7f85e76da5f6d445d7671040c798bc003cc"
 
 

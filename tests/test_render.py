@@ -51,9 +51,15 @@ def _chips(it) -> list[str]:
     return [f">{it.rank}위ㅣ{it.ai_type}ㅣ{count}</td>"]
 
 
+def _title(title: str, limit: int = render_mod.TITLE_LINE_MAX) -> str:
+    """The title as the final HTML has it: css_inline writes quotes back unescaped."""
+    lines = render_mod.title_lines(title, limit)
+    return " <br>".join(html_lib.escape(s, quote=False) for s in lines)
+
+
 def _joined(out: str) -> str:
     """Titles are broken by hand with <br>; read them as one line."""
-    return out.replace("<br>", " ")
+    return out.replace(" <br>", " ").replace("<br>", " ")
 
 
 def _build(hf_pages):
@@ -73,7 +79,7 @@ def test_build_renders_full_card_email(hf_pages, archive_tmp):
 
     assert out.count("data-card=") == 10
     for it in issue.items:
-        assert html_lib.escape(it.title_ko, quote=False) in out
+        assert _title(it.title_ko) in out
     for it, card in zip(issue.items[:3], _cards(out), strict=False):
         assert _ordered(card, _chips(it))
     assert "★ 5,221" in _cards(out)[0]
@@ -514,8 +520,8 @@ def test_card_content_in_figma_order(issue_w44):
         cards[1],
         [
             *_chips(it),
-            f">{esc(it.title_ko)}<",
-            f">{esc(it.title_en)}<",
+            f">{_title(it.title_ko)}<",
+            f">{_title(it.title_en, render_mod.TITLE_EN_LINE_MAX)}<",
             "<img",
             f">한 줄 요약ㅣ</b>{esc(it.summary_ko)}<",
             *_answers(it),
@@ -546,7 +552,7 @@ def test_every_item_image_is_on_its_own_card(issue_w44):
         assert imgs[0]["alt"] == f"{it.title_ko} 대표 그림"
         w, h = render_mod.fit_image(it.image, 584)
         assert (imgs[0]["width"], imgs[0]["height"]) == (str(w), str(h))
-        assert card.index("<img") > card.index(html_lib.escape(it.title_ko, quote=False) + "</td>")
+        assert card.index("<img") > card.index(_title(it.title_ko) + "</td>")
         assert out.count(it.image.url) == 1, it.rank
 
 
@@ -574,11 +580,51 @@ def test_headline_lines_split_before_the_fixed_tail():
     assert render_mod.headline_lines("다른 제목") == ["다른 제목"]
 
 
+@pytest.mark.parametrize(
+    ("title", "lines"),
+    [
+        (
+            "3AGameFactory-Motion: 에이전트 기반 3D 리깅과 복잡한 동작 생성",
+            ["3AGameFactory-Motion:", "에이전트 기반 3D 리깅과 복잡한 동작 생성"],
+        ),
+        ("Flide: 결정 모델 추론 엔진", ["Flide: 결정 모델 추론 엔진"]),
+        (
+            "Sparse Autoencoder로 설명 가능한 AI 생성 텍스트 탐지기 만들기",
+            ["Sparse Autoencoder로 설명 가능한 AI 생성 텍스트 탐지기 만들기"],
+        ),
+        (
+            "A: 첫 번째 설명이 길게 이어지고: 두 번째 콜론도 있는 제목",
+            ["A:", "첫 번째 설명이 길게 이어지고: 두 번째 콜론도 있는 제목"],
+        ),
+    ],
+)
+def test_long_titles_break_after_the_first_colon(title, lines):
+    """Owner 2026-12-30: a long "이름: 설명" title breaks after the name."""
+    assert render_mod.title_lines(title) == lines
+
+
+def test_title_html_escapes_and_keeps_a_space_at_the_break():
+    out = render_mod.title_html("<b>Evil</b>: 아주 길게 이어지는 설명이 붙은 모델 제목")
+    assert out == "&lt;b&gt;Evil&lt;/b&gt;: <br>아주 길게 이어지는 설명이 붙은 모델 제목"
+
+
+def test_email_breaks_long_titles_in_cards_list_and_highlight(issue_w44):
+    title = "3AGameFactory-Motion: 에이전트 기반 3D 리깅과 복잡한 동작 생성"
+    broken = "3AGameFactory-Motion: <br>에이전트 기반 3D 리깅과 복잡한 동작 생성"
+    issue = _full_issue(issue_w44)
+    for i in (1, 4):
+        issue = _with_item(issue, i, title_ko=title)
+    out = render_html(issue, "구독자님")
+    cards = _cards(out)
+    assert broken in cards[1] and broken in cards[4]
+    assert broken in out[_section_pos(out, "highlight") : _section_pos(out, "explainer")]
+
+
 def test_email_rest_is_a_short_list_and_links_the_issue_page(issue_w44):
     """2026-12-30: rank 4 on shows title, summary and links; the details are on the web."""
     out = render_html(issue_w44, "구독자님")
     for it, card in list(zip(issue_w44.items, _cards(out), strict=True))[3:]:
-        assert html_lib.escape(it.title_ko, quote=False) in card
+        assert _title(it.title_ko) in card
         assert html_lib.escape(it.summary_ko, quote=False) in card
         assert f'href="{it.hf_url}"' in card
         assert it.title_en not in card and "💡" not in card and "data-model-info" not in card
@@ -625,7 +671,7 @@ def test_highlight_pick_content(issue_w44):
     out = render_html(_full_issue(issue_w44), "구독자님")
     block = out[_section_pos(out, "highlight") : _section_pos(out, "explainer")]
     assert "바로 써볼 만한 것 🛠️" in block
-    title = html_lib.escape(issue_w44.items[1].title_ko, quote=False)
+    title = _title(issue_w44.items[1].title_ko)
     assert f">Claude Skillㅣ</span>{title}</b><br>왜 좋은지 문장 만드는 법 문장</td>" in block
     assert "icon-tool.png" in block
 
