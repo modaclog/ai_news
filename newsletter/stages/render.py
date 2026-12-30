@@ -58,7 +58,7 @@ _INLINER = css_inline.CSSInliner(load_remote_stylesheets=False, keep_link_tags=T
 # D-09: versioned, never-overwritten public asset directory. v2 (brand 모닥로그 AI 리포트)
 # swaps the top banner; v3 (2026-12-30) turns the three small otters into white-outlined
 # stickers. v1 and v2 stay published for emails already sent.
-ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v4"
+ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v5"
 # Owner 2026-12-30: one banner promoting the owner's app, AI 그림일기 기로기, in the email
 # (girogi-mail) and on the home page (girogi-wide, girogi-mobile). promo-v1 and promo-v2 stay
 # published for mails already sent.

@@ -1,4 +1,4 @@
-{# template-version: 13 #}
+{# template-version: 14 #}
 {#- Letter layout (owner 2026-12-30: like a NEWNEEK letter, in purple). White page, 640px,
     text first: centered corner titles, one spoken question per paragraph, purple links.
     Tables + inline CSS only. One <tr data-section="..."> per section. The trend and explainer
@@ -10,7 +10,8 @@
     issue page (웹에서 자세히 보기). web=True (that page) renders every rank as a full card with
     the 판정 근거 block, adds the site menu, and drops the reply line and all recipient data
     (D-05, D-06, D-15).
-    🦦 lines are the otter's own voice, ending in ~달. Fixed copy, never generated.
+    The otter's own lines end in ~달 and sit in a speech bubble next to a moving otter (GIF;
+    mail apps that do not play it show the first frame). Fixed copy, never generated.
     The <style> block is moved inline by css_inline and then dropped, so class= is written in
     web mode only (for the phone rules). The font stack sits on every presentation <table>
     (D-14); cells and spans inherit it. Light only, no dark-mode CSS (D-16, DSGN-05). -#}
@@ -26,6 +27,22 @@
 <tr><td align="center" style="padding: 0 0 12px 0;"><img src="{{ asset }}/icon-{{ icon }}.png" width="88" height="88" alt="{{ alt }}" style="{{ img_style }} margin: 0 auto;"></td></tr>
 <tr><td align="center"{{ cls("h") }} style="text-align: center; font-size: 24px; font-weight: bold; line-height: 140%; color: #111213;">{{ title }}{% if sub %}<br><span style="font-size: 14px; font-weight: normal; color: #6C7173;">{{ sub }}</span>{% endif %}</td></tr>
 </table>
+{%- endmacro -%}
+
+{#- Moving otter with a speech bubble, on a purple panel. The words are real text between two outline pictures. #}
+{%- macro say(name, alt, lines) -%}
+<table {{ t100 }} style="{{ ff }}"><tr><td align="center" style="background-color: #6D4AFF; border-radius: 8px; padding: 28px 8px 20px 8px;">
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} margin: 0 auto;">
+<tr><td valign="bottom" style="padding: 0;"><img{{ cls("say-o") }} src="{{ asset }}/say-{{ name }}.gif" width="200" height="202" alt="{{ alt }}" style="{{ img_style }} width: 200px; height: auto;"></td>
+<td valign="top" style="padding: 0;">
+<table{{ cls("say-b") }} role="presentation" width="300" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} width: 300px;">
+<tr><td style="padding: 0; font-size: 0; line-height: 0;"><img src="{{ asset }}/bubble-top.png" width="300" height="36" alt="" style="{{ img_style }} width: 100%; height: auto;"></td></tr>
+<tr><td align="center"{{ cls("say-t") }} style="background-color: #FFFFFF; border-left: 3px solid #111213; border-right: 3px solid #111213; padding: 0 8px; text-align: center; font-size: 18px; font-weight: bold; line-height: 150%; color: #111213;">{{ lines|join("<br>"|safe) }}</td></tr>
+<tr><td style="padding: 0; font-size: 0; line-height: 0;"><img src="{{ asset }}/bubble-bottom.png" width="300" height="62" alt="" style="{{ img_style }} width: 100%; height: auto;"></td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr></table>
 {%- endmacro -%}
 
 {%- macro btn(url, text, bg="#111213") -%}
@@ -128,6 +145,9 @@ body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
   .h { font-size: 21px !important; }
   .t { font-size: 20px !important; }
   .hl { font-size: 25px !important; }
+  .say-o { width: 132px !important; }
+  .say-b { width: 196px !important; }
+  .say-t { font-size: 15px !important; border-width: 0 2px !important; padding: 0 !important; }
 }
 {%- endif %}
 </style>
@@ -156,7 +176,7 @@ body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
 {%- if issue.trend_ko %}
 <tr data-section="trend"><td{{ cls("in") }} style="padding: 12px 24px 0 24px; font-size: 16px; line-height: 180%; color: #333638;">{{ issue.trend_ko }}</td></tr>
 {%- endif %}
-<tr data-section="aside"><td{{ cls("in") }} style="padding: 12px 24px 0 24px; font-size: 16px; line-height: 180%; color: #333638;">(🦦: 바쁘면 Top 3만 봐도 이번 주 흐름은 충분하달!)</td></tr>
+<tr data-section="aside"><td align="center"{{ cls("in") }} style="padding: 32px 24px 0 24px;">{{ say("magnifier", "돋보기를 든 해달", ["바쁘면 Top 3만 봐도", "이번 주 흐름은", "충분하달!"]) }}</td></tr>
 
 <tr data-section="top3"><td{{ cls("in") }} style="padding: 56px 24px 0 24px;">
 <table {{ t100 }} style="{{ ff }}">
@@ -219,9 +239,8 @@ body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
 {%- endif %}
 
 <tr data-section="closing"><td{{ cls("in") }} style="padding: {% if web and rest %}8{% else %}56{% endif %}px 24px 0 24px;">
-<table {{ t100 }} style="{{ ff }} border-top: 1px solid #D5D8DA;">
-<tr><td align="center" style="padding: 32px 0 12px 0;"><img src="{{ asset }}/icon-wave.png" width="120" height="120" alt="손을 흔드는 해달" style="{{ img_style }} margin: 0 auto;"></td></tr>
-<tr><td align="center" style="text-align: center; font-size: 20px; font-weight: bold; line-height: 160%; color: #111213;">이번 주 리포트는 여기까지!<br><span style="font-size: 16px; font-weight: normal; color: #333638;">(🦦: 다음 주 월요일에 또 온달!)</span></td></tr>
+<table {{ t100 }} style="{{ ff }}">
+<tr><td align="center" style="padding: 0;">{{ say("wave", "손을 흔드는 해달", ["이번 주 리포트는", "여기까지!", "다음 주 월요일에 또 온달!"]) }}</td></tr>
 </table>
 </td></tr>
 

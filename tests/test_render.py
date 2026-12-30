@@ -385,7 +385,7 @@ def test_no_style_block_and_tables_only(issue_w44):
     assert "<div" not in out
     assert "class=" not in out
     for img in _imgs(out):
-        assert img.get("alt"), img
+        assert img.get("alt") or "/bubble-" in img["src"], img
         assert (img.get("width") or "").isdigit() and (img.get("height") or "").isdigit(), img
         assert (img.get("src") or "").startswith("https://"), img
     assert 'width="640"' in out
@@ -456,10 +456,11 @@ def _visible_text(out: str) -> str:
 # Recomputed after the owner removed 웹에서 보기 (header and footer; the only text change).
 # Recomputed for the 2026-12-30 redesign (template-version 11: short 4위 이하 list, new titles).
 # Recomputed the same day for the letter layout (template-version 12: questions, 🦦 lines).
+# Recomputed for the speech bubbles (template-version 14: the 🦦 lines lose "(🦦: )").
 PER_CELL_VISIBLE_SHA256 = {
-    "w44": "e7802b5375c815ec0c7d96b22aec306833b322e8895ff2962f0c8197e8c3ac35",
-    "full": "635775942e3cfdb443ff18bbe5e5c1c6681af738776157aa59bc149a6b039cac",
-    "worst": "7ea76ba8e33db40959dd85472114674aa81c9d699056362ad3c163641d60776f",
+    "w44": "1b39087242aeb212251d14694b73395a1aa89a86aa96ce3624e2d35299241f15",
+    "full": "c2a049ef503ca3ad5b95822064829be36cc9330eff5b94d83e0db5c008a31418",
+    "worst": "79ccb861bdd76af2cd256105580e07bcc87b6eaf421d68fee5a87bc6b87a9b06",
 }
 
 
@@ -1059,7 +1060,8 @@ def _check_imgs(out: str) -> list[dict]:
     imgs = _imgs(out)
     assert imgs
     for img in imgs:
-        assert (img.get("alt") or "").strip(), img
+        # The bubble outline is decoration, so its alt is empty on purpose.
+        assert (img.get("alt") or "").strip() or "/bubble-" in img["src"], img
         assert re.fullmatch(r"\d+", img.get("width") or ""), img
         assert re.fullmatch(r"\d+", img.get("height") or ""), img
         assert (img.get("src") or "").startswith("https://"), img
@@ -1083,7 +1085,10 @@ def test_w44_images_are_hosted_with_alt_and_size(issue_w44):
         "icon-magnifier.png",
         "icon-tool.png",  # D-01: the highlight section always renders
         "icon-read.png",
-        "icon-wave.png",
+        "say-magnifier.gif",
+        "say-wave.gif",
+        "bubble-top.png",
+        "bubble-bottom.png",
     }
     assert ASSET_BASE_URL.startswith("https://")
 
@@ -1096,7 +1101,10 @@ def test_worst_case_images_and_phase3_otters(issue_w44):
         "icon-tool.png",
         "icon-chalkboard.png",
         "icon-read.png",
-        "icon-wave.png",
+        "say-magnifier.gif",
+        "say-wave.gif",
+        "bubble-top.png",
+        "bubble-bottom.png",
     }
     # 3 card images (rank 4 on is a short list) + the explainer image (D-04), none in the hero
     raw = [i for i in imgs if i["src"].startswith("https://raw.githubusercontent.com/")]
@@ -1492,6 +1500,15 @@ def test_trend_order_sits_right_under_greeting(issue_w44):
     assert _sections(out)[3:7] == ["greeting", "trend", "aside", "top3"]
     txt = render_text(full, "구독자님")
     assert _ordered(txt, ["안녕하세요.", "이번 주 트렌드 문장", "(🦦: ", TOP3_TITLE])
+
+
+def test_the_otter_speaks_in_real_text(issue_w44):
+    """Owner 2026-12-30: a moving otter with a speech bubble, twice in the mail."""
+    out = render_html(issue_w44, "구독자님")
+    aside = out[_section_pos(out, "aside") : _section_pos(out, "top3")]
+    closing = out[_section_pos(out, "closing") : _section_pos(out, "footer")]
+    assert "say-magnifier.gif" in aside and "충분하달!" in aside
+    assert "say-wave.gif" in closing and "또 온달!" in closing
 
 
 def test_issue_page_cards_have_anchors_for_the_home_feed(issue_w44):
