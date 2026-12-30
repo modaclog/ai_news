@@ -30,12 +30,17 @@
 {%- endmacro -%}
 
 {#- Moving otter and its line on a purple panel. The otter is a white shape without an outline,
-    so the panel must stay purple. w, h: the size the picture is shown at. #}
-{%- macro say(name, alt, w, h, lines) -%}
+    so the panel must stay purple. w, h: the size the picture is shown at. words_first puts the
+    line on the left (owner 2026-12-30: the magnifier otter looks to the left, at the words). #}
+{%- macro say(name, alt, w, h, lines, words_first=False) -%}
+{%- set words -%}
+<td valign="middle"{{ cls("say-t") }} style="padding: 0; font-size: 22px; font-weight: bold; line-height: 150%; color: #FFFFFF;">{{ lines|join("<br>"|safe) }}</td>
+{%- endset -%}
 <table {{ t100 }} style="{{ ff }}"><tr><td align="center" style="background-color: #6D4AFF; border-radius: 8px; padding: 28px 12px;">
 <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="{{ ff }} margin: 0 auto;">
-<tr><td valign="middle" style="padding: 0 28px 0 0;"{{ cls("say-o") }}><img src="{{ asset }}/say-{{ name }}.gif" width="{{ w }}" height="{{ h }}" alt="{{ alt }}" style="{{ img_style }}"></td>
-<td valign="middle"{{ cls("say-t") }} style="padding: 0; font-size: 22px; font-weight: bold; line-height: 150%; color: #FFFFFF;">{{ lines|join("<br>"|safe) }}</td></tr>
+<tr>{% if words_first %}{{ words }}
+{% endif %}<td valign="middle" style="padding: {{ "0 0 0 28px" if words_first else "0 28px 0 0" }};"{{ cls("say-o say-r" if words_first else "say-o") }}><img src="{{ asset }}/say-{{ name }}.gif" width="{{ w }}" height="{{ h }}" alt="{{ alt }}" style="{{ img_style }}"></td>{% if not words_first %}
+{{ words }}{% endif %}</tr>
 </table>
 </td></tr></table>
 {%- endmacro -%}
@@ -140,8 +145,9 @@ body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
   .h { font-size: 21px !important; }
   .t { font-size: 20px !important; }
   .hl { font-size: 25px !important; }
-  .say-o { padding-right: 14px !important; }
-  .say-o img { max-width: 168px !important; }
+  .say-o { padding: 0 14px 0 0 !important; }
+  .say-r { padding: 0 0 0 14px !important; }
+  .say-o img { max-width: 144px !important; }
   .say-t { font-size: 17px !important; }
 }
 {%- endif %}
@@ -171,7 +177,7 @@ body { letter-spacing: -0.01em; -webkit-text-size-adjust: 100%; }
 {%- if issue.trend_ko %}
 <tr data-section="trend"><td{{ cls("in") }} style="padding: 12px 24px 0 24px; font-size: 16px; line-height: 180%; color: #333638;">{{ issue.trend_ko }}</td></tr>
 {%- endif %}
-<tr data-section="aside"><td align="center"{{ cls("in") }} style="padding: 32px 24px 0 24px;">{{ say("magnifier", "돋보기를 든 해달", 249, 175, ["바쁘면 Top 3만 봐도", "이번 주 흐름은", "충분하달!"]) }}</td></tr>
+<tr data-section="aside"><td align="center"{{ cls("in") }} style="padding: 32px 24px 0 24px;">{{ say("magnifier", "돋보기를 든 해달", 249, 175, ["바쁘면 Top 3만 봐도", "이번 주 흐름은", "충분하달!"], words_first=True) }}</td></tr>
 
 <tr data-section="top3"><td{{ cls("in") }} style="padding: 56px 24px 0 24px;">
 <table {{ t100 }} style="{{ ff }}">

@@ -1504,6 +1504,9 @@ def test_the_otter_speaks_in_real_text(issue_w44):
     closing = out[_section_pos(out, "closing") : _section_pos(out, "footer")]
     assert "say-magnifier.gif" in aside and "충분하달!" in aside
     assert "say-wave.gif" in closing and "또 온달!" in closing
+    # Owner 2026-12-30: the words come first, then the magnifier otter that looks at them.
+    assert aside.index("충분하달!") < aside.index("say-magnifier.gif")
+    assert closing.index("say-wave.gif") < closing.index("또 온달!")
     # The otter is white without an outline: the panel behind it must be purple.
     assert "background-color: #6D4AFF" in aside and "background-color: #6D4AFF" in closing
     assert "bubble" not in out
@@ -1538,6 +1541,7 @@ def test_promo_assets_exist():
 
     email = Path(__file__).resolve().parent.parent / "docs" / "assets" / "email"
     published = {
+        "promo-v5": ("girogi-mail.jpg", "girogi-wide.jpg", "girogi-mobile.jpg"),
         "promo-v4": ("girogi-mail.jpg", "girogi-wide.jpg", "girogi-mobile.jpg"),
         "promo-v3": ("girogi-mail.jpg", "girogi-wide.jpg", "girogi-mobile.jpg"),
         "promo-v2": ("girogi-top.jpg", "girogi-bottom.jpg"),  # mails already sent

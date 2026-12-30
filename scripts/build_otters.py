@@ -12,7 +12,6 @@ never overwritten: once v5 is live, change the art by adding v6.
 import io
 import math
 import re
-import shutil
 from pathlib import Path
 
 import resvg_py
@@ -20,7 +19,6 @@ from PIL import Image, ImageChops, ImageDraw
 
 ART = Path("scripts/otters")
 OUT = Path("docs/assets/email/v5")
-PROMO_IN, PROMO_OUT = Path("docs/assets/email/promo-v3"), Path("docs/assets/email/promo-v4")
 VIOLET, PLUM = (109, 74, 255), (82, 48, 219)
 LIGHT = (137, 109, 255)
 POSES = ("wave", "magnifier", "read", "tool", "chalkboard")
@@ -87,14 +85,6 @@ def hero() -> Image.Image:
     return im.convert("RGB").resize((w, h), Image.LANCZOS)
 
 
-def promo(name: str, old: tuple[int, int, int, int], scale: float, x: int, y: int) -> None:
-    """The 기로기 banner with the silhouette otter. `old` is the box of the painted otter."""
-    im = Image.open(PROMO_IN / name).convert("RGBA")
-    im.paste(im.getpixel((old[0] - 10, old[1] - 10)), old)  # the banner is one flat blue
-    im.alpha_composite(*_clip(draw("tool", scale), x, y, im.width, im.height))
-    im.convert("RGB").save(PROMO_OUT / name, quality=92, optimize=True)
-
-
 def animate(pose: str, scale: float, arm: float, tail: float) -> None:
     """A looping GIF. Edge pixels are blended with the violet panel, the rest is see-through."""
     frames = []
@@ -150,9 +140,5 @@ if __name__ == "__main__":
         draw(name, 1.0).save(OUT / f"otter-{name}.png", optimize=True)
         icon(name).save(OUT / f"icon-{name}.png", optimize=True)
     hero().save(OUT / "hero.jpg", quality=88, optimize=True)
-    PROMO_OUT.mkdir(parents=True, exist_ok=True)
-    promo("girogi-wide.jpg", (1370, 120, 1670, 400), 1.02, 1375, 95)
-    promo("girogi-mail.jpg", (570, 140, 830, 380), 0.95, 560, 105)
-    shutil.copyfile(PROMO_IN / "girogi-mobile.jpg", PROMO_OUT / "girogi-mobile.jpg")  # no otter
     animate("wave", 0.95, 9, 4)
     animate("magnifier", 1.1, 3, 4)

@@ -60,9 +60,9 @@ _INLINER = css_inline.CSSInliner(load_remote_stylesheets=False, keep_link_tags=T
 # stickers. v1 and v2 stay published for emails already sent.
 ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/v5"
 # Owner 2026-12-30: one banner promoting the owner's app, AI 그림일기 기로기, in the email
-# (girogi-mail) and on the home page (girogi-wide, girogi-mobile). promo-v1 to promo-v3 stay
+# (girogi-mail) and on the home page (girogi-wide, girogi-mobile). promo-v1 to promo-v4 stay
 # published for mails already sent.
-PROMO_ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/promo-v4"
+PROMO_ASSET_BASE_URL = "https://silbergirl60.github.io/AI_news_log/assets/email/promo-v5"
 PROMO_URL = "https://play.google.com/store/apps/details?id=com.modaclog.girogi"
 # D-01, D-02: the GitHub Pages site. Issue pages live at SITE_URL + "issues/<issue_id>/"
 # forever, since sent emails link there. 04-01 Task 1 (owner): 지난 호 보기 opens the

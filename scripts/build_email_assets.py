@@ -20,7 +20,8 @@ byte-identical copies of v1. v1 stays published for emails already sent.
 
 v3 (2026-12-30, Figma page 뉴스레터_리뉴얼) is not built here: its banners are copies of v2 and
 its three otters are the transparent Figma originals with a white outline and a soft shadow.
-promo-v3 holds the 기로기 banner exported from the same page (mail, wide, mobile).
+promo-v3 holds the 기로기 banner exported from the same page (mail, wide, mobile). promo-v4 is
+it with the silhouette otter, promo-v5 the purple one: Figma page 뉴스레터 ver3, 83:3257.
 """
 
 from __future__ import annotations

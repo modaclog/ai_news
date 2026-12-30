@@ -32,7 +32,7 @@ WEEKLY_PIN_URL = render.SITE_URL + "unsubscribe/?t=" + "0" * 32
 # Re-pinned 2026-12-30 for the move to the silbergirl60 account; only the site host changed.
 # Re-pinned the same day for the redesign (html template-version 11, text 9),
 # then for the letter layout in purple (html 12, text 10), then for title line breaks (html 13).
-WEEKLY_HTML_SHA256 = "fb045ce3e19c908f2e09445c64c7cb1e2354efc2522fd26beadd711232bed54d"
+WEEKLY_HTML_SHA256 = "04718c2ad2a38a9bf7492fa2b5b86c350fac0781b730221477cc85c6df39dd19"
 WEEKLY_TEXT_SHA256 = "a6b70ec72f2072e6e06d5f6bc3a5a7f85e76da5f6d445d7671040c798bc003cc"
 
 
