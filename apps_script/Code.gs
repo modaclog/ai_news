@@ -95,6 +95,7 @@ function doPost(e) {
   if (p.action === 'import') return import_(String(p.key || ''), String(p.rows || ''));
   if (p.action === 'subscribe') return subscribe_(p);
   if (p.action === 'visit') return visit_();
+  if (p.action === 'visits') return visits_();
   const t = String(p.t || '').toLowerCase();
   if (!TOKEN_RE.test(t)) return done_('링크가 올바르지 않아요.');
   record_(t, p['List-Unsubscribe'] === 'One-Click' ? 'one-click' : 'button');
@@ -269,12 +270,13 @@ function subscribe_(p) {
 }
 
 // 누적 방문자 on the site: one number in the script property VISITS, nothing about
-// who came. The page asks at most once a day per browser. visits 0 means "not
-// counted, ask again later" and the page shows nothing.
+// who came. The page sends "visit" at most once a day per browser and "visits"
+// after that, so every browser shows the latest number. visits 0 means "not
+// counted, ask again later" and the page shows nothing new.
 function visit_() {
   const hour = Math.floor(Date.now() / 3600000);
   if (bump_(CacheService.getScriptCache(), 'rl:visit:' + hour, 3600) > VISIT_HOURLY_LIMIT) {
-    return json_({ visits: Number(prop_('VISITS')) || 0 });
+    return visits_();
   }
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(3000)) return json_({ visits: 0 });
@@ -286,6 +288,10 @@ function visit_() {
     lock.releaseLock();
   }
   return json_({ visits: n });
+}
+
+function visits_() {                    // reads the number, adds nobody
+  return json_({ visits: Number(prop_('VISITS')) || 0 });
 }
 
 // Fixed-window counter in CacheService; returns the count after this post.

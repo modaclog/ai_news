@@ -1,6 +1,9 @@
 """Web archive (04-01): publish, build_site, CLI, PII and brand scans, committed-site freshness."""
 
+import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -968,10 +971,24 @@ def test_visit_count_in_top_line(site, issue_w44, monkeypatch):
 
 def test_visit_script_sends_only_the_action():
     js = (REPO / "docs" / "assets" / "web" / "visit-v1.js").read_text(encoding="utf-8")
-    assert 'new URLSearchParams({ action: "visit" })' in js
+    assert 'new URLSearchParams({ action: counted ? "visits" : "visit" })' in js
     assert "textContent" in js and "innerHTML" not in js
     for banned in ("cookie", "referrer", "userAgent", "location"):
         assert banned not in js, banned
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_every_browser_shows_the_latest_visit_count():
+    """Owner 2026-12-31: a phone kept its morning number all day, so the count seemed to drop."""
+    run = subprocess.run(
+        ["node", str(REPO / "tests" / "visit.js")], capture_output=True, text=True, check=True
+    )
+    out = json.loads(run.stdout)
+    assert (out["first"], out["pc"]) == ("1", "42")
+    assert out["again"] == "42"  # the latest number, and looking again adds nobody
+    assert out["count"] == "42" and out["sent"] == ["visit", "visit", "visits"]
+    assert out["nextDay"] == "43"  # a new KST day counts once more
+    assert out["oldServer"] == "43"  # before the new Code.gs is deployed: the saved number
 
 
 def test_shared_links_show_the_otter_in_the_middle(site, issue_w44):

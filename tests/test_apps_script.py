@@ -493,4 +493,8 @@ def test_visit_keeps_one_number_only():
     body = _body("visit_")
     assert "setProperty('VISITS', String(n))" in body
     assert "VISIT_HOURLY_LIMIT" in body and "tryLock(" in body and "releaseLock()" in body
+    assert "VISIT_HOURLY_LIMIT" in body and "tryLock(" in body and "releaseLock()" in body
     assert "Sheet" not in body and "Logger" not in body
+    assert "if (p.action === 'visits') return visits_();" in _body("doPost")
+    read = _body("visits_")  # looking at the number never changes it
+    assert "prop_('VISITS')" in read and "setProperty" not in read
